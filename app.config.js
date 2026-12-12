@@ -178,7 +178,8 @@ export default ({ config }) => {
     ],
     experiments: {
       typedRoutes: true,
-      tsconfigPaths: true
+      tsconfigPaths: true,
+      baseUrl: '/ironyard'
     },
     extra: {
       apiUrl: process.env.EXPO_PUBLIC_API_URL || 'https://api.ironyard.app',
