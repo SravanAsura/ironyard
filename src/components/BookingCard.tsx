@@ -22,12 +22,12 @@ const STATUS_CONFIG: Record<BookingStatus, { variant: BadgeProps['variant']; lab
   confirmed: { variant: 'info', label: 'CONFIRMED', icon: '✅' },
   active: { variant: 'success', label: 'ACTIVE', icon: '🔄' },
   completed: { variant: 'default', label: 'COMPLETED', icon: '✓' },
-  cancelled: { variant: 'destructive', label: 'CANCELLED', icon: '✕' },
-  disputed: { variant: 'destructive', label: 'DISPUTED', icon: '⚠️' },
+  cancelled: { variant: 'danger', label: 'CANCELLED', icon: '✕' },
+  disputed: { variant: 'danger', label: 'DISPUTED', icon: '⚠️' },
 };
 
 type BadgeProps = {
-  variant?: 'default' | 'success' | 'warning' | 'destructive' | 'info' | 'outline';
+  variant?: 'default' | 'success' | 'warning' | 'danger' | 'info' | 'outline' | 'premium';
 };
 
 export const BookingCard = ({

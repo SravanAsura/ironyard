@@ -94,7 +94,7 @@ export default function NotificationsScreen() {
             NOTIFICATIONS
           </Text>
           {unreadCount > 0 && (
-            <Badge variant="destructive" size="sm">
+            <Badge variant="danger" size="sm">
               {unreadCount}
             </Badge>
           )}

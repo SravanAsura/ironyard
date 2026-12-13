@@ -102,13 +102,13 @@ export default function JobDetailScreen() {
   };
 
   const getStatusConfig = (status: BookingStatus) => {
-    const configs: Record<BookingStatus, { variant: 'success' | 'warning' | 'destructive' | 'info' | 'default'; label: string; icon: IonIconName; color: string }> = {
+    const configs: Record<BookingStatus, { variant: 'success' | 'warning' | 'danger' | 'info' | 'default'; label: string; icon: IonIconName; color: string }> = {
       pending: { variant: 'warning', label: 'PENDING CONFIRMATION', icon: 'time-outline', color: THEME_COLORS.warning },
       confirmed: { variant: 'info', label: 'CONFIRMED', icon: 'checkmark-circle-outline', color: THEME_COLORS.info },
       active: { variant: 'success', label: 'IN PROGRESS', icon: 'play-circle-outline', color: THEME_COLORS.success },
       completed: { variant: 'default', label: 'COMPLETED', icon: 'checkmark-done-outline', color: THEME_COLORS.muted },
-      cancelled: { variant: 'destructive', label: 'CANCELLED', icon: 'close-circle-outline', color: THEME_COLORS.destructive },
-      disputed: { variant: 'destructive', label: 'DISPUTED', icon: 'alert-circle-outline', color: THEME_COLORS.destructive },
+      cancelled: { variant: 'danger', label: 'CANCELLED', icon: 'close-circle-outline', color: THEME_COLORS.destructive },
+      disputed: { variant: 'danger', label: 'DISPUTED', icon: 'alert-circle-outline', color: THEME_COLORS.destructive },
     };
     return configs[status] || configs.pending;
   };
@@ -160,7 +160,7 @@ export default function JobDetailScreen() {
       actions.push({ key: 'complete', label: 'COMPLETE SHIFT', variant: 'success' as const, icon: 'checkmark-done-outline' as const });
     }
     if (['pending', 'confirmed'].includes(booking.status) && canAct) {
-      actions.push({ key: 'cancel', label: 'CANCEL BOOKING', variant: 'destructive' as const, icon: 'close-outline' as const });
+      actions.push({ key: 'cancel', label: 'CANCEL BOOKING', variant: 'danger' as const, icon: 'close-outline' as const });
     }
     if (booking.status === 'completed' && canAct) {
       actions.push({ key: 'dispute', label: 'RAISE DISPUTE', variant: 'warning' as const, icon: 'warning-outline' as const });
@@ -191,7 +191,7 @@ export default function JobDetailScreen() {
           <View style={styles.statusMain}>
             <View style={styles.statusBadgeContainer}>
               <Badge variant={statusConfig.variant} size="xl" style={styles.statusBadge}>
-                <Ionicons name={statusConfig.icon} size={24} color={statusConfig.variant === 'default' ? THEME_COLORS.muted : statusConfig.variant === 'destructive' ? THEME_COLORS.destructiveForeground : statusConfig.variant === 'success' ? THEME_COLORS.successForeground : THEME_COLORS.primaryForeground} style={{ marginRight: 8 }} />
+                <Ionicons name={statusConfig.icon} size={24} color={statusConfig.variant === 'default' ? THEME_COLORS.muted : statusConfig.variant === 'danger' ? THEME_COLORS.destructiveForeground : statusConfig.variant === 'success' ? THEME_COLORS.successForeground : THEME_COLORS.primaryForeground} style={{ marginRight: 8 }} />
                 {statusConfig.label}
               </Badge>
             </View>
@@ -495,7 +495,7 @@ export default function JobDetailScreen() {
                 onPress={() => handleStatusAction(action.key)}
                 style={styles.actionButton}
               >
-                <Ionicons name={action.icon} size={20} style={{ marginRight: 8, color: action.variant === 'primary' || action.variant === 'success' || action.variant === 'destructive' ? '#0a0a0a' : THEME_COLORS.primary }} />
+                <Ionicons name={action.icon} size={20} style={{ marginRight: 8, color: action.variant === 'primary' || action.variant === 'success' || action.variant === 'danger' ? '#0a0a0a' : THEME_COLORS.primary }} />
                 {action.label}
               </Button>
             ))}

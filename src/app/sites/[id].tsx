@@ -92,7 +92,7 @@ export default function SiteDetailScreen() {
             {/* Status Badge */}
             <View style={styles.statusOverlay}>
               <Badge
-                variant={site.status === 'active' ? 'success' : site.status === 'pending' ? 'warning' : 'destructive'}
+                variant={site.status === 'active' ? 'success' : site.status === 'pending' ? 'warning' : 'danger'}
                 size="sm"
               >
                 {site.status?.toUpperCase() || 'UNKNOWN'}
@@ -295,7 +295,7 @@ export default function SiteDetailScreen() {
                       <Badge
                         variant={
                           vehicle.status === 'available' ? 'success' :
-                          vehicle.status === 'busy' ? 'warning' : 'destructive'
+                          vehicle.status === 'busy' ? 'warning' : 'danger'
                         }
                         size="sm"
                       >
