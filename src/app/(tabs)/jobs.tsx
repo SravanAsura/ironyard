@@ -1,16 +1,15 @@
 // ============================================
-// IRONYARD - Jobs Screen
+// IRONYARD - Jobs Screen (Premium UI)
 // ============================================
 
 import React from 'react';
-import { View, ScrollView, StyleSheet, Pressable, RefreshControl } from 'react-native';
+import { View, ScrollView, StyleSheet, Pressable, Animated } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { useTheme } from '@/hooks/useTheme';
-import { Text, Card, CardHeader, CardContent, Badge, Button } from '@/components/ui';
+import { Text, Card, Badge, Button } from '@/components/ui';
 import { BookingCard } from '@/components/BookingCard';
 import { useBookingStore } from '@/store';
 import { BookingStatus } from '@/types';
-import { colors } from '@/styles/theme';
 
 type JobFilter = 'all' | 'active' | 'upcoming' | 'past';
 
@@ -33,12 +32,22 @@ const STATUS_COLORS: Record<BookingStatus, string> = {
 export default function JobsScreen() {
   const router = useRouter();
   const searchParams = useLocalSearchParams();
-  const { colors, spacing, typography } = useTheme();
+  const { colors, spacing, radius, typography, shadows, animVariants, duration } = useTheme();
   const { bookings, getActiveBookings, getUpcomingBookings, getPastBookings, filters, setFilters } = useBookingStore();
 
   const [activeFilter, setActiveFilter] = React.useState<JobFilter>(
     (searchParams.filter as JobFilter) || 'all'
   );
+
+  const [headerAnim] = React.useState(new Animated.Value(0));
+
+  React.useEffect(() => {
+    Animated.timing(headerAnim, {
+      toValue: 1,
+      duration: duration.normal,
+      useNativeDriver: true,
+    }).start();
+  }, []);
 
   const getFilteredBookings = () => {
     switch (activeFilter) {
@@ -65,85 +74,108 @@ export default function JobsScreen() {
     return date.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
   };
 
+  const handleBookingAction = (action: string, booking: any) => {
+    console.log('Booking action:', action, booking.id);
+  };
+
   return (
     <ScrollView
       style={styles.container}
       contentContainerStyle={styles.content}
     >
-      {/* Header */}
-      <View style={styles.header}>
-        <View style={styles.headerLeft}>
-          <Text variant="h2" weight="bold" color="foreground">
-            JOBS
-          </Text>
-          <Text variant="caption" color="muted" style={styles.tagline}>
-            SHIFT MANAGEMENT
-          </Text>
+      {/* Premium Header */}
+      <Animated.View
+        style={[
+          styles.header,
+          {
+            opacity: headerAnim.interpolate({
+              inputRange: [0, 1],
+              outputRange: [0, 1],
+            }),
+          },
+        ]}
+      >
+        <View style={styles.headerContent}>
+          <View style={styles.headerText}>
+            <Text variant="h2" weight="bold" color="foreground">
+              JOBS
+            </Text>
+            <Text variant="caption" color="muted" style={styles.tagline}>
+              SHIFT MANAGEMENT
+            </Text>
+          </View>
+          <View style={styles.headerStats}>
+            <Text variant="mono" weight="semibold" color="primary" style={{ fontFamily: typography.fontFamily.mono }}>
+              {filteredBookings.length}
+            </Text>
+            <Text variant="caption" color="muted" style={{ fontFamily: typography.fontFamily.mono }}>
+              SHIFTS
+            </Text>
+          </View>
         </View>
-        <View style={styles.headerRight}>
-          <Text variant="mono" weight="semibold" color="primary" style={{ fontFamily: typography.fontFamily.mono }}>
-            {filteredBookings.length} SHIFTS
-          </Text>
-        </View>
-      </View>
+      </Animated.View>
 
       {/* Filter Tabs */}
-      <View style={styles.filterTabs}>
-        {FILTERS.map((filter) => (
-          <Pressable
-            key={filter.key}
-            onPress={() => setActiveFilter(filter.key)}
-            style={[
-              styles.filterTab,
-              activeFilter === filter.key && styles.filterTabActive,
-            ]}
-            android_ripple={{ color: colors.mutedForeground }}
-          >
-            <View style={styles.filterTabContent}>
-              <Text style={styles.filterTabIcon}>{filter.icon}</Text>
-              <Text
-                variant="caption"
-                weight="medium"
-                color={activeFilter === filter.key ? 'primary' : 'foreground'}
-                style={{
-                  fontFamily: typography.fontFamily.mono,
-                  color: activeFilter === filter.key ? colors.primary : colors.foreground,
-                }}
-              >
-                {filter.label}
-              </Text>
-            </View>
-          </Pressable>
-        ))}
-      </View>
+      <Card variant="premium" padding="lg">
+        <View style={styles.filterTabs}>
+          {FILTERS.map((filter) => (
+            <Pressable
+              key={filter.key}
+              onPress={() => setActiveFilter(filter.key)}
+              style={[
+                styles.filterTab,
+                {
+                  backgroundColor: activeFilter === filter.key ? colors.primary : 'transparent',
+                  borderColor: activeFilter === filter.key ? colors.primary : colors.border,
+                },
+              ]}
+              android_ripple={{ color: colors.mutedForeground }}
+            >
+              <View style={styles.filterTabContent}>
+                <Text style={styles.filterTabIcon}>{filter.icon}</Text>
+                <Text
+                  variant="caption"
+                  weight="medium"
+                  color={activeFilter === filter.key ? 'primaryForeground' : 'foreground'}
+                  style={{
+                    fontFamily: typography.fontFamily.mono,
+                  }}
+                >
+                  {filter.label}
+                </Text>
+              </View>
+            </Pressable>
+          ))}
+        </View>
+      </Card>
 
       {/* Active Shift Banner */}
       {activeFilter !== 'past' && activeFilter !== 'upcoming' && getActiveBookings().length > 0 && (
-        <View style={styles.activeBanner}>
-          <Text style={styles.activeBannerIcon}>🔴</Text>
+        <Card variant="premium" padding="lg" style={styles.activeBanner}>
           <View style={styles.activeBannerContent}>
-            <Text variant="mono" weight="bold" color="foreground" style={{ fontFamily: typography.fontFamily.mono }}>
-              LIVE SHIFT IN PROGRESS
-            </Text>
-            <Text variant="caption" color="muted">
-              {getActiveBookings().length} equipment currently on site
-            </Text>
+            <Text style={styles.activeBannerIcon}>🔴</Text>
+            <View style={styles.activeBannerText}>
+              <Text variant="mono" weight="bold" color="foreground" style={{ fontFamily: typography.fontFamily.mono }}>
+                LIVE SHIFT IN PROGRESS
+              </Text>
+              <Text variant="caption" color="muted">
+                {getActiveBookings().length} equipment currently on site
+              </Text>
+            </View>
           </View>
-          <Pressable
+          <Button
+            variant="primary"
+            size="sm"
             onPress={() => router.push(`/jobs/${getActiveBookings()[0].id}`)}
-            style={styles.activeBannerAction}
-            android_ripple={{ color: colors.mutedForeground }}
           >
-            <Text variant="caption" weight="medium" color="primary" style={{ fontFamily: typography.fontFamily.mono }}>
-              VIEW
-            </Text>
-          </Pressable>
-        </View>
+            VIEW
+          </Button>
+        </Card>
       )}
 
       {/* Booking List */}
       {filteredBookings.length === 0 ? (
-        <View style={styles.emptyState}>
+        <Card variant="premium" padding="xl" style={styles.emptyCard}>
           <Text style={styles.emptyIcon}>
             {activeFilter === 'active' ? '🔄' : activeFilter === 'upcoming' ? '📅' : '📦'}
           </Text>
@@ -158,20 +190,19 @@ export default function JobsScreen() {
               : 'No completed or cancelled shifts yet.'}
           </Text>
           {(activeFilter === 'active' || activeFilter === 'upcoming') && (
-            <Pressable
+            <Button
+              variant="primary"
+              size="lg"
+              fullWidth
               onPress={() => router.push('/booking/new')}
-              style={styles.emptyAction}
-              android_ripple={{ color: colors.mutedForeground }}
             >
-              <Text variant="mono" weight="medium" color="primary" style={{ fontFamily: typography.fontFamily.mono }}>
-                BOOK EQUIPMENT
-              </Text>
-            </Pressable>
+              BOOK EQUIPMENT
+            </Button>
           )}
-        </View>
+        </Card>
       ) : (
         <View style={styles.list}>
-          {filteredBookings.map((booking) => (
+          {filteredBookings.map((booking, index) => (
             <BookingCard
               key={booking.id}
               booking={booking}
@@ -193,12 +224,6 @@ export default function JobsScreen() {
   );
 }
 
-const handleBookingAction = (action: string, booking: any) => {
-  // Handle booking actions (confirm, start, complete, cancel)
-  console.log('Booking action:', action, booking.id);
-  // Would integrate with API here
-};
-
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -216,10 +241,16 @@ const styles = StyleSheet.create({
     marginTop: 8,
     marginBottom: 8,
   },
-  headerLeft: {
-    gap: 2,
+  headerContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    flex: 1,
   },
-  headerRight: {
+  headerText: {
+    flex: 1,
+  },
+  headerStats: {
     alignItems: 'flex-end',
   },
   tagline: {
@@ -233,55 +264,41 @@ const styles = StyleSheet.create({
     paddingHorizontal: 4,
   },
   filterTab: {
-    flex: 1,
-    paddingVertical: 10,
-    paddingHorizontal: 12,
-    borderRadius: 8,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: 20,
     borderWidth: 1,
-    borderColor: '#2a2a2a',
-    backgroundColor: '#121212',
-  },
-  filterTabActive: {
-    backgroundColor: colors.primary,
-    borderColor: colors.primary,
   },
   filterTabContent: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
-    gap: 6,
+    gap: 4,
   },
   filterTabIcon: {
     fontSize: 14,
   },
   activeBanner: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    padding: 16,
-    backgroundColor: 'rgba(16, 185, 129, 0.1)',
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: 'rgba(16, 185, 129, 0.3)',
-  },
-  activeBannerIcon: {
-    fontSize: 24,
+    marginTop: 4,
   },
   activeBannerContent: {
-    flex: 1,
-    gap: 2,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginBottom: 12,
   },
-  activeBannerAction: {
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    backgroundColor: colors.primary,
-    borderRadius: 8,
+  activeBannerText: {
+    flex: 1,
+  },
+  activeBannerIcon: {
+    fontSize: 16,
   },
   list: {
     gap: 12,
   },
-  emptyState: {
-    padding: 48,
+  emptyCard: {
     alignItems: 'center',
     gap: 12,
   },
@@ -295,15 +312,9 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     maxWidth: 280,
   },
-  emptyAction: {
-    marginTop: 8,
-    paddingVertical: 12,
-    paddingHorizontal: 24,
-    backgroundColor: colors.primary,
-    borderRadius: 8,
-  },
   footer: {
     alignItems: 'center',
+    gap: 4,
     paddingVertical: 24,
     borderTopWidth: 1,
     borderColor: '#2a2a2a',

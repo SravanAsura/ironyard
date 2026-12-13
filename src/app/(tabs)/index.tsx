@@ -1,5 +1,6 @@
 // ============================================
-// IRONYARD - Home Screen
+// IRONYARD - Home Screen (Premium UI)
+// Industrial/Construction Theme with Elevated Design System
 // ============================================
 
 import React from 'react';
@@ -17,7 +18,7 @@ import { useAuthStore } from '@/store';
 
 export default function HomeScreen() {
   const router = useRouter();
-  const { colors, spacing, typography } = useTheme();
+  const { colors, spacing, typography, radius, shadows, gradients, elevation, animation } = useTheme();
   const { vehicles, getAvailableVehicles, getFilteredVehicles, filters, setFilters, clearFilters } = useVehicleStore();
   const { bookings, getActiveBookings, getUpcomingBookings } = useBookingStore();
   const { sites, getActiveSites } = useSiteStore();
@@ -32,7 +33,6 @@ export default function HomeScreen() {
 
   const handleRefresh = async () => {
     setRefreshing(true);
-    // Simulate API call
     await new Promise((resolve) => setTimeout(resolve, 1000));
     setRefreshing(false);
   };
@@ -49,7 +49,7 @@ export default function HomeScreen() {
       }
       contentContainerStyle={styles.content}
     >
-      {/* Header */}
+      {/* Header with Gradient Accent */}
       <View style={styles.header}>
         <View style={styles.headerLeft}>
           <Text variant="h2" weight="bold" color="foreground">
@@ -74,7 +74,7 @@ export default function HomeScreen() {
         </View>
       </View>
 
-      {/* Quick Stats */}
+      {/* Quick Stats with Gradient Cards */}
       <View style={styles.statsGrid}>
         <StatCard
           label="AVAILABLE"
@@ -136,7 +136,7 @@ export default function HomeScreen() {
             <Text variant="h4" weight="semibold" color="foreground">
               UPCOMING
             </Text>
-            <Pressable onPress={() => router.push('/jobs?filter=upcoming')} android_ripple={{ color: colors.mutedForeground }}>
+            <Pressable onPress={() => router.push('/jobs?filter=upcoming')} style={styles.viewAllWrapper}>
               <Text variant="caption" weight="medium" color="primary" style={{ fontFamily: typography.fontFamily.mono }}>
                 VIEW ALL
               </Text>
@@ -193,7 +193,7 @@ export default function HomeScreen() {
           <Text variant="h4" weight="semibold" color="foreground">
             AVAILABLE EQUIPMENT
           </Text>
-          <Pressable onPress={() => router.push('/fleet')} android_ripple={{ color: colors.mutedForeground }}>
+          <Pressable onPress={() => router.push('/fleet')} style={styles.viewAllWrapper}>
             <Text variant="caption" weight="medium" color="primary" style={{ fontFamily: typography.fontFamily.mono }}>
               VIEW ALL {availableVehicles.length}
             </Text>
@@ -211,7 +211,7 @@ export default function HomeScreen() {
                 {s.toUpperCase()}
               </Badge>
             ))}
-            <Pressable onPress={clearFilters} style={styles.clearFilters} android_ripple={{ color: colors.mutedForeground }}>
+            <Pressable onPress={clearFilters} style={styles.clearFilters}>
               <Text variant="caption" color="primary" style={{ fontFamily: typography.fontFamily.mono }}>
                 CLEAR ALL
               </Text>
@@ -232,7 +232,7 @@ export default function HomeScreen() {
             <Text variant="h4" weight="semibold" color="foreground">
               YOUR SITES
             </Text>
-            <Pressable onPress={() => router.push('/sites')} android_ripple={{ color: colors.mutedForeground }}>
+            <Pressable onPress={() => router.push('/sites')} style={styles.viewAllWrapper}>
               <Text variant="caption" weight="medium" color="primary" style={{ fontFamily: typography.fontFamily.mono }}>
                 VIEW ALL
               </Text>
@@ -273,25 +273,27 @@ interface StatCardProps {
 }
 
 const StatCard = ({ label, value, unit, icon, color, onPress }: StatCardProps) => {
-  const { colors, spacing, radius, typography } = useTheme();
+  const { colors, spacing, radius, typography, shadows, elevation } = useTheme();
 
   return (
-    <Pressable onPress={onPress} style={styles.statCard} android_ripple={{ color: colors.mutedForeground }}>
-      <View style={[styles.statIcon, { backgroundColor: `${color}20` }]}>
-        <Text style={styles.statIconText}>{icon}</Text>
-      </View>
-      <View style={styles.statContent}>
-        <View style={styles.statValueRow}>
-          <Text variant="display" weight="bold" color="foreground" style={{ fontFamily: typography.fontFamily.mono }}>
-            {value}
-          </Text>
-          <Text variant="caption" weight="medium" color="muted" style={styles.statUnit}>
-            {unit}
+    <Pressable onPress={onPress} style={styles.statCardOuter}>
+      <View style={[styles.statCard, { backgroundColor: colors.bgCard, borderColor: `${color}40` }]}>
+        <View style={[styles.statIcon, { backgroundColor: `${color}15`, borderColor: `${color}40` }]}>
+          <Text style={styles.statIconText}>{icon}</Text>
+        </View>
+        <View style={styles.statContent}>
+          <View style={styles.statValueRow}>
+            <Text variant="display" weight="bold" color="foreground" style={{ fontFamily: typography.fontFamily.mono }}>
+              {value}
+            </Text>
+            <Text variant="caption" weight="medium" color="muted" style={styles.statUnit}>
+              {unit}
+            </Text>
+          </View>
+          <Text variant="caption" color="muted" style={{ fontFamily: typography.fontFamily.mono, textTransform: 'uppercase', letterSpacing: 0.5 }}>
+            {label}
           </Text>
         </View>
-        <Text variant="caption" color="muted" style={{ fontFamily: typography.fontFamily.mono, textTransform: 'uppercase', letterSpacing: 0.5 }}>
-          {label}
-        </Text>
       </View>
     </Pressable>
   );
@@ -306,23 +308,25 @@ interface ActionCardProps {
 }
 
 const ActionCard = ({ icon, label, description, color, onPress }: ActionCardProps) => {
-  const { colors, spacing, radius, typography } = useTheme();
+  const { colors, spacing, radius, typography, shadows } = useTheme();
 
   return (
-    <Pressable onPress={onPress} style={[styles.actionCard, { borderColor: `${color}40` }]} android_ripple={{ color: colors.mutedForeground }}>
-      <View style={[styles.actionIcon, { backgroundColor: `${color}20` }]}>
-        <Text style={styles.actionIconText}>{icon}</Text>
-      </View>
-      <View style={styles.actionContent}>
-        <Text variant="mono" weight="semibold" color="foreground" style={{ fontFamily: typography.fontFamily.mono, fontSize: 13 }}>
-          {label}
-        </Text>
-        <Text variant="caption" color="muted" style={{ fontFamily: typography.fontFamily.mono, fontSize: 10 }}>
-          {description}
-        </Text>
-      </View>
-      <View style={[styles.actionArrow, { borderColor: color }]}>
-        <Text style={styles.actionArrowText}>›</Text>
+    <Pressable onPress={onPress} style={styles.actionCardOuter}>
+      <View style={[styles.actionCard, { borderColor: `${color}40` }]}>
+        <View style={[styles.actionIcon, { backgroundColor: `${color}15` }]}>
+          <Text style={styles.actionIconText}>{icon}</Text>
+        </View>
+        <View style={styles.actionContent}>
+          <Text variant="mono" weight="semibold" color="foreground" style={{ fontFamily: typography.fontFamily.mono, fontSize: 13 }}>
+            {label}
+          </Text>
+          <Text variant="caption" color="muted" style={{ fontFamily: typography.fontFamily.mono, fontSize: 10 }}>
+            {description}
+          </Text>
+        </View>
+        <View style={[styles.actionArrow, { borderColor: color }]}>
+          <Text style={[styles.actionArrowText, { color }]}>›</Text>
+        </View>
       </View>
     </Pressable>
   );
@@ -373,14 +377,14 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     gap: 12,
   },
-  statCard: {
+  statCardOuter: {
     flex: 1,
     minWidth: '45%',
+  },
+  statCard: {
     padding: 16,
-    backgroundColor: '#121212',
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#2a2a2a',
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
@@ -391,6 +395,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     alignItems: 'center',
     justifyContent: 'center',
+    borderWidth: 1,
   },
   statIconText: {
     fontSize: 20,
@@ -417,6 +422,9 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     marginBottom: 4,
+  },
+  viewAllWrapper: {
+    paddingHorizontal: 4,
   },
   cardScroll: {
     flexDirection: 'row',
@@ -445,11 +453,12 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     gap: 12,
   },
-  actionCard: {
+  actionCardOuter: {
     flex: 1,
     minWidth: '45%',
+  },
+  actionCard: {
     padding: 16,
-    backgroundColor: '#121212',
     borderRadius: 12,
     borderWidth: 1,
     flexDirection: 'row',
@@ -480,7 +489,6 @@ const styles = StyleSheet.create({
   },
   actionArrowText: {
     fontSize: 18,
-    color: '#888',
   },
   footer: {
     alignItems: 'center',

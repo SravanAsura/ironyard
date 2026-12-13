@@ -1,5 +1,6 @@
 // ============================================
-// IRONYARD - Badge Component
+// IRONYARD - Premium Badge Component
+// Industrial/Construction Theme with Elevated Design System
 // ============================================
 
 import React from 'react';
@@ -7,7 +8,7 @@ import { View, Text, StyleSheet, TouchableOpacity, GestureResponderEvent } from 
 import { useTheme } from '@/hooks/useTheme';
 
 interface BadgeProps {
-  variant?: 'default' | 'success' | 'warning' | 'destructive' | 'info' | 'outline';
+  variant?: 'default' | 'success' | 'warning' | 'danger' | 'info' | 'outline' | 'premium';
   size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full';
   dot?: boolean;
   children: React.ReactNode;
@@ -23,24 +24,25 @@ export const Badge = ({
   style,
   onPress,
 }: BadgeProps) => {
-  const { colors, spacing, typography } = useTheme();
+  const { colors, spacing, typography, radius, shadows, gradients, elevation } = useTheme();
 
   const variantStyles = {
     default: { bg: colors.caution, color: colors.textInverse, borderColor: colors.caution },
     success: { bg: colors.success, color: colors.textPrimary, borderColor: colors.success },
     warning: { bg: colors.warning, color: colors.textInverse, borderColor: colors.warning },
-    destructive: { bg: colors.danger, color: colors.textPrimary, borderColor: colors.danger },
+    danger: { bg: colors.danger, color: colors.textPrimary, borderColor: colors.danger },
     info: { bg: colors.info, color: colors.textPrimary, borderColor: colors.info },
-    outline: { bg: 'transparent', color: colors.textPrimary, borderColor: colors.border },
+    outline: { bg: colors.bgCard, color: colors.foreground, borderColor: colors.border },
+    premium: { bg: colors.primary, color: colors.textPrimary, borderColor: colors.primary },
   };
 
   const sizeStyles = {
-    xs: { px: spacing.xs, py: spacing[0], fontSize: typography.fontSize.xs, gap: spacing[0], dotSize: 4 },
-    sm: { px: spacing.sm, py: spacing.xs, fontSize: typography.caption.fontSize, gap: spacing.xs, dotSize: 6 },
-    md: { px: spacing.sm, py: spacing.xs, fontSize: typography.bodySmall.fontSize, gap: spacing.xs, dotSize: 8 },
-    lg: { px: spacing.md, py: spacing.sm, fontSize: typography.body.fontSize, gap: spacing.sm, dotSize: 10 },
-    xl: { px: spacing.lg, py: spacing.md, fontSize: typography.fontSize.xl, gap: spacing.sm, dotSize: 12 },
-    full: { px: spacing.md, py: spacing.sm, fontSize: typography.body.fontSize, gap: spacing.sm, dotSize: 8 },
+    xs: { px: 6, py: 2, fontSize: 10, gap: 4, dotSize: 4 },
+    sm: { px: 8, py: 3, fontSize: 11, gap: 4, dotSize: 5 },
+    md: { px: 10, py: 4, fontSize: 12, gap: 6, dotSize: 6 },
+    lg: { px: 12, py: 5, fontSize: 14, gap: 8, dotSize: 8 },
+    xl: { px: 16, py: 6, fontSize: 16, gap: 8, dotSize: 10 },
+    full: { px: 12, py: 5, fontSize: 14, gap: 8, dotSize: 8, minWidth: '100%' },
   };
 
   const v = variantStyles[variant];
@@ -64,9 +66,10 @@ export const Badge = ({
           {
             color: v.color,
             fontSize: s.fontSize,
-            fontFamily: typography.caption.fontFamily,
+            fontFamily: typography.fontFamily.mono,
             fontWeight: '600',
             includeFontPadding: false,
+            letterSpacing: 0.5,
           },
         ]}
       >
@@ -80,14 +83,17 @@ export const Badge = ({
     {
       backgroundColor: v.bg,
       borderColor: v.borderColor,
-      borderWidth: variant === 'outline' ? 1 : 0,
+      borderWidth: 1,
       borderRadius: 999,
       paddingHorizontal: s.px,
       paddingVertical: s.py,
       gap: s.gap,
       flexDirection: 'row' as const,
       alignItems: 'center' as const,
+      justifyContent: 'center',
     },
+    variant === 'outline' && { backgroundColor: colors.bgCard },
+    variant === 'premium' && { ...elevation.premiumGlow },
     style,
   ];
 
@@ -104,5 +110,7 @@ export const Badge = ({
 
 const styles = StyleSheet.create({
   base: {},
-  text: {},
+  text: {
+    includeFontPadding: false,
+  },
 });

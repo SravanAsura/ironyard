@@ -1,5 +1,6 @@
 // ============================================
-// IRONYARD - Avatar Component
+// IRONYARD - Premium Avatar Component
+// Industrial/Construction Theme with Elevated Design System
 // ============================================
 
 import React from 'react';
@@ -25,7 +26,7 @@ export const Avatar = ({
   statusPosition = 'bottom-right',
   style,
 }: AvatarProps) => {
-  const { colors, spacing, radius, typography } = useTheme();
+  const { colors, spacing, radius, typography, shadows, elevation } = useTheme();
 
   const sizeMap = {
     xs: 24,
@@ -39,7 +40,7 @@ export const Avatar = ({
   const fontSize = sizeValue * 0.35;
   const statusSize = sizeValue * 0.25;
 
-  const borderRadius = shape === 'circle' ? radius.pill : radius.md;
+  const borderRadius = shape === 'circle' ? radius.full : radius.md;
 
   const getInitials = (fullName: string) => {
     return fullName
@@ -55,7 +56,7 @@ export const Avatar = ({
       colors.primary,
       colors.success,
       colors.warning,
-      colors.destructive,
+      colors.danger,
       colors.info,
       colors.caution,
     ];
@@ -71,7 +72,7 @@ export const Avatar = ({
   const statusColors = {
     online: colors.success,
     offline: colors.mutedForeground,
-    busy: colors.destructive,
+    busy: colors.danger,
     away: colors.warning,
   };
 
@@ -93,6 +94,7 @@ export const Avatar = ({
             borderRadius,
             backgroundColor: bgColor,
             overflow: 'hidden',
+            ...elevation.level1,
           },
         ]}
       >
@@ -107,6 +109,7 @@ export const Avatar = ({
                 fontSize: fontSize,
                 fontFamily: typography.fontFamily.mono,
                 fontWeight: typography.fontWeight.bold,
+                letterSpacing: 0.5,
               },
             ]}
           >

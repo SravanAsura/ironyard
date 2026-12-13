@@ -1,9 +1,10 @@
 // ============================================
-// IRONYARD - Input Component
+// IRONYARD - Premium Input Component
+// Industrial/Construction Theme with Elevated Design System
 // ============================================
 
 import React from 'react';
-import { View, TextInput, StyleSheet, Text, Animated, Easing, NativeSyntheticEvent, TextInputFocusEventData } from 'react-native';
+import { View, TextInput, StyleSheet, Text, Animated, Easing, NativeSyntheticEvent, TextInputFocusEventData, Platform } from 'react-native';
 import { useTheme } from '@/hooks/useTheme';
 
 interface InputProps extends React.ComponentProps<typeof TextInput> {
@@ -36,27 +37,22 @@ export const Input = React.forwardRef<TextInput, InputProps>(
     },
     ref
   ) => {
-    const { colors, spacing, radius, typography } = useTheme();
+    const { colors, spacing, radius, typography, animation } = useTheme();
     const [focused, setFocused] = React.useState(false);
     const [anim] = React.useState(new Animated.Value(0));
 
     const hasError = !!error;
     const borderColor = hasError
-      ? colors.destructive
+      ? colors.danger
       : focused
       ? colors.primary
       : colors.border;
-    const labelColor = hasError
-      ? colors.destructive
-      : focused
-      ? colors.primary
-      : colors.mutedForeground;
 
     const handleFocus = (e: NativeSyntheticEvent<TextInputFocusEventData>) => {
       setFocused(true);
       Animated.timing(anim, {
         toValue: 1,
-        duration: 150,
+        duration: animation.fast,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: false,
       }).start();
@@ -67,7 +63,7 @@ export const Input = React.forwardRef<TextInput, InputProps>(
       setFocused(false);
       Animated.timing(anim, {
         toValue: 0,
-        duration: 150,
+        duration: animation.fast,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: false,
       }).start();
@@ -93,14 +89,26 @@ export const Input = React.forwardRef<TextInput, InputProps>(
             <Text
               style={[
                 styles.labelText,
-                { color: labelColor, fontFamily: typography.fontFamily.mono, fontSize: typography.fontSize.xs },
+                {
+                  color: hasError ? colors.danger : focused ? colors.primary : colors.mutedForeground,
+                  fontFamily: typography.fontFamily.mono,
+                  fontSize: typography.fontSize.xs,
+                },
               ]}
             >
               {label}
             </Text>
           </Animated.View>
         )}
-        <View style={[styles.inputWrapper, { borderColor, borderWidth: focused || hasError ? 2 : 1 }]}>
+        <View style={[
+          styles.inputWrapper,
+          {
+            borderColor,
+            borderWidth: focused || hasError ? 2 : 1,
+            backgroundColor: colors.bgCard,
+          },
+          disabled && styles.inputDisabled,
+        ]}>
           {leftIcon && <View style={styles.iconWrapper}>{leftIcon}</View>}
           <TextInput
             ref={ref}
@@ -112,9 +120,8 @@ export const Input = React.forwardRef<TextInput, InputProps>(
                 color: colors.foreground,
                 fontFamily: typography.fontFamily.mono,
                 fontSize: typography.fontSize.md,
-                paddingLeft: leftIcon ? 0 : undefined,
-                paddingRight: rightIcon ? 0 : undefined,
               },
+              disabled && { opacity: 0.5 },
             ]}
             onFocus={handleFocus}
             onBlur={handleBlur}
@@ -132,7 +139,11 @@ export const Input = React.forwardRef<TextInput, InputProps>(
               <Text
                 style={[
                   styles.helperText,
-                  { color: colors.destructive, fontFamily: typography.fontFamily.mono, fontSize: typography.fontSize.xs },
+                  {
+                    color: hasError ? colors.danger : colors.mutedForeground,
+                    fontFamily: typography.fontFamily.mono,
+                    fontSize: typography.fontSize.xs,
+                  },
                 ]}
               >
                 {error}
@@ -142,7 +153,11 @@ export const Input = React.forwardRef<TextInput, InputProps>(
               <Text
                 style={[
                   styles.helperText,
-                  { color: colors.mutedForeground, fontFamily: typography.fontFamily.mono, fontSize: typography.fontSize.xs },
+                  {
+                    color: colors.mutedForeground,
+                    fontFamily: typography.fontFamily.mono,
+                    fontSize: typography.fontSize.xs,
+                  },
                 ]}
               >
                 {helperText}
@@ -180,20 +195,31 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: 'transparent',
-    borderRadius: 8,
+    borderRadius: 12,
     minHeight: 48,
     paddingHorizontal: 12,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 2,
   },
   iconWrapper: {
     paddingHorizontal: 4,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   input: {
     flex: 1,
     minHeight: 48,
     includeFontPadding: false,
+    paddingVertical: 12,
+  },
+  inputDisabled: {
+    opacity: 0.5,
   },
   helperWrapper: {
-    marginTop: 4,
+    minHeight: 16,
     paddingHorizontal: 4,
   },
   helperText: {

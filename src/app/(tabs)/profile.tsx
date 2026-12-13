@@ -231,7 +231,7 @@ export default function ProfileScreen() {
             icon="🗑️"
             label="DELETE ACCOUNT"
             value="PERMANENTLY REMOVE DATA"
-            badgeVariant="destructive"
+            badgeVariant="danger"
             onPress={() => router.push('/profile/delete-account')}
             destructive
           />
@@ -291,7 +291,7 @@ interface SettingsRowProps {
   icon: string;
   label: string;
   value: string;
-  badgeVariant?: 'default' | 'success' | 'warning' | 'destructive' | 'info' | 'outline';
+  badgeVariant?: 'default' | 'success' | 'warning' | 'danger' | 'info' | 'outline' | 'premium';
   onPress: () => void;
   destructive?: boolean;
 }
