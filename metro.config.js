@@ -19,6 +19,16 @@ config.resolver.alias = {
 // Enable experimental features
 config.resolver.unstable_enablePackageExports = true;
 
+// zustand's ESM (.mjs) build uses import.meta.env which breaks Metro web
+// bundles; resolve it to the CommonJS entry instead
+config.resolver.resolveRequest = (context, moduleName, platform) => {
+  if (moduleName === 'zustand' || moduleName.startsWith('zustand/')) {
+    const resolved = require.resolve(moduleName, { paths: [__dirname] });
+    return { type: 'sourceFile', filePath: resolved };
+  }
+  return context.resolveRequest(context, moduleName, platform);
+};
+
 // Add support for web-specific extensions
 config.resolver.sourceExts.push('css');
 
