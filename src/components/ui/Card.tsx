@@ -1,62 +1,72 @@
 // ============================================
-// IRONYARD - Premium Card Component
-// Industrial/Construction Theme with Elevated Design System
+// IRONYARD - Aurora Command Card Component
+// Premium dark surfaces, amber brand, Manrope typography
 // ============================================
 
 import React from 'react';
-import { View, StyleSheet, Pressable, Text, Platform } from 'react-native';
+import { View, StyleSheet, ViewStyle, Pressable, Text, Platform, StyleProp } from 'react-native';
 import { useTheme } from '@/hooks/useTheme';
 
-interface CardProps extends React.ComponentPropsWithoutRef<typeof View> {
-  variant?: 'default' | 'outlined' | 'elevated' | 'filled' | 'premium';
+interface CardProps {
+  variant?: 'default' | 'elevated' | 'outlined' | 'glass';
   padding?: 'none' | 'sm' | 'md' | 'lg' | 'xl';
   onPress?: () => void;
   children: React.ReactNode;
+  style?: StyleProp<ViewStyle>;
+  testID?: string;
 }
 
 export const Card = React.forwardRef<View, CardProps>(
-  ({ variant = 'default', padding = 'md', onPress, children, style, ...props }, ref) => {
-    const { colors, spacing, radius, elevation } = useTheme();
+  (
+    {
+      variant = 'default',
+      padding = 'md',
+      onPress,
+      children,
+      style,
+      testID,
+    },
+    ref
+  ) => {
+    const { colors, spacing, radius, shadows, elevation, glass, opacity } = useTheme();
 
     const variantStyles = {
       default: {
         backgroundColor: colors.bgCard,
-        borderWidth: 1,
         borderColor: colors.border,
-        ...elevation.level1,
-      },
-      outlined: {
-        backgroundColor: colors.bgCard,
         borderWidth: 1,
-        borderColor: colors.border,
-        ...elevation.level1,
+        ...shadows.none,
       },
       elevated: {
         backgroundColor: colors.bgCard,
+        borderColor: 'transparent',
         borderWidth: 0,
-        ...elevation.level3,
+        ...elevation.level2,
       },
-      filled: {
-        backgroundColor: colors.bg,
-        borderWidth: 0,
-        ...elevation.level1,
-      },
-      premium: {
-        backgroundColor: colors.bgCard,
+      outlined: {
+        backgroundColor: 'transparent',
+        borderColor: colors.border,
         borderWidth: 1,
-        borderColor: colors.primary,
-        borderLeftWidth: 4,
-        ...elevation.premiumGlow,
+        ...shadows.none,
+      },
+      glass: {
+        backgroundColor: glass.frosted.backgroundColor,
+        borderColor: glass.frosted.border.replace('1px solid ', '').replace('rgba(255, 255, 255, 0.08)', 'rgba(255, 255, 255, 0.08)'),
+        borderWidth: 1,
+        ...elevation.level2,
       },
     };
 
     const paddingStyles = {
-      none: spacing[0],
-      sm: spacing[2],
-      md: spacing[3],
-      lg: spacing[4],
-      xl: spacing[6],
+      none: 0,
+      sm: spacing[3],
+      md: spacing[4],
+      lg: spacing[6],
+      xl: spacing[8],
     };
+
+    const v = variantStyles[variant];
+    const p = paddingStyles[padding];
 
     const Component = onPress ? Pressable : View;
 
@@ -66,12 +76,24 @@ export const Card = React.forwardRef<View, CardProps>(
         onPress={onPress}
         style={[
           styles.base,
-          variantStyles[variant],
-          { borderRadius: radius.xl, padding: paddingStyles[padding] },
+          {
+            backgroundColor: v.backgroundColor,
+            borderColor: v.borderColor,
+            borderWidth: v.borderWidth,
+            borderRadius: radius.lg,
+            padding: p,
+            ...v.shadowColor ? {
+              shadowColor: v.shadowColor,
+              shadowOffset: v.shadowOffset,
+              shadowOpacity: v.shadowOpacity,
+              shadowRadius: v.shadowRadius,
+              elevation: v.elevation,
+            } : {},
+          },
           style,
         ]}
-        android_ripple={onPress ? { color: colors.primary, borderless: false } : undefined}
-        {...props}
+        testID={testID}
+        android_ripple={onPress ? { color: colors.caution + '20', borderless: false } : undefined}
       >
         {children}
       </Component>
@@ -81,119 +103,78 @@ export const Card = React.forwardRef<View, CardProps>(
 
 Card.displayName = 'Card';
 
-// ============================================
-// Card Sub-components
-// ============================================
-
-interface CardHeaderProps extends React.ComponentPropsWithoutRef<typeof View> {
-  title: string;
+export const CardHeader = ({
+  title,
+  subtitle,
+  children,
+  style
+}: {
+  title?: string;
   subtitle?: string;
-  action?: React.ReactNode;
-  badge?: React.ReactNode;
-}
+  children?: React.ReactNode;
+  style?: ViewStyle
+}) => (
+  <View style={[styles.header, style]}>
+    {title && <CardTitle>{title}</CardTitle>}
+    {subtitle && <CardSubtitle>{subtitle}</CardSubtitle>}
+    {children}
+  </View>
+);
 
-export const CardHeader = ({ title, subtitle, action, badge, style, children, ...props }: CardHeaderProps) => {
-  const { colors, spacing, typography, radius } = useTheme();
-
+export const CardTitle = ({ children, style }: { children: React.ReactNode; style?: ViewStyle }) => {
+  const { colors, typography } = useTheme();
   return (
-    <View style={[styles.header, { gap: spacing[1], marginBottom: spacing[3] }, style]} {...props}>
-      <View style={styles.headerRow}>
-        <View style={styles.headerContent}>
-          <Text
-            style={[
-              styles.title,
-              { color: colors.foreground, fontFamily: typography.fontFamily.mono, fontWeight: typography.fontWeight.bold, letterSpacing: 0.5 },
-            ]}
-          >
-            {title}
-          </Text>
-          {subtitle && (
-            <Text
-              style={[
-                styles.subtitle,
-                { color: colors.mutedForeground, fontFamily: typography.fontFamily.mono, fontSize: 12 },
-              ]}
-            >
-              {subtitle}
-            </Text>
-          )}
-        </View>
-        <View style={styles.headerActions}>
-          {badge && badge}
-          {action && <View style={styles.headerAction}>{action}</View>}
-        </View>
-      </View>
+    <Text style={[
+      styles.title,
+      { color: colors.textPrimary, fontFamily: typography.fontFamily.sans, fontWeight: typography.fontWeight.medium },
+      style,
+    ]}>
       {children}
-    </View>
+    </Text>
   );
 };
 
-interface CardContentProps extends React.ComponentPropsWithoutRef<typeof View> {}
-
-export const CardContent = ({ style, children, ...props }: CardContentProps) => {
-  return <View style={[styles.content, style]} {...props}>{children}</View>;
-};
-
-interface CardFooterProps extends React.ComponentPropsWithoutRef<typeof View> {
-  align?: 'start' | 'center' | 'end';
-}
-
-export const CardFooter = ({ align = 'end', style, children, ...props }: CardFooterProps) => {
-  const { spacing } = useTheme();
-  const justifyMap = { start: 'flex-start' as const, center: 'center' as const, end: 'flex-end' as const };
+export const CardSubtitle = ({ children, style }: { children: React.ReactNode; style?: ViewStyle }) => {
+  const { colors, typography } = useTheme();
   return (
-    <View style={[styles.footer, { marginTop: spacing[3], paddingTop: spacing[3], justifyContent: justifyMap[align] }, style]} {...props}>
+    <Text style={[
+      styles.subtitle,
+      { color: colors.textSecondary, fontFamily: typography.fontFamily.sans, fontWeight: typography.fontWeight.normal },
+      style,
+    ]}>
       {children}
-    </View>
+    </Text>
   );
 };
+
+export const CardContent = ({ children, style }: { children: React.ReactNode; style?: ViewStyle }) => (
+  <View style={[styles.content, style]}>{children}</View>
+);
+
+export const CardFooter = ({ children, style }: { children: React.ReactNode; style?: ViewStyle }) => (
+  <View style={[styles.footer, style]}>{children}</View>
+);
 
 const styles = StyleSheet.create({
   base: {
-    width: '100%',
+    overflow: 'hidden',
   },
   header: {
-    width: '100%',
-  },
-  headerRow: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    justifyContent: 'space-between',
-    width: '100%',
-  },
-  headerContent: {
-    flex: 1,
-  },
-  headerActions: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: 8,
-  },
-  headerAction: {
-    justifyContent: 'center',
-    alignItems: 'center',
+    marginBottom: 12,
   },
   title: {
     fontSize: 18,
     lineHeight: 24,
-    includeFontPadding: false,
-    letterSpacing: 0.5,
   },
   subtitle: {
-    fontSize: 12,
-    lineHeight: 18,
-    includeFontPadding: false,
-    marginTop: 2,
+    fontSize: 14,
+    lineHeight: 20,
+    marginTop: 4,
   },
-  content: {
-    width: '100%',
-  },
+  content: {},
   footer: {
-    width: '100%',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+    marginTop: 16,
+    paddingTop: 16,
     borderTopWidth: 1,
-    borderTopColor: '#2a2a2a',
   },
 });

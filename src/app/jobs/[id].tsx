@@ -339,7 +339,7 @@ export default function JobDetailScreen() {
           <Text variant="caption" color="muted" style={styles.sectionTitle}>
             PRICING BREAKDOWN
           </Text>
-          <Card variant="filled" style={styles.pricingCard}>
+          <Card variant="elevated" style={styles.pricingCard}>
             <PricingRow label="BASE CHARGE" value={`${booking.durationHours}h × ${formatCurrency(booking.ratePerHour)}/hr`} amount={formatCurrency(booking.ratePerHour * booking.durationHours)} />
             <PricingRow label="PLATFORM FEE (10%)" value="" amount={formatCurrency(booking.platformFee)} />
             {booking.fuelCharges && booking.fuelCharges > 0 && (
@@ -434,7 +434,7 @@ export default function JobDetailScreen() {
             <Text variant="caption" color="muted" style={styles.sectionTitle}>
               NOTES
             </Text>
-            <Card variant="filled" style={styles.notesCard}>
+            <Card variant="elevated" style={styles.notesCard}>
               <Text variant="body-sm" color="foreground">{booking.notes}</Text>
             </Card>
           </View>
@@ -590,7 +590,7 @@ const CancelModal = ({ onClose, onConfirm }: { onClose: () => void; onConfirm: (
           <Button variant="outline" size="md" fullWidth onPress={onClose}>
             KEEP BOOKING
           </Button>
-          <Button variant="destructive" size="md" fullWidth onPress={onConfirm}>
+          <Button variant="danger" size="md" fullWidth onPress={onConfirm}>
             CONFIRM CANCELLATION
           </Button>
         </View>

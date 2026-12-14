@@ -324,7 +324,7 @@ export default function SettingsScreen() {
 
         {/* Logout */}
         <View style={styles.section}>
-          <Button variant="destructive" size="lg" fullWidth onPress={handleLogout} style={styles.logoutButton}>
+          <Button variant="danger" size="lg" fullWidth onPress={handleLogout} style={styles.logoutButton}>
             <Ionicons name="log-out-outline" size={20} color={colors.destructiveForeground} style={{ marginRight: 8 }} />
             LOGOUT
           </Button>

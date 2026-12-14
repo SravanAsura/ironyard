@@ -183,25 +183,25 @@ export default function SiteDetailScreen() {
               SITE METRICS
             </Text>
             <View style={styles.metricsGrid}>
-              <Card variant="filled" style={styles.metricCard}>
+              <Card variant="elevated" style={styles.metricCard}>
                 <Text variant="caption" color="muted" style={styles.metricLabel}>ACTIVE VEHICLES</Text>
                 <Text variant="h2" weight="bold" color="primary" style={{ fontFamily: theme.typography.fontFamily.mono }}>
                   {site.activeVehiclesCount}
                 </Text>
               </Card>
-              <Card variant="filled" style={styles.metricCard}>
+              <Card variant="elevated" style={styles.metricCard}>
                 <Text variant="caption" color="muted" style={styles.metricLabel}>TOTAL BOOKINGS</Text>
                 <Text variant="h2" weight="bold" color="foreground" style={{ fontFamily: theme.typography.fontFamily.mono }}>
                   {site.totalBookings}
                 </Text>
               </Card>
-              <Card variant="filled" style={styles.metricCard}>
+              <Card variant="elevated" style={styles.metricCard}>
                 <Text variant="caption" color="muted" style={styles.metricLabel}>AREA</Text>
                 <Text variant="h2" weight="bold" color="foreground" style={{ fontFamily: theme.typography.fontFamily.mono }}>
                   {site.areaSqFt ? `${(site.areaSqFt / 100000).toFixed(1)} LAKH SQ FT` : 'N/A'}
                 </Text>
               </Card>
-              <Card variant="filled" style={styles.metricCard}>
+              <Card variant="elevated" style={styles.metricCard}>
                 <Text variant="caption" color="muted" style={styles.metricLabel}>SAFETY SCORE</Text>
                 <Text variant="h2" weight="bold" color={site.safetyScore && site.safetyScore >= 8 ? 'success' : site.safetyScore && site.safetyScore >= 6 ? 'warning' : 'destructive'} style={{ fontFamily: theme.typography.fontFamily.mono }}>
                   {site.safetyScore ? `${site.safetyScore}/10` : 'N/A'}
@@ -365,7 +365,7 @@ export default function SiteDetailScreen() {
               <Text variant="caption" color="muted" style={styles.sectionTitle}>
                 SITE NOTES
               </Text>
-              <Card variant="filled" style={styles.notesCard}>
+              <Card variant="elevated" style={styles.notesCard}>
                 <Text variant="body-sm" color="foreground">{site.notes}</Text>
               </Card>
             </View>

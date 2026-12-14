@@ -69,7 +69,7 @@ export default function FleetScreen() {
       contentContainerStyle={styles.content}
     >
       {/* Premium Header */}
-      <Card variant="premium" padding="lg" style={styles.headerCard}>
+      <Card variant="elevated" padding="lg" style={styles.headerCard}>
         <View style={styles.headerContent}>
           <View style={styles.headerText}>
             <Text variant="h2" weight="bold" color="foreground">
@@ -91,7 +91,7 @@ export default function FleetScreen() {
       </Card>
 
       {/* Filter Bar */}
-      <Card variant="premium" padding="lg">
+      <Card variant="elevated" padding="lg">
         <FilterBar
           selectedTypes={filters.type || []}
           selectedStatuses={filters.status || []}
@@ -143,7 +143,7 @@ export default function FleetScreen() {
           <Text variant="body" color="muted">LOADING FLEET DATA...</Text>
         </View>
       ) : filteredVehicles.length === 0 ? (
-        <Card variant="premium" padding="xl" style={styles.emptyCard}>
+        <Card variant="elevated" padding="xl" style={styles.emptyCard}>
           <Text style={styles.emptyIcon}>{hasActiveFilters > 0 ? '🔍' : '🚜'}</Text>
           <Text variant="h4" weight="semibold" color="foreground" style={styles.emptyTitle}>
             {hasActiveFilters > 0 ? 'NO MATCHES FOUND' : 'NO EQUIPMENT AVAILABLE'}

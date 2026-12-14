@@ -1,6 +1,6 @@
 // ============================================
-// IRONYARD - Premium Badge Component
-// Industrial/Construction Theme with Elevated Design System
+// IRONYARD - Aurora Command Badge Component
+// Premium dark surfaces, amber brand, Manrope typography
 // ============================================
 
 import React from 'react';
@@ -24,25 +24,25 @@ export const Badge = ({
   style,
   onPress,
 }: BadgeProps) => {
-  const { colors, spacing, typography, radius, shadows, gradients, elevation } = useTheme();
+  const { colors, spacing, typography, radius, shadows, elevation } = useTheme();
 
   const variantStyles = {
-    default: { bg: colors.caution, color: colors.textInverse, borderColor: colors.caution },
-    success: { bg: colors.success, color: colors.textPrimary, borderColor: colors.success },
-    warning: { bg: colors.warning, color: colors.textInverse, borderColor: colors.warning },
-    danger: { bg: colors.danger, color: colors.textPrimary, borderColor: colors.danger },
-    info: { bg: colors.info, color: colors.textPrimary, borderColor: colors.info },
-    outline: { bg: colors.bgCard, color: colors.foreground, borderColor: colors.border },
-    premium: { bg: colors.primary, color: colors.textPrimary, borderColor: colors.primary },
+    default: { bg: colors.caution, color: colors.bg, borderColor: colors.caution },
+    success: { bg: colors.success, color: colors.bg, borderColor: colors.success },
+    warning: { bg: colors.warning, color: colors.bg, borderColor: colors.warning },
+    danger: { bg: colors.danger, color: colors.bg, borderColor: colors.danger },
+    info: { bg: colors.info, color: colors.bg, borderColor: colors.info },
+    outline: { bg: 'transparent', color: colors.textPrimary, borderColor: colors.border },
+    premium: { bg: colors.caution, color: colors.bg, borderColor: colors.caution },
   };
 
   const sizeStyles = {
-    xs: { px: 6, py: 2, fontSize: 10, gap: 4, dotSize: 4 },
-    sm: { px: 8, py: 3, fontSize: 11, gap: 4, dotSize: 5 },
-    md: { px: 10, py: 4, fontSize: 12, gap: 6, dotSize: 6 },
-    lg: { px: 12, py: 5, fontSize: 14, gap: 8, dotSize: 8 },
-    xl: { px: 16, py: 6, fontSize: 16, gap: 8, dotSize: 10 },
-    full: { px: 12, py: 5, fontSize: 14, gap: 8, dotSize: 8, minWidth: '100%' },
+    xs: { px: 6, py: 2, fontSize: typography.fontSize.xs, gap: 4, dotSize: 4 },
+    sm: { px: 8, py: 3, fontSize: typography.fontSize.xs, gap: 4, dotSize: 5 },
+    md: { px: 10, py: 4, fontSize: typography.fontSize.sm, gap: 6, dotSize: 6 },
+    lg: { px: 12, py: 5, fontSize: typography.fontSize.md, gap: 8, dotSize: 8 },
+    xl: { px: 16, py: 6, fontSize: typography.fontSize.lg, gap: 8, dotSize: 10 },
+    full: { px: 12, py: 5, fontSize: typography.fontSize.md, gap: 8, dotSize: 8, minWidth: '100%' },
   };
 
   const v = variantStyles[variant];
@@ -66,10 +66,10 @@ export const Badge = ({
           {
             color: v.color,
             fontSize: s.fontSize,
-            fontFamily: typography.fontFamily.mono,
-            fontWeight: '600',
+            fontFamily: typography.fontFamily.sans,
+            fontWeight: typography.fontWeight.medium,
             includeFontPadding: false,
-            letterSpacing: 0.5,
+            letterSpacing: 0.3,
           },
         ]}
       >
@@ -83,7 +83,7 @@ export const Badge = ({
     {
       backgroundColor: v.bg,
       borderColor: v.borderColor,
-      borderWidth: 1,
+      borderWidth: variant === 'outline' ? 1 : 0,
       borderRadius: 999,
       paddingHorizontal: s.px,
       paddingVertical: s.py,
@@ -92,14 +92,14 @@ export const Badge = ({
       alignItems: 'center' as const,
       justifyContent: 'center',
     },
-    variant === 'outline' && { backgroundColor: colors.bgCard },
-    variant === 'premium' && { ...elevation.premiumGlow },
+    variant === 'outline' && { backgroundColor: 'transparent' },
+    variant === 'premium' && { ...elevation.level2 },
     style,
   ];
 
   if (onPress) {
     return (
-      <TouchableOpacity onPress={onPress} style={containerStyle}>
+      <TouchableOpacity onPress={onPress} style={containerStyle} activeOpacity={0.8}>
         {inner}
       </TouchableOpacity>
     );

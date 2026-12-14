@@ -1,16 +1,17 @@
 // ============================================
-// IRONYARD - Premium Select Component
-// Industrial/Construction Theme with Elevated Design System
+// IRONYARD - Aurora Command Select Component
+// Premium dark surfaces, amber brand, Manrope typography
 // ============================================
 
 import React from 'react';
-import { View, Text, StyleSheet, Pressable, Modal, FlatList, Animated, TextInput } from 'react-native';
+import { View, Text, StyleSheet, Pressable, Modal, FlatList, Animated, TextInput, Easing } from 'react-native';
 import { useTheme } from '@/hooks/useTheme';
 
 interface SelectOption {
   value: string;
   label: string;
   disabled?: boolean;
+  icon?: React.ReactNode;
 }
 
 interface SelectProps {
@@ -44,7 +45,7 @@ export const Select = ({
   containerStyle,
   style,
 }: SelectProps) => {
-  const { colors, spacing, radius, typography, shadows, gradients, interactions, animation, elevation } = useTheme();
+  const { colors, spacing, radius, typography, animation, easing, elevation } = useTheme();
   const [expanded, setExpanded] = React.useState(false);
   const [searchText, setSearchText] = React.useState('');
   const [anim] = React.useState(new Animated.Value(0));
@@ -56,7 +57,7 @@ export const Select = ({
   const selectedOption = options.find((opt) => opt.value === value);
 
   const hasError = !!error;
-  const borderColor = hasError ? colors.danger : expanded ? colors.primary : colors.border;
+  const borderColor = hasError ? colors.danger : expanded ? colors.caution : colors.border;
 
   const toggleExpanded = () => {
     if (!disabled) {
@@ -64,6 +65,7 @@ export const Select = ({
       Animated.timing(anim, {
         toValue: expanded ? 0 : 1,
         duration: animation.fast,
+        easing: Easing.out(Easing.cubic),
         useNativeDriver: false,
       }).start();
     }
@@ -81,18 +83,19 @@ export const Select = ({
       style={[
         styles.option,
         {
-          backgroundColor: item.disabled ? colors.bg : 'transparent',
+          backgroundColor: item.disabled ? colors.bgElevated : 'transparent',
           opacity: item.disabled ? 0.5 : 1,
         },
       ]}
     >
       <View style={styles.optionContent}>
+        {item.icon && <View style={styles.optionIcon}>{item.icon}</View>}
         <Text
           style={[
             styles.optionText,
             {
-              color: item.disabled ? colors.mutedForeground : colors.foreground,
-              fontFamily: typography.fontFamily.mono,
+              color: item.disabled ? colors.textMuted : colors.textPrimary,
+              fontFamily: typography.fontFamily.sans,
               fontSize: typography.fontSize.md,
               fontWeight: item.disabled ? typography.fontWeight.normal : typography.fontWeight.medium,
             },
@@ -101,7 +104,7 @@ export const Select = ({
           {item.label}
         </Text>
         {selectedOption?.value === item.value && !item.disabled && (
-          <Text style={[styles.checkmark, { color: colors.primary }]}>✓</Text>
+          <Text style={[styles.checkmark, { color: colors.caution }]}>✓</Text>
         )}
       </View>
     </Pressable>
@@ -114,8 +117,8 @@ export const Select = ({
           style={[
             styles.label,
             {
-              color: hasError ? colors.danger : colors.mutedForeground,
-              fontFamily: typography.fontFamily.mono,
+              color: hasError ? colors.danger : colors.textMuted,
+              fontFamily: typography.fontFamily.sans,
               fontSize: typography.fontSize.xs,
             },
           ]}
@@ -131,13 +134,14 @@ export const Select = ({
           {
             borderColor,
             borderWidth: expanded || hasError ? 2 : 1,
-            backgroundColor: disabled ? colors.muted : colors.bgCard,
-            borderRadius: radius.lg,
+            backgroundColor: disabled ? colors.bgElevated : colors.bgElevated,
+            borderRadius: radius.md,
             minHeight: 48,
-            paddingHorizontal: spacing[3],
+            paddingHorizontal: spacing[4],
             flexDirection: 'row',
             alignItems: 'center',
             justifyContent: 'space-between',
+            ...elevation.level1,
           },
         ]}
       >
@@ -145,8 +149,8 @@ export const Select = ({
           style={[
             styles.triggerText,
             {
-              color: value ? colors.foreground : colors.mutedForeground,
-              fontFamily: typography.fontFamily.mono,
+              color: value ? colors.textPrimary : colors.textMuted,
+              fontFamily: typography.fontFamily.sans,
               fontSize: typography.fontSize.md,
             },
           ]}
@@ -172,8 +176,10 @@ export const Select = ({
                 {
                   maxHeight: maxHeight,
                   borderRadius: radius.lg,
-                  backgroundColor: colors.bgCard,
+                  backgroundColor: colors.bgElevated,
                   ...elevation.level3,
+                  borderWidth: 1,
+                  borderColor: colors.border,
                 },
               ]}
             >
@@ -183,8 +189,20 @@ export const Select = ({
                     placeholder="Search..."
                     value={searchText}
                     onChangeText={setSearchText}
-                    style={styles.searchInput}
-                    placeholderTextColor={colors.mutedForeground}
+                    style={[
+                      styles.searchInput,
+                      {
+                        color: colors.textPrimary,
+                        fontFamily: typography.fontFamily.sans,
+                        fontSize: typography.fontSize.md,
+                        backgroundColor: colors.bgElevated,
+                        borderColor: colors.border,
+                        borderWidth: 1,
+                        borderRadius: radius.sm,
+                        paddingHorizontal: spacing[3],
+                        paddingVertical: spacing[2],
+                      },
+                    ]}
                   />
                 </View>
               )}
@@ -201,8 +219,8 @@ export const Select = ({
                     style={[
                       styles.emptyText,
                       {
-                        color: colors.mutedForeground,
-                        fontFamily: typography.fontFamily.mono,
+                        color: colors.textMuted,
+                        fontFamily: typography.fontFamily.sans,
                       },
                     ]}
                   >
@@ -220,8 +238,8 @@ export const Select = ({
           style={[
             styles.helperText,
             {
-              color: error ? colors.danger : colors.mutedForeground,
-              fontFamily: typography.fontFamily.mono,
+              color: error ? colors.danger : colors.textMuted,
+              fontFamily: typography.fontFamily.sans,
               fontSize: typography.fontSize.xs,
             },
           ]}
@@ -250,7 +268,7 @@ const styles = StyleSheet.create({
   },
   chevron: {
     fontSize: 14,
-    color: '#ffb800',
+    color: '#F59E0B',
     marginLeft: 8,
   },
   modalOverlay: {
@@ -258,19 +276,17 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-start',
     paddingTop: 100,
     paddingHorizontal: 16,
-    backgroundColor: '#00000080',
+    backgroundColor: 'rgba(0, 0, 0, 0.6)',
   },
   dropdown: {
     width: '100%',
     maxHeight: 300,
-    borderWidth: 1,
-    borderColor: '#444',
     overflow: 'hidden',
   },
   searchWrapper: {
     padding: 16,
     borderBottomWidth: 1,
-    borderBottomColor: '#333',
+    borderBottomColor: '#2a2a2a',
   },
   searchInput: {
     marginBottom: 0,
@@ -279,15 +295,18 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   option: {
-    paddingVertical: 12,
-    paddingHorizontal: 12,
+    paddingVertical: 14,
+    paddingHorizontal: 16,
     borderBottomWidth: 1,
-    borderBottomColor: '#222',
+    borderBottomColor: '#1a1a1a',
   },
   optionContent: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+  },
+  optionIcon: {
+    marginRight: 12,
   },
   optionText: {
     includeFontPadding: false,

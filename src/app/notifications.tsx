@@ -193,13 +193,14 @@ const NotificationCard = ({
   const iconName = getIcon(notification.type);
   const iconColor = getColor(notification.type);
 
-  return (
+  const cardStyle = notification.read
+      ? [styles.notificationCard]
+      : [styles.notificationCard, styles.notificationCardUnread];
+
+    return (
     <Card
-      variant={notification.read ? 'outlined' : 'filled'}
-      style={[
-        styles.notificationCard,
-        !notification.read && styles.notificationCardUnread,
-      ]}
+      variant={notification.read ? 'outlined' : 'elevated'}
+      style={cardStyle}
       onPress={onPress}
     >
       <View style={styles.notificationRow}>
@@ -299,6 +300,7 @@ const styles = StyleSheet.create({
   },
   notificationCardUnread: {
     backgroundColor: 'rgba(255, 193, 7, 0.05)',
+    borderWidth: 1,
     borderColor: 'rgba(255, 193, 7, 0.3)',
   },
   notificationRow: {

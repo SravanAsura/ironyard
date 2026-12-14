@@ -1,18 +1,17 @@
 // ============================================
-// IRONYARD - Premium Button Component
-// Industrial/Construction Theme with Micro-interactions
+// IRONYARD - Aurora Command Button Component
+// Premium dark surfaces, amber brand, Manrope typography
 // ============================================
 
 import React from 'react';
 import { Pressable, Text, StyleSheet, View, PressableProps, StyleProp, ViewStyle, Animated, Platform } from 'react-native';
 import { useTheme } from '@/hooks/useTheme';
-import { tints } from '@/styles/theme';
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 interface ButtonProps extends Omit<PressableProps, 'style'> {
-  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'success' | 'warning' | 'danger' | 'destructive';
-  size?: 'xs' | 'sm' | 'md' | 'lg';
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'success' | 'warning' | 'danger';
+  size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
   fullWidth?: boolean;
   loading?: boolean;
   leftIcon?: React.ReactNode;
@@ -78,59 +77,45 @@ export const Button = React.forwardRef<View, ButtonProps>(
 
     const variantStyles = {
       primary: {
-        backgroundColor: colors.primary,
-        borderColor: colors.primary,
-        textColor: colors.textInverse,
-        gradientColors: gradients.primary.colors,
-        shadow: elevation.premiumGlow,
+        backgroundColor: colors.brand,
+        borderColor: colors.brand,
+        textColor: colors.surface,
+        shadow: elevation.level2,
       },
       secondary: {
-        backgroundColor: colors.info,
-        borderColor: colors.info,
-        textColor: colors.textInverse,
-        gradientColors: gradients.secondary.colors,
-        shadow: shadows.md,
+        backgroundColor: colors.surfaceElevated,
+        borderColor: colors.borderSubtle,
+        textColor: colors.text,
+        shadow: shadows.none,
       },
       outline: {
         backgroundColor: 'transparent',
-        borderColor: colors.border,
-        textColor: colors.textPrimary,
-        gradientColors: null,
+        borderColor: colors.borderSubtle,
+        textColor: colors.text,
         shadow: shadows.none,
       },
       ghost: {
         backgroundColor: 'transparent',
         borderColor: 'transparent',
-        textColor: colors.textPrimary,
-        gradientColors: null,
+        textColor: colors.textMuted,
         shadow: shadows.none,
       },
       success: {
         backgroundColor: colors.success,
         borderColor: colors.success,
-        textColor: colors.textInverse,
-        gradientColors: gradients.success.colors,
-        shadow: shadows.caution,
+        textColor: colors.surface,
+        shadow: { shadowColor: colors.success, shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.3, shadowRadius: 12, elevation: 6 },
       },
       warning: {
         backgroundColor: colors.warning,
         borderColor: colors.warning,
-        textColor: colors.textInverse,
-        gradientColors: gradients.primary.colors,
-        shadow: shadows.glow.md,
+        textColor: colors.surface,
+        shadow: { shadowColor: colors.warning, shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.3, shadowRadius: 12, elevation: 6 },
       },
       danger: {
         backgroundColor: colors.danger,
         borderColor: colors.danger,
-        textColor: colors.textInverse,
-        gradientColors: [colors.danger, tints.danger[700]],
-        shadow: { shadowColor: colors.danger, shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.3, shadowRadius: 12, elevation: 6 },
-      },
-      destructive: {
-        backgroundColor: colors.danger,
-        borderColor: colors.danger,
-        textColor: colors.textInverse,
-        gradientColors: [colors.danger, tints.danger[700]],
+        textColor: colors.surface,
         shadow: { shadowColor: colors.danger, shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.3, shadowRadius: 12, elevation: 6 },
       },
     };
@@ -190,8 +175,8 @@ export const Button = React.forwardRef<View, ButtonProps>(
         style={({ pressed }) => [
           styles.base,
           {
-            backgroundColor: isDisabled ? colors.muted : v.backgroundColor,
-            borderColor: isDisabled ? colors.muted : v.borderColor,
+            backgroundColor: isDisabled ? colors.borderSubtle : v.backgroundColor,
+            borderColor: isDisabled ? colors.borderSubtle : v.borderColor,
             borderWidth: (variant === 'outline' || variant === 'ghost') ? 1 : 0,
             borderRadius: radius.md,
             paddingVertical: s.paddingVertical,
@@ -203,10 +188,11 @@ export const Button = React.forwardRef<View, ButtonProps>(
             gap: s.gap,
             opacity: isDisabled ? opacity.disabled : pressed ? 0.9 : 1,
             transform: [{ scale: scaleAnim }],
+            ...(v.shadow && !isDisabled ? v.shadow : {}),
           },
           style,
         ]}
-        android_ripple={variant === 'primary' ? { color: 'rgba(255, 255, 255, 0.1)' } : { color: colors.mutedForeground, borderless: false }}
+        android_ripple={variant === 'primary' ? { color: 'rgba(255, 255, 255, 0.1)' } : { color: colors.borderSubtle, borderless: false }}
         {...props}
       >
         {loading ? (
@@ -220,7 +206,7 @@ export const Button = React.forwardRef<View, ButtonProps>(
                 {
                   color: v.textColor,
                   fontSize: s.fontSize,
-                  fontFamily: typography.fontFamily.mono,
+                  fontFamily: typography.fontFamily.sans,
                   fontWeight: typography.fontWeight.medium,
                 },
               ]}

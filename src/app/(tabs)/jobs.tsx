@@ -116,7 +116,7 @@ export default function JobsScreen() {
       </Animated.View>
 
       {/* Filter Tabs */}
-      <Card variant="premium" padding="lg">
+      <Card variant="elevated" padding="lg">
         <View style={styles.filterTabs}>
           {FILTERS.map((filter) => (
             <Pressable
@@ -151,7 +151,7 @@ export default function JobsScreen() {
 
       {/* Active Shift Banner */}
       {activeFilter !== 'past' && activeFilter !== 'upcoming' && getActiveBookings().length > 0 && (
-        <Card variant="premium" padding="lg" style={styles.activeBanner}>
+        <Card variant="elevated" padding="lg" style={styles.activeBanner}>
           <View style={styles.activeBannerContent}>
             <Text style={styles.activeBannerIcon}>🔴</Text>
             <View style={styles.activeBannerText}>
@@ -175,7 +175,7 @@ export default function JobsScreen() {
 
       {/* Booking List */}
       {filteredBookings.length === 0 ? (
-        <Card variant="premium" padding="xl" style={styles.emptyCard}>
+        <Card variant="elevated" padding="xl" style={styles.emptyCard}>
           <Text style={styles.emptyIcon}>
             {activeFilter === 'active' ? '🔄' : activeFilter === 'upcoming' ? '📅' : '📦'}
           </Text>

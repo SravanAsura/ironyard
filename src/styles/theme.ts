@@ -5,79 +5,86 @@ const IS_WEB = Platform.OS === 'web';
 const IS_MOBILE = Platform.OS === 'ios' || Platform.OS === 'android';
 
 // ============================================
-// COLOR SYSTEM - Industrial/Construction Palette
+// COLOR SYSTEM - Aurora Command Industrial Dark Theme
 // ============================================
 export const colors = {
-  // Core surfaces
-  bg: '#14181c',
-  bgElevated: '#1e242b',
-  bgCard: '#1a1f24',
-  bgInput: '#242a31',
+  // Core surfaces (Obsidian dark base)
+  bg: '#050505',
+  bgElevated: '#121216',
+  bgCard: '#0E0E12',
+  bgInput: '#18181F',
 
   // Borders
-  border: '#353d47',
-  borderStrong: '#4a5461',
-  borderFocus: '#ffb800',
+  border: '#272730',
+  borderStrong: '#3F3F4E',
+  borderFocus: '#F59E0B',
 
   // Text
-  textPrimary: '#f0f0eb',
-  textSecondary: '#b8b4ab',
-  textMuted: '#8a867d',
-  textInverse: '#14181c',
+  textPrimary: '#FAFAFA',
+  textSecondary: '#A1A1AA',
+  textMuted: '#71717A',
+  textInverse: '#050505',
 
-  // Brand - Caution Yellow
-  caution: '#ffb800',
-  cautionHover: '#ffcc00',
-  cautionDim: '#cc9200',
-  cautionBg: 'rgba(255, 184, 0, 0.1)',
-  cautionText: '#1a1f24',
+  // Brand - Aurora Amber / Caution Yellow
+  caution: '#F59E0B',
+  cautionHover: '#FBBF24',
+  cautionDim: '#D97706',
+  cautionBg: 'rgba(245, 158, 11, 0.1)',
+  cautionText: '#050505',
 
   // Vehicle type colors
-  jcb: '#ff6b00',
-  excavator: '#ffb800',
-  tractor: '#2ecc71',
-  lorry: '#3498db',
-  tipper: '#e74c3c',
-  crane: '#9b59b6',
+  jcb: '#F97316',
+  excavator: '#F59E0B',
+  tractor: '#10B981',
+  lorry: '#3B82F6',
+  tipper: '#EF4444',
+  crane: '#8B5CF6',
 
   // Status
-  success: '#2ecc71',
-  successBg: 'rgba(46, 204, 113, 0.1)',
-  warning: '#ffb800',
-  warningBg: 'rgba(255, 184, 0, 0.1)',
-  danger: '#e74c3c',
-  dangerBg: 'rgba(231, 76, 60, 0.1)',
-  info: '#3498db',
-  infoBg: 'rgba(52, 152, 219, 0.1)',
+  success: '#10B981',
+  successBg: 'rgba(16, 185, 129, 0.1)',
+  warning: '#F59E0B',
+  warningBg: 'rgba(245, 158, 11, 0.1)',
+  danger: '#EF4444',
+  dangerBg: 'rgba(239, 68, 68, 0.1)',
+  info: '#3B82F6',
+  infoBg: 'rgba(59, 130, 246, 0.1)',
 
   // Semantic
-  online: '#2ecc71',
-  busy: '#ffb800',
-  offline: '#8a867d',
-  maintenance: '#e74c3c',
+  online: '#10B981',
+  busy: '#F59E0B',
+  offline: '#71717A',
+  maintenance: '#EF4444',
 
   // Overlay
-  overlay: 'rgba(0, 0, 0, 0.7)',
-  overlayStrong: 'rgba(0, 0, 0, 0.85)',
+  overlay: 'rgba(5, 5, 5, 0.75)',
+  overlayStrong: 'rgba(5, 5, 5, 0.9)',
 
-  // Legacy aliases used across screens
-  primary: '#FFB800',
-  background: '#14181c',
-  card: '#1a1f24',
-  text: '#f0f0eb',
-  mutedForeground: '#8a867d',
-  primaryForeground: '#14181c',
-  foreground: '#f0f0eb',
-  muted: '#8a867d',
-  destructive: '#e74c3c',
-  destructiveForeground: '#f0f0eb',
-  successForeground: '#f0f0eb',
-  warningForeground: '#14181c',
-  infoForeground: '#f0f0eb',
+  // Legacy aliases used across screens (NEW + OLD names both work)
+  primary: '#F59E0B',
+  background: '#050505',
+  card: '#0E0E12',
+  text: '#FAFAFA',
+  mutedForeground: '#71717A',
+  primaryForeground: '#050505',
+  foreground: '#FAFAFA',
+  muted: '#71717A',
+  destructive: '#EF4444',
+  destructiveForeground: '#FAFAFA',
+  successForeground: '#FAFAFA',
+  warningForeground: '#050505',
+  infoForeground: '#FAFAFA',
+
+  // Extra legacy aliases that components reference
+  brand: '#F59E0B',
+  surface: '#0E0E12',
+  surfaceElevated: '#121216',
+  borderSubtle: '#3F3F4E',
+  surfaceMuted: '#18181F',
 };
 
 // ============================================
-// SPACING SYSTEM
+// SPACING SYSTEM (Tailwind-aligned)
 // ============================================
 export const spacing = {
   0: 0,
@@ -89,6 +96,10 @@ export const spacing = {
   6: 24,
   7: 28,
   8: 32,
+  10: 40,
+  12: 48,
+  16: 64,
+  20: 80,
   xs: 4,
   sm: 8,
   md: 12,
@@ -98,23 +109,22 @@ export const spacing = {
   xxxl: 32,
   page: IS_WEB ? 32 : 16,
   panel: 16,
-  card: 12,
+  card: 16,
 } as const;
 
 // ============================================
-// TYPOGRAPHY - Monospace-first Industrial Feel
+// TYPOGRAPHY - Clean Sans & Tabular Mono
 // ============================================
 export const fontFamily = {
-  mono: IS_WEB ? "'JetBrains Mono', 'Fira Code', monospace" : 'JetBrainsMono-Regular',
-  monoMedium: IS_WEB ? "'JetBrains Mono', 'Fira Code', monospace" : 'JetBrainsMono-Medium',
-  monoBold: IS_WEB ? "'JetBrains Mono', 'Fira Code', monospace" : 'JetBrainsMono-Bold',
-  sans: IS_WEB ? "'Inter', -apple-system, BlinkMacSystemFont, sans-serif" : 'Inter-Regular',
-  sansMedium: IS_WEB ? "'Inter', -apple-system, BlinkMacSystemFont, sans-serif" : 'Inter-Medium',
-  sansBold: IS_WEB ? "'Inter', -apple-system, BlinkMacSystemFont, sans-serif" : 'Inter-Bold',
+  mono: IS_WEB ? "'JetBrains Mono', monospace" : 'JetBrainsMono-Regular',
+  monoMedium: IS_WEB ? "'JetBrains Mono', monospace" : 'JetBrainsMono-Medium',
+  monoBold: IS_WEB ? "'JetBrains Mono', monospace" : 'JetBrainsMono-Bold',
+  sans: IS_WEB ? "'Manrope', 'Inter', -apple-system, sans-serif" : 'Inter-Regular',
+  sansMedium: IS_WEB ? "'Manrope', 'Inter', -apple-system, sans-serif" : 'Inter-Medium',
+  sansBold: IS_WEB ? "'Manrope', 'Inter', -apple-system, sans-serif" : 'Inter-Bold',
 };
 
 export const typography = {
-  // Scale maps used by ui components
   fontSize: {
     xs: IS_WEB ? 11 : 10,
     sm: IS_WEB ? 13 : 12,
@@ -137,38 +147,34 @@ export const typography = {
     semibold: '600' as const,
     bold: '700' as const,
   },
-  // Display
   display: {
-    fontFamily: fontFamily.monoBold,
-    fontSize: IS_WEB ? 36 : 28,
-    lineHeight: IS_WEB ? 44 : 36,
-    letterSpacing: 1,
+    fontFamily: fontFamily.sansBold,
+    fontSize: IS_WEB ? 38 : 30,
+    lineHeight: IS_WEB ? 46 : 38,
+    letterSpacing: -0.5,
     fontWeight: '700' as const,
   },
-  // Convenience top-level aliases used across screens
   fontFamily: {
     mono: fontFamily.mono,
     sans: fontFamily.sans,
     monoBold: fontFamily.monoBold,
     monoMedium: fontFamily.monoMedium,
-    display: fontFamily.monoBold,
+    display: fontFamily.sansBold,
   },
   headline: {
-    fontFamily: fontFamily.monoBold,
-    fontSize: IS_WEB ? 24 : 20,
-    lineHeight: IS_WEB ? 32 : 28,
-    letterSpacing: 0.5,
+    fontFamily: fontFamily.sansBold,
+    fontSize: IS_WEB ? 26 : 22,
+    lineHeight: IS_WEB ? 34 : 28,
+    letterSpacing: -0.3,
     fontWeight: '700' as const,
   },
   title: {
-    fontFamily: fontFamily.monoBold,
+    fontFamily: fontFamily.sansBold,
     fontSize: IS_WEB ? 18 : 16,
     lineHeight: IS_WEB ? 24 : 22,
-    letterSpacing: 0.5,
-    fontWeight: '700' as const,
+    letterSpacing: 0,
+    fontWeight: '600' as const,
   },
-
-  // Body
   bodyLarge: {
     fontFamily: fontFamily.sans,
     fontSize: IS_WEB ? 16 : 15,
@@ -187,13 +193,11 @@ export const typography = {
     lineHeight: IS_WEB ? 18 : 16,
     fontWeight: '400' as const,
   },
-
-  // UI
   label: {
     fontFamily: fontFamily.monoMedium,
     fontSize: IS_WEB ? 11 : 10,
     lineHeight: 14,
-    letterSpacing: 1,
+    letterSpacing: 0.5,
     textTransform: 'uppercase' as const,
     fontWeight: '600' as const,
   },
@@ -201,15 +205,14 @@ export const typography = {
     fontFamily: fontFamily.mono,
     fontSize: IS_WEB ? 11 : 10,
     lineHeight: 14,
-    letterSpacing: 0.5,
+    letterSpacing: 0.2,
     fontWeight: '400' as const,
   },
   button: {
-    fontFamily: fontFamily.monoBold,
-    fontSize: IS_WEB ? 13 : 12,
-    lineHeight: 18,
-    letterSpacing: 1,
-    textTransform: 'uppercase' as const,
+    fontFamily: fontFamily.sansBold,
+    fontSize: IS_WEB ? 14 : 13,
+    lineHeight: 20,
+    letterSpacing: 0.3,
     fontWeight: '700' as const,
   },
   code: {
@@ -218,12 +221,10 @@ export const typography = {
     lineHeight: 16,
     fontWeight: '400' as const,
   },
-
-  // Numbers
   numberLarge: {
     fontFamily: fontFamily.monoBold,
-    fontSize: IS_WEB ? 28 : 24,
-    lineHeight: 36,
+    fontSize: IS_WEB ? 30 : 26,
+    lineHeight: 38,
     fontWeight: '700' as const,
     fontVariant: 'tabular-nums' as const,
   },
@@ -248,11 +249,11 @@ export const typography = {
 // ============================================
 export const radius = {
   none: 0,
-  sm: 4,
-  md: 6,
-  lg: 8,
-  xl: 12,
-  xxl: 16,
+  sm: 6,
+  md: 10,
+  lg: 14,
+  xl: 18,
+  xxl: 24,
   pill: 999,
   circle: 999,
   full: 999,
@@ -271,53 +272,52 @@ export const shadows = {
   },
   sm: {
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.15,
-    shadowRadius: 2,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.2,
+    shadowRadius: 4,
     elevation: 2,
   },
   md: {
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.2,
-    shadowRadius: 8,
-    elevation: 4,
-  },
-  lg: {
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.25,
-    shadowRadius: 16,
-    elevation: 8,
-  },
-  xl: {
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 16 },
+    shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 0.3,
-    shadowRadius: 32,
-    elevation: 12,
-  },
-  caution: {
-    shadowColor: '#ffb800',
-    shadowOffset: { width: 0, height: 0 },
-    shadowOpacity: 0.4,
     shadowRadius: 12,
     elevation: 6,
   },
-  // Premium glow effects
+  lg: {
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 12 },
+    shadowOpacity: 0.4,
+    shadowRadius: 24,
+    elevation: 12,
+  },
+  xl: {
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 20 },
+    shadowOpacity: 0.5,
+    shadowRadius: 40,
+    elevation: 18,
+  },
+  caution: {
+    shadowColor: '#F59E0B',
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.35,
+    shadowRadius: 16,
+    elevation: 8,
+  },
   glow: {
     sm: {
-      shadowColor: colors.primary,
+      shadowColor: '#F59E0B',
       shadowOffset: { width: 0, height: 0 },
       shadowOpacity: 0.3,
       shadowRadius: 8,
       elevation: 4,
     },
     md: {
-      shadowColor: colors.primary,
+      shadowColor: '#F59E0B',
       shadowOffset: { width: 0, height: 0 },
       shadowOpacity: 0.5,
-      shadowRadius: 16,
+      shadowRadius: 20,
       elevation: 8,
     },
   },
@@ -330,27 +330,27 @@ export const gradients = {
   primary: {
     start: { x: 0, y: 0 },
     end: { x: 1, y: 0 },
-    colors: [colors.primary, colors.cautionHover],
+    colors: ['#F59E0B', '#FBBF24'],
   },
   secondary: {
     start: { x: 0, y: 0 },
     end: { x: 1, y: 0 },
-    colors: [colors.info, colors.infoForeground],
+    colors: ['#3B82F6', '#60A5FA'],
   },
   success: {
     start: { x: 0, y: 0 },
     end: { x: 1, y: 0 },
-    colors: [colors.success, '#10b981'],
+    colors: ['#10B981', '#34D399'],
   },
   background: {
     start: { x: 0, y: 0 },
     end: { x: 1, y: 1 },
-    colors: ['#14181c', '#0a0a0a'],
+    colors: ['#050505', '#0A0A0F'],
   },
   card: {
     start: { x: 0, y: 0 },
     end: { x: 1, y: 1 },
-    colors: ['#1a1f24', '#161b21'],
+    colors: ['#0E0E12', '#14141A'],
   },
 };
 
@@ -358,7 +358,7 @@ export const gradients = {
 // MOTION TIMING FUNCTIONS
 // ============================================
 export const easing = {
-  ease: 'cubic-bezier(0.4, 0, 0.2, 1)',
+  ease: 'cubic-bezier(0.22, 1, 0.36, 1)',
   easeIn: 'cubic-bezier(0.4, 0, 1, 1)',
   easeOut: 'cubic-bezier(0, 0, 0.2, 1)',
   easeInOut: 'cubic-bezier(0.4, 0, 0.2, 1)',
@@ -371,40 +371,40 @@ export const easing = {
 // ============================================
 export const tints = {
   primary: {
-    50: '#fff9e6',
-    100: '#fff2cc',
-    200: '#ffe599',
-    300: '#ffd866',
-    400: '#ffcc33',
-    500: '#ffb800',
-    600: '#e6a600',
-    700: '#cc8e00',
-    800: '#b37600',
-    900: '#995e00',
+    50: '#FFFBEB',
+    100: '#FEF3C7',
+    200: '#FDE68A',
+    300: '#FCD34D',
+    400: '#FBBF24',
+    500: '#F59E0B',
+    600: '#D97706',
+    700: '#B45309',
+    800: '#92400E',
+    900: '#78350F',
   },
   success: {
-    50: '#f0fdf4',
-    100: '#dcfce7',
-    200: '#bbf7d0',
-    300: '#86efac',
-    400: '#22c55e',
-    500: '#2ecc71',
-    600: '#22c55e',
-    700: '#16a34a',
-    800: '#15803d',
-    900: '#166534',
+    50: '#ECFDF5',
+    100: '#D1FAE5',
+    200: '#A7F3D0',
+    300: '#6EE7B7',
+    400: '#34D399',
+    500: '#10B981',
+    600: '#059669',
+    700: '#047857',
+    800: '#065F46',
+    900: '#064E3B',
   },
   danger: {
-    50: '#fef2f2',
-    100: '#fee2e2',
-    200: '#fecaca',
-    300: '#fca5a5',
-    400: '#f87171',
-    500: '#e74c3c',
-    600: '#dc2626',
-    700: '#b91c1c',
-    800: '#991b1b',
-    900: '#7f1d1d',
+    50: '#FEF2F2',
+    100: '#FEE2E2',
+    200: '#FECACA',
+    300: '#FCA5A5',
+    400: '#F87171',
+    500: '#EF4444',
+    600: '#DC2626',
+    700: '#B91C1C',
+    800: '#991B1B',
+    900: '#7F1D1D',
   },
 };
 
@@ -454,11 +454,9 @@ export const layout = {
   safeTop: IS_WEB ? 0 : undefined,
   safeBottom: IS_WEB ? 0 : undefined,
 
-  // Grid
   gridGap: IS_WEB ? 24 : 12,
-  cardGap: 12,
+  cardGap: 16,
 
-  // Breakpoints
   breakpoints: {
     sm: 480,
     md: 768,
@@ -470,8 +468,6 @@ export const layout = {
 // ============================================
 // PREMIUM DESIGN TOKENS
 // ============================================
-
-// Advanced elevation levels
 export const elevation = {
   level0: {
     boxShadow: 'none',
@@ -482,70 +478,68 @@ export const elevation = {
     elevation: 0,
   },
   level1: {
-    boxShadow: '0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24)',
+    boxShadow: '0 1px 3px rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0, 0, 0, 0.4)',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.2,
+    shadowOpacity: 0.3,
     shadowRadius: 3,
     elevation: 2,
   },
   level2: {
-    boxShadow: '0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23)',
+    boxShadow: '0 4px 12px rgba(0, 0, 0, 0.35)',
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.23,
-    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.4,
+    shadowRadius: 8,
     elevation: 4,
   },
   level3: {
-    boxShadow: '0 10px 20px rgba(0, 0, 0, 0.19), 0 6px 6px rgba(0, 0, 0, 0.23)',
+    boxShadow: '0 12px 24px rgba(0, 0, 0, 0.45)',
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.23,
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.5,
     shadowRadius: 16,
     elevation: 8,
   },
   level4: {
-    boxShadow: '0 15px 25px rgba(0, 0, 0, 0.24), 0 10px 10px rgba(0, 0, 0, 0.16)',
+    boxShadow: '0 20px 35px rgba(0, 0, 0, 0.55)',
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.16,
-    shadowRadius: 25,
+    shadowOffset: { width: 0, height: 14 },
+    shadowOpacity: 0.6,
+    shadowRadius: 28,
     elevation: 12,
   },
   level5: {
-    boxShadow: '0 20px 40px rgba(0, 0, 0, 0.3)',
+    boxShadow: '0 25px 50px rgba(0, 0, 0, 0.7)',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 20 },
-    shadowOpacity: 0.3,
+    shadowOpacity: 0.7,
     shadowRadius: 40,
     elevation: 16,
   },
   premiumGlow: {
-    boxShadow: '0 0 24px rgba(255, 184, 0, 0.4), 0 8px 16px rgba(0, 0, 0, 0.1)',
-    shadowColor: '#ffb800',
+    boxShadow: '0 0 30px rgba(245, 158, 11, 0.35), 0 8px 24px rgba(0, 0, 0, 0.4)',
+    shadowColor: '#F59E0B',
     shadowOffset: { width: 0, height: 0 },
     shadowOpacity: 0.4,
     shadowRadius: 24,
-    elevation: 8,
+    elevation: 10,
   },
 };
 
-// Glass morphism effects
 export const glass = {
   frosted: {
-    backgroundColor: 'rgba(26, 31, 36, 0.45)',
-    backdropFilter: 'blur(12px)',
-    WebkitBackdropFilter: 'blur(12px)',
-    border: '1px solid rgba(255, 255, 255, 0.1)',
+    backgroundColor: 'rgba(14, 14, 18, 0.7)',
+    backdropFilter: 'blur(16px)',
+    WebkitBackdropFilter: 'blur(16px)',
+    border: '1px solid rgba(255, 255, 255, 0.08)',
   },
   solid: {
-    backgroundColor: 'rgba(26, 31, 36, 0.95)',
-    border: '1px solid rgba(53, 61, 71, 0.6)',
+    backgroundColor: 'rgba(14, 14, 18, 0.95)',
+    border: '1px solid rgba(39, 39, 48, 0.8)',
   },
 };
 
-// Border styles
 export const borders = {
   divider: {
     borderWidth: 1,
@@ -561,17 +555,15 @@ export const borders = {
   },
 };
 
-// Opacity levels
 export const opacity = {
   disabled: 0.5,
   pressed: 0.85,
   hover: 0.95,
   focus: 0.98,
-  overlay: 0.7,
-  strongOverlay: 0.85,
+  overlay: 0.75,
+  strongOverlay: 0.9,
 };
 
-// Z-index scale for complex UIs
 export const zIndicators = {
   none: 0,
   dropdown: 100,
@@ -582,7 +574,6 @@ export const zIndicators = {
   overlay: 999,
 };
 
-// Animation variants
 export const animVariants = {
   fadeIn: {
     initial: { opacity: 0 },
@@ -599,13 +590,8 @@ export const animVariants = {
     animate: { opacity: 1, scale: 1 },
     exit: { opacity: 0, scale: 0.95 },
   },
-  rotateIn: {
-    initial: { opacity: 0, rotate: '-180deg' },
-    animate: { opacity: 1, rotate: '0deg' },
-  },
 };
 
-// Duration presets
 export const duration = {
   instant: 0,
   veryFast: 100,
@@ -615,9 +601,6 @@ export const duration = {
   verySlow: 500,
 };
 
-// ============================================
-// Z-INDEX SCALE
-// ============================================
 export const zIndex = {
   base: 0,
   dropdown: 100,
@@ -627,9 +610,6 @@ export const zIndex = {
   tooltip: 1200,
 };
 
-// ============================================
-// THEME OBJECT
-// ============================================
 export const theme = {
   colors,
   spacing,

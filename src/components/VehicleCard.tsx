@@ -3,7 +3,7 @@
 // ============================================
 
 import React from 'react';
-import { View, StyleSheet, Pressable, Image } from 'react-native';
+import { View, StyleSheet, Pressable, Image, StyleProp, ViewStyle } from 'react-native';
 import { Card, Badge, Text as AppText } from './ui';
 import { useTheme } from '@/hooks/useTheme';
 import { Vehicle, VehicleType, VehicleStatus } from '@/types';
@@ -13,7 +13,7 @@ interface VehicleCardProps {
   onPress?: () => void;
   showOwner?: boolean;
   compact?: boolean;
-  style?: React.ComponentPropsWithoutRef<typeof View>['style'];
+  style?: StyleProp<ViewStyle>;
 }
 
 const VEHICLE_TYPE_LABELS: Record<VehicleType, string> = {

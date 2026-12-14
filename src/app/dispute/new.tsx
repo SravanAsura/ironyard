@@ -201,7 +201,7 @@ export default function NewDisputeScreen() {
         </Card>
 
         {/* Warning */}
-        <Card variant="filled" style={styles.warningCard}>
+        <Card variant="elevated" style={styles.warningCard}>
           <View style={styles.warningRow}>
             <Icon name="alert-circle-outline" size={20} color={THEME_COLORS.warning} />
             <View style={styles.warningText}>
@@ -338,7 +338,7 @@ export default function NewDisputeScreen() {
 
         {/* Submit */}
         <View style={styles.submitSection}>
-          <Button variant="destructive" size="lg" fullWidth loading={loading} onPress={handleSubmit} disabled={!canRaiseDispute || !description.trim()}>
+          <Button variant="danger" size="lg" fullWidth loading={loading} onPress={handleSubmit} disabled={!canRaiseDispute || !description.trim()}>
             <Icon name="alert-outline" size={20} color={THEME_COLORS.destructiveForeground} style={{ marginRight: 8 }} />
             FILE DISPUTE
           </Button>

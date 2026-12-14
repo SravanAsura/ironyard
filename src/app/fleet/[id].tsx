@@ -249,7 +249,7 @@ export default function VehicleDetailScreen() {
             </Text>
             <View style={styles.specsGrid}>
               {specs.map((spec, i) => (
-                <Card key={spec.label} variant="filled" style={styles.specCard}>
+                <Card key={spec.label} variant="elevated" style={styles.specCard}>
                   <Text variant="mono" color="foreground" style={styles.specIcon}>{spec.icon}</Text>
                   <Text variant="caption" color="muted" style={styles.specLabel}>{spec.label}</Text>
                   <Text variant="mono" weight="medium" color="foreground" style={[styles.specValue, { fontFamily: THEME_TYPOGRAPHY.fontFamily.mono }]}>

@@ -1,6 +1,6 @@
 // ============================================
-// IRONYARD - Premium Input Component
-// Industrial/Construction Theme with Elevated Design System
+// IRONYARD - Aurora Command Input Component
+// Premium dark surfaces, amber brand, Manrope typography
 // ============================================
 
 import React from 'react';
@@ -37,7 +37,7 @@ export const Input = React.forwardRef<TextInput, InputProps>(
     },
     ref
   ) => {
-    const { colors, spacing, radius, typography, animation } = useTheme();
+    const { colors, spacing, radius, typography, animation, elevation, interactions, easing } = useTheme();
     const [focused, setFocused] = React.useState(false);
     const [anim] = React.useState(new Animated.Value(0));
 
@@ -45,8 +45,8 @@ export const Input = React.forwardRef<TextInput, InputProps>(
     const borderColor = hasError
       ? colors.danger
       : focused
-      ? colors.primary
-      : colors.border;
+      ? colors.brand
+      : colors.borderSubtle;
 
     const handleFocus = (e: NativeSyntheticEvent<TextInputFocusEventData>) => {
       setFocused(true);
@@ -90,8 +90,8 @@ export const Input = React.forwardRef<TextInput, InputProps>(
               style={[
                 styles.labelText,
                 {
-                  color: hasError ? colors.danger : focused ? colors.primary : colors.mutedForeground,
-                  fontFamily: typography.fontFamily.mono,
+                  color: hasError ? colors.danger : focused ? colors.brand : colors.textMuted,
+                  fontFamily: typography.fontFamily.sans,
                   fontSize: typography.fontSize.xs,
                 },
               ]}
@@ -105,7 +105,9 @@ export const Input = React.forwardRef<TextInput, InputProps>(
           {
             borderColor,
             borderWidth: focused || hasError ? 2 : 1,
-            backgroundColor: colors.bgCard,
+            backgroundColor: colors.surface,
+            borderRadius: radius.md,
+            ...elevation.level1,
           },
           disabled && styles.inputDisabled,
         ]}>
@@ -113,12 +115,12 @@ export const Input = React.forwardRef<TextInput, InputProps>(
           <TextInput
             ref={ref}
             placeholder={label && !focused && !props.value ? label : placeholder}
-            placeholderTextColor={colors.mutedForeground}
+            placeholderTextColor={colors.textMuted}
             style={[
               styles.input,
               {
-                color: colors.foreground,
-                fontFamily: typography.fontFamily.mono,
+                color: colors.text,
+                fontFamily: typography.fontFamily.sans,
                 fontSize: typography.fontSize.md,
               },
               disabled && { opacity: 0.5 },
@@ -140,8 +142,8 @@ export const Input = React.forwardRef<TextInput, InputProps>(
                 style={[
                   styles.helperText,
                   {
-                    color: hasError ? colors.danger : colors.mutedForeground,
-                    fontFamily: typography.fontFamily.mono,
+                    color: hasError ? colors.danger : colors.textMuted,
+                    fontFamily: typography.fontFamily.sans,
                     fontSize: typography.fontSize.xs,
                   },
                 ]}
@@ -154,8 +156,8 @@ export const Input = React.forwardRef<TextInput, InputProps>(
                 style={[
                   styles.helperText,
                   {
-                    color: colors.mutedForeground,
-                    fontFamily: typography.fontFamily.mono,
+                    color: colors.textMuted,
+                    fontFamily: typography.fontFamily.sans,
                     fontSize: typography.fontSize.xs,
                   },
                 ]}
@@ -198,11 +200,6 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     minHeight: 48,
     paddingHorizontal: 12,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 2,
   },
   iconWrapper: {
     paddingHorizontal: 4,

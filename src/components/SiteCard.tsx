@@ -8,13 +8,15 @@ import { Card, Badge, Text as AppText, Avatar } from './ui';
 import { useTheme } from '@/hooks/useTheme';
 import { Site } from '@/types';
 
+import { StyleProp, ViewStyle } from 'react-native';
+
 interface SiteCardProps {
   site: Site;
   onPress?: () => void;
   compact?: boolean;
   showDistance?: boolean;
   distance?: string;
-  style?: React.ComponentPropsWithoutRef<typeof View>['style'];
+  style?: StyleProp<ViewStyle>;
   className?: string;
 }
 
