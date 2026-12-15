@@ -15,55 +15,7 @@ import { useBookingStore } from '@/store';
 import { useAuthStore } from '@/store';
 import { useToast } from '@/components/Toast';
 import { Vehicle, Site, BookingStatus } from '@/types';
-
-// Theme constants for StyleSheet
-const THEME_COLORS = {
-  background: '#0a0a0a',
-  surface: '#14181c',
-  surfaceElevated: '#1a1f26',
-  border: '#2a2a2a',
-  backgroundCard: '#1a1f24',
-  foreground: '#ffffff',
-  muted: '#8a867d',
-  mutedForeground: '#a0a0a0',
-  caution: '#FFB800',
-  cautionSoft: '#3d3400',
-  textInverse: '#0a0a0a',
-  danger: '#e74c3c',
-  dangerSoft: '#3d1a1a',
-  success: '#2ecc71',
-  successSoft: '#003d2a',
-  successForeground: '#ffffff',
-  info: '#3498db',
-  infoSoft: '#001a3d',
-  infoForeground: '#ffffff',
-  primary: '#FFB800',
-  primaryForeground: '#ffffff',
-  destructive: '#e74c3c',
-  destructiveForeground: '#ffffff',
-  warning: '#FFB800',
-  warningForeground: '#ffffff',
-};
-const THEME_TYPOGRAPHY = {
-  fontFamily: {
-    mono: 'JetBrainsMono-Regular',
-    monoMedium: 'JetBrainsMono-Medium',
-    monoBold: 'JetBrainsMono-Bold',
-    sans: 'Inter-Regular',
-    sansMedium: 'Inter-Medium',
-    sansBold: 'Inter-Bold',
-  },
-  fontSize: {
-    xs: 11,
-    sm: 12,
-    md: 14,
-    lg: 16,
-    xl: 18,
-    '2xl': 20,
-    '3xl': 24,
-    '4xl': 32,
-  },
-};
+import { colors, fontFamily } from '@/styles/theme';
 
 type BookingStep = 'vehicle' | 'site' | 'schedule' | 'confirm';
 
@@ -224,7 +176,7 @@ export default function NewBookingScreen() {
                 weight={i <= currentStepIndex ? 'medium' : 'regular'}
                 color={i < currentStepIndex ? 'success' : i === currentStepIndex ? 'primary' : 'muted'}
                 style={{
-                  fontFamily: THEME_TYPOGRAPHY.fontFamily.mono,
+                  fontFamily: fontFamily.mono,
                   fontSize: 9,
                   textAlign: 'center',
                 }}
@@ -357,7 +309,7 @@ const VehicleSelectionStep = ({
       {selectedVehicle && (
         <View style={styles.selectionSummary}>
           <Text variant="caption" color="muted">SELECTED</Text>
-          <Text variant="mono" weight="semibold" color="primary" style={{ fontFamily: THEME_TYPOGRAPHY.fontFamily.mono }}>
+          <Text variant="mono" weight="semibold" color="primary" style={{ fontFamily: fontFamily.mono }}>
             {selectedVehicle.id} — {selectedVehicle.model} @ {formatCurrency(selectedVehicle.ratePerHour)}/hr
           </Text>
         </View>
@@ -399,7 +351,7 @@ const SiteSelectionStep = ({
       {selectedSite && (
         <View style={styles.selectionSummary}>
           <Text variant="caption" color="muted">SELECTED</Text>
-          <Text variant="mono" weight="semibold" color="primary" style={{ fontFamily: THEME_TYPOGRAPHY.fontFamily.mono }}>
+          <Text variant="mono" weight="semibold" color="primary" style={{ fontFamily: fontFamily.mono }}>
             {selectedSite.name}
           </Text>
         </View>
@@ -444,12 +396,12 @@ const ScheduleStep = ({
                 styles.shiftOption,
                 shiftHours === opt.hours && styles.shiftOptionSelected,
               ]}
-              android_ripple={{ color: THEME_COLORS.mutedForeground }}
+              android_ripple={{ color: colors.mutedForeground }}
             >
-              <Text variant="mono" weight="semibold" color="foreground" style={{ fontFamily: THEME_TYPOGRAPHY.fontFamily.mono, color: shiftHours === opt.hours ? THEME_COLORS.textInverse : THEME_COLORS.foreground }}>
+              <Text variant="mono" weight="semibold" color="foreground" style={{ fontFamily: fontFamily.mono, color: shiftHours === opt.hours ? colors.textInverse : colors.foreground }}>
                 {opt.label}
               </Text>
-              <Text variant="caption" color="muted" style={{ fontFamily: THEME_TYPOGRAPHY.fontFamily.mono, color: shiftHours === opt.hours ? THEME_COLORS.caution : THEME_COLORS.muted }}>
+              <Text variant="caption" color="muted" style={{ fontFamily: fontFamily.mono, color: shiftHours === opt.hours ? colors.caution : colors.muted }}>
                 {opt.hours}H
               </Text>
             </Pressable>
@@ -465,7 +417,7 @@ const ScheduleStep = ({
               START DATE
             </Text>
             <Pressable onPress={() => {}} style={styles.dateButton}>
-              <Text variant="mono" weight="medium" color="foreground" style={{ fontFamily: THEME_TYPOGRAPHY.fontFamily.mono }}>
+              <Text variant="mono" weight="medium" color="foreground" style={{ fontFamily: fontFamily.mono }}>
                 {formatDate(startDate)}
               </Text>
             </Pressable>
@@ -475,7 +427,7 @@ const ScheduleStep = ({
               START TIME
             </Text>
             <Pressable onPress={() => {}} style={styles.dateButton}>
-              <Text variant="mono" weight="medium" color="foreground" style={{ fontFamily: THEME_TYPOGRAPHY.fontFamily.mono }}>
+              <Text variant="mono" weight="medium" color="foreground" style={{ fontFamily: fontFamily.mono }}>
                 {startTime}
               </Text>
             </Pressable>
@@ -485,9 +437,9 @@ const ScheduleStep = ({
 
       {/* Operator */}
       <View style={styles.fieldGroup}>
-        <Pressable onPress={() => onOperatorToggle(!operatorIncluded)} style={styles.toggleRow} android_ripple={{ color: THEME_COLORS.mutedForeground }}>
+        <Pressable onPress={() => onOperatorToggle(!operatorIncluded)} style={styles.toggleRow} android_ripple={{ color: colors.mutedForeground }}>
           <View style={styles.toggleInfo}>
-            <Text variant="mono" weight="medium" color="foreground" style={{ fontFamily: THEME_TYPOGRAPHY.fontFamily.mono }}>
+            <Text variant="mono" weight="medium" color="foreground" style={{ fontFamily: fontFamily.mono }}>
               OPERATOR INCLUDED
             </Text>
             <Text variant="caption" color="muted">Certified operator with equipment</Text>
@@ -522,7 +474,7 @@ const ScheduleStep = ({
           <Text variant="caption" color="muted" style={styles.summaryLabel}>
             ESTIMATED TOTAL
           </Text>
-          <Text variant="h3" weight="bold" color="primary" style={{ fontFamily: THEME_TYPOGRAPHY.fontFamily.mono }}>
+          <Text variant="h3" weight="bold" color="primary" style={{ fontFamily: fontFamily.mono }}>
             {formatCurrency(vehicle.ratePerHour * shiftHours)}
           </Text>
           <Text variant="caption" color="muted">
@@ -562,10 +514,10 @@ const ConfirmStep = ({
           EQUIPMENT
         </Text>
         <View style={styles.confirmRow}>
-          <Text variant="mono" weight="semibold" color="foreground" style={{ fontFamily: THEME_TYPOGRAPHY.fontFamily.mono }}>
+          <Text variant="mono" weight="semibold" color="foreground" style={{ fontFamily: fontFamily.mono }}>
             {vehicle?.id} — {vehicle?.model}
           </Text>
-          <Text variant="mono" weight="semibold" color="primary" style={{ fontFamily: THEME_TYPOGRAPHY.fontFamily.mono }}>
+          <Text variant="mono" weight="semibold" color="primary" style={{ fontFamily: fontFamily.mono }}>
             {formatCurrency(vehicle?.ratePerHour || 0)}/hr
           </Text>
         </View>
@@ -575,7 +527,7 @@ const ConfirmStep = ({
         <Text variant="caption" color="muted" style={styles.confirmSectionTitle}>
           SITE
         </Text>
-        <Text variant="mono" weight="medium" color="foreground" style={{ fontFamily: THEME_TYPOGRAPHY.fontFamily.mono }}>
+        <Text variant="mono" weight="medium" color="foreground" style={{ fontFamily: fontFamily.mono }}>
           {site?.name}
         </Text>
         <Text variant="caption" color="muted">{site?.address}</Text>
@@ -588,13 +540,13 @@ const ConfirmStep = ({
         <View style={styles.confirmRow}>
           <View>
             <Text variant="caption" color="muted">START</Text>
-            <Text variant="mono" weight="medium" color="foreground" style={{ fontFamily: THEME_TYPOGRAPHY.fontFamily.mono }}>
+            <Text variant="mono" weight="medium" color="foreground" style={{ fontFamily: fontFamily.mono }}>
               {formatDate(startDate)} • {startTime}
             </Text>
           </View>
           <View>
             <Text variant="caption" color="muted">END</Text>
-            <Text variant="mono" weight="medium" color="foreground" style={{ fontFamily: THEME_TYPOGRAPHY.fontFamily.mono }}>
+            <Text variant="mono" weight="medium" color="foreground" style={{ fontFamily: fontFamily.mono }}>
               {formatDate(endTimeStr)} • {endTimeStr}
             </Text>
           </View>
@@ -602,13 +554,13 @@ const ConfirmStep = ({
         <View style={styles.confirmRow}>
           <View>
             <Text variant="caption" color="muted">DURATION</Text>
-            <Text variant="mono" weight="semibold" color="primary" style={{ fontFamily: THEME_TYPOGRAPHY.fontFamily.mono }}>
+            <Text variant="mono" weight="semibold" color="primary" style={{ fontFamily: fontFamily.mono }}>
               {shiftHours} HOURS
             </Text>
           </View>
           <View>
             <Text variant="caption" color="muted">OPERATOR</Text>
-            <Text variant="mono" weight="medium" color={operatorIncluded ? 'success' : 'muted'} style={{ fontFamily: THEME_TYPOGRAPHY.fontFamily.mono }}>
+            <Text variant="mono" weight="medium" color={operatorIncluded ? 'success' : 'muted'} style={{ fontFamily: fontFamily.mono }}>
               {operatorIncluded ? 'INCLUDED' : 'NOT INCLUDED'}
             </Text>
           </View>
@@ -648,16 +600,16 @@ const PricingRow = ({ label, value, amount, total }: any) => {
   return (
     <View style={[styles.pricingRow, total && styles.pricingRowTotal]}>
       <View style={styles.pricingLabel}>
-        <Text variant="caption" color="muted" style={{ fontFamily: THEME_TYPOGRAPHY.fontFamily.mono }}>
+        <Text variant="caption" color="muted" style={{ fontFamily: fontFamily.mono }}>
           {label}
         </Text>
-        {value && <Text variant="caption" color="muted" style={{ fontFamily: THEME_TYPOGRAPHY.fontFamily.mono, fontSize: 10 }}>{value}</Text>}
+        {value && <Text variant="caption" color="muted" style={{ fontFamily: fontFamily.mono, fontSize: 10 }}>{value}</Text>}
       </View>
       <Text
         variant={total ? 'h4' : 'mono'}
         weight={total ? 'bold' : 'medium'}
         color={total ? 'primary' : 'foreground'}
-        style={{ fontFamily: THEME_TYPOGRAPHY.fontFamily.mono }}
+        style={{ fontFamily: fontFamily.mono }}
       >
         {amount}
       </Text>
@@ -671,7 +623,7 @@ const formatCurrency = (amount: number) => `₹${amount.toLocaleString('en-IN')}
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0a0a0a',
+    backgroundColor: colors.bg,
   },
   scrollView: {
     flex: 1,
@@ -698,26 +650,26 @@ const styles = StyleSheet.create({
     width: 12,
     height: 12,
     borderRadius: 6,
-    backgroundColor: '#2a2a2a',
+    backgroundColor: colors.bgInput,
     borderWidth: 2,
-    borderColor: '#333',
+    borderColor: colors.border,
   },
   progressDotActive: {
-    backgroundColor: THEME_COLORS.primary,
-    borderColor: THEME_COLORS.primary,
+    backgroundColor: colors.primary,
+    borderColor: colors.primary,
   },
   progressDotCompleted: {
-    backgroundColor: THEME_COLORS.success,
-    borderColor: THEME_COLORS.success,
+    backgroundColor: colors.success,
+    borderColor: colors.success,
   },
   progressLine: {
     flex: 1,
     height: 2,
-    backgroundColor: '#2a2a2a',
+    backgroundColor: colors.border,
     marginHorizontal: 4,
   },
   progressLineCompleted: {
-    backgroundColor: THEME_COLORS.success,
+    backgroundColor: colors.success,
   },
   progressLabels: {
     flexDirection: 'row',
@@ -728,14 +680,14 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   stepSubtitle: {
-    fontFamily: THEME_TYPOGRAPHY.fontFamily.mono,
+    fontFamily: fontFamily.mono,
     letterSpacing: 1,
   },
   stepContent: {
     gap: 20,
   },
   stepLabel: {
-    fontFamily: THEME_TYPOGRAPHY.fontFamily.mono,
+    fontFamily: fontFamily.mono,
     letterSpacing: 1,
     marginBottom: 8,
   },
@@ -747,34 +699,34 @@ const styles = StyleSheet.create({
   },
   vehicleOption: {
     borderWidth: 1,
-    borderColor: '#2a2a2a',
+    borderColor: colors.border,
   },
   vehicleOptionSelected: {
     borderWidth: 2,
-    borderColor: THEME_COLORS.primary,
-    backgroundColor: 'rgba(255, 193, 7, 0.05)',
+    borderColor: colors.primary,
+    backgroundColor: 'rgba(198, 93, 58, 0.05)',
   },
   siteOption: {
     borderWidth: 1,
-    borderColor: '#2a2a2a',
+    borderColor: colors.border,
   },
   siteOptionSelected: {
     borderWidth: 2,
-    borderColor: THEME_COLORS.primary,
-    backgroundColor: 'rgba(255, 193, 7, 0.05)',
+    borderColor: colors.primary,
+    backgroundColor: 'rgba(198, 93, 58, 0.05)',
   },
   selectionSummary: {
     padding: 12,
-    backgroundColor: 'rgba(255, 193, 7, 0.1)',
+    backgroundColor: 'rgba(198, 93, 58, 0.1)',
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: 'rgba(255, 193, 7, 0.3)',
+    borderColor: 'rgba(198, 93, 58, 0.3)',
   },
   fieldGroup: {
     gap: 8,
   },
   fieldLabel: {
-    fontFamily: THEME_TYPOGRAPHY.fontFamily.mono,
+    fontFamily: fontFamily.mono,
     letterSpacing: 1,
   },
   fieldRow: {
@@ -788,10 +740,10 @@ const styles = StyleSheet.create({
   dateButton: {
     paddingVertical: 12,
     paddingHorizontal: 12,
-    backgroundColor: '#121212',
+    backgroundColor: colors.bgInput,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#2a2a2a',
+    borderColor: colors.border,
   },
   shiftOptions: {
     flexDirection: 'row',
@@ -803,16 +755,16 @@ const styles = StyleSheet.create({
     minWidth: '30%',
     paddingVertical: 12,
     paddingHorizontal: 8,
-    backgroundColor: '#121212',
+    backgroundColor: colors.bgInput,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#2a2a2a',
+    borderColor: colors.border,
     alignItems: 'center',
     gap: 4,
   },
   shiftOptionSelected: {
-    backgroundColor: 'rgba(255, 193, 7, 0.1)',
-    borderColor: THEME_COLORS.primary,
+    backgroundColor: 'rgba(198, 93, 58, 0.1)',
+    borderColor: colors.primary,
     borderWidth: 2,
   },
   toggleRow: {
@@ -821,10 +773,10 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingVertical: 12,
     paddingHorizontal: 12,
-    backgroundColor: '#121212',
+    backgroundColor: colors.bgInput,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#2a2a2a',
+    borderColor: colors.border,
   },
   toggleInfo: {
     gap: 2,
@@ -833,45 +785,45 @@ const styles = StyleSheet.create({
     width: 48,
     height: 28,
     borderRadius: 14,
-    backgroundColor: '#2a2a2a',
+    backgroundColor: colors.border,
     justifyContent: 'center',
     paddingHorizontal: 2,
   },
   toggleSwitchOn: {
-    backgroundColor: THEME_COLORS.primary,
+    backgroundColor: colors.primary,
   },
   notesInput: {
     height: 80,
-    backgroundColor: '#121212',
+    backgroundColor: colors.bgInput,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#2a2a2a',
+    borderColor: colors.border,
     padding: 12,
-    color: THEME_COLORS.foreground,
-    fontFamily: THEME_TYPOGRAPHY.fontFamily.mono,
-    fontSize: THEME_TYPOGRAPHY.fontSize.md,
+    color: colors.text,
+    fontFamily: fontFamily.mono,
+    fontSize: 15,
     textAlignVertical: 'top',
   },
   summaryCard: {
     padding: 16,
-    backgroundColor: 'rgba(255, 193, 7, 0.1)',
+    backgroundColor: 'rgba(198, 93, 58, 0.1)',
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: 'rgba(255, 193, 7, 0.3)',
+    borderColor: 'rgba(198, 93, 58, 0.3)',
     alignItems: 'center',
     gap: 4,
   },
   summaryLabel: {
-    fontFamily: THEME_TYPOGRAPHY.fontFamily.mono,
+    fontFamily: fontFamily.mono,
     letterSpacing: 1,
   },
   confirmSection: {
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderColor: '#2a2a2a',
+    borderColor: colors.border,
   },
   confirmSectionTitle: {
-    fontFamily: THEME_TYPOGRAPHY.fontFamily.mono,
+    fontFamily: fontFamily.mono,
     letterSpacing: 1,
     marginBottom: 8,
   },
@@ -891,7 +843,7 @@ const styles = StyleSheet.create({
   },
   pricingRowTotal: {
     borderTopWidth: 1,
-    borderColor: '#2a2a2a',
+    borderColor: colors.border,
     paddingTop: 12,
     marginTop: 4,
   },
@@ -900,10 +852,10 @@ const styles = StyleSheet.create({
   },
   termsNotice: {
     padding: 12,
-    backgroundColor: '#121212',
+    backgroundColor: colors.bgCard,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#2a2a2a',
+    borderColor: colors.border,
   },
   navBar: {
     flexDirection: 'row',
@@ -913,7 +865,7 @@ const styles = StyleSheet.create({
     marginTop: 8,
     paddingTop: 16,
     borderTopWidth: 1,
-    borderColor: '#2a2a2a',
+    borderColor: colors.border,
   },
   footer: {
     alignItems: 'center',

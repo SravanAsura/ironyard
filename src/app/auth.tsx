@@ -9,23 +9,7 @@ import { useTheme } from '@/hooks/useTheme';
 import { Text, Card, CardHeader, CardContent, Button, Input, Badge } from '@/components/ui';
 import { useAuthStore } from '@/store';
 import { useToast } from '@/components/Toast';
-
-// Theme constants for StyleSheet
-const THEME_COLORS = {
-  primary: '#FFB800',
-  success: '#22C55E',
-  foreground: '#FFFFFF',
-  muted: '#71717A',
-  mutedForeground: '#A1A1AA',
-};
-const THEME_TYPOGRAPHY = {
-  fontFamily: {
-    mono: 'JetBrainsMono-Regular',
-  },
-  fontSize: {
-    md: 14,
-  },
-};
+import { colors, fontFamily } from '@/styles/theme';
 
 export default function AuthScreen() {
   const router = useRouter();
@@ -155,7 +139,7 @@ export default function AuthScreen() {
                 variant="caption"
                 color={step === s ? 'primary' : i < ['phone', 'otp', 'profile'].indexOf(step) ? 'success' : 'muted'}
                 style={{
-                  fontFamily: THEME_TYPOGRAPHY.fontFamily.mono,
+                  fontFamily: fontFamily.mono,
                   marginTop: 4,
                   textTransform: 'uppercase',
                 }}
@@ -178,7 +162,7 @@ export default function AuthScreen() {
                 onChangeText={(text) => setPhone(formatPhone(text))}
                 keyboardType="phone-pad"
                 maxLength={10}
-                leftIcon={<Text variant="mono" color="muted" style={{ fontFamily: THEME_TYPOGRAPHY.fontFamily.mono }}>+91</Text>}
+                leftIcon={<Text variant="mono" color="muted" style={{ fontFamily: fontFamily.mono }}>+91</Text>}
               />
               <View style={styles.buttonRow}>
                 <Button variant="primary" size="lg" fullWidth loading={loading} onPress={handlePhoneSubmit}>
@@ -223,8 +207,8 @@ export default function AuthScreen() {
                   VERIFY
                 </Button>
               </View>
-              <Pressable onPress={() => { setStep('phone'); setOtp(''); }} style={styles.resendText} android_ripple={{ color: THEME_COLORS.mutedForeground }}>
-                <Text variant="caption" color="primary" style={{ fontFamily: THEME_TYPOGRAPHY.fontFamily.mono }}>
+              <Pressable onPress={() => { setStep('phone'); setOtp(''); }} style={styles.resendText} android_ripple={{ color: colors.textMuted }}>
+                <Text variant="caption" color="primary" style={{ fontFamily: fontFamily.mono }}>
                   RESEND OTP
                 </Text>
               </Pressable>
@@ -293,20 +277,20 @@ export default function AuthScreen() {
             BY CONTINUING, YOU AGREE TO OUR
           </Text>
           <View style={styles.footerLinks}>
-            <Pressable onPress={() => router.push('/legal/terms')} android_ripple={{ color: THEME_COLORS.mutedForeground }}>
-              <Text variant="caption" weight="medium" color="primary" style={{ fontFamily: THEME_TYPOGRAPHY.fontFamily.mono }}>
+            <Pressable onPress={() => router.push('/legal/terms')} android_ripple={{ color: colors.textMuted }}>
+              <Text variant="caption" weight="medium" color="primary" style={{ fontFamily: fontFamily.mono }}>
                 TERMS OF SERVICE
               </Text>
             </Pressable>
             <Text variant="caption" color="muted">•</Text>
-            <Pressable onPress={() => router.push('/legal/privacy')} android_ripple={{ color: THEME_COLORS.mutedForeground }}>
-              <Text variant="caption" weight="medium" color="primary" style={{ fontFamily: THEME_TYPOGRAPHY.fontFamily.mono }}>
+            <Pressable onPress={() => router.push('/legal/privacy')} android_ripple={{ color: colors.textMuted }}>
+              <Text variant="caption" weight="medium" color="primary" style={{ fontFamily: fontFamily.mono }}>
                 PRIVACY POLICY
               </Text>
             </Pressable>
             <Text variant="caption" color="muted">•</Text>
-            <Pressable onPress={() => router.push('/legal/dpdp')} android_ripple={{ color: THEME_COLORS.mutedForeground }}>
-              <Text variant="caption" weight="medium" color="primary" style={{ fontFamily: THEME_TYPOGRAPHY.fontFamily.mono }}>
+            <Pressable onPress={() => router.push('/legal/dpdp')} android_ripple={{ color: colors.textMuted }}>
+              <Text variant="caption" weight="medium" color="primary" style={{ fontFamily: fontFamily.mono }}>
                 DPDP COMPLIANCE
               </Text>
             </Pressable>
@@ -334,11 +318,11 @@ const DemoAccount = ({ label, phone, onPress }: DemoAccountProps) => {
   const { spacing } = useTheme();
 
   return (
-    <Pressable onPress={onPress} style={styles.demoAccount} android_ripple={{ color: THEME_COLORS.mutedForeground }}>
-      <Text variant="caption" weight="medium" color="foreground" style={{ fontFamily: THEME_TYPOGRAPHY.fontFamily.mono }}>
+    <Pressable onPress={onPress} style={styles.demoAccount} android_ripple={{ color: colors.textMuted }}>
+      <Text variant="caption" weight="medium" color="foreground" style={{ fontFamily: fontFamily.mono }}>
         {label}
       </Text>
-      <Text variant="caption" color="muted" style={{ fontFamily: THEME_TYPOGRAPHY.fontFamily.mono }}>
+      <Text variant="caption" color="muted" style={{ fontFamily: fontFamily.mono }}>
         {phone}
       </Text>
     </Pressable>
@@ -348,7 +332,7 @@ const DemoAccount = ({ label, phone, onPress }: DemoAccountProps) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0a0a0a',
+    backgroundColor: colors.bg,
   },
   scrollView: {
     flex: 1,
@@ -368,11 +352,11 @@ const styles = StyleSheet.create({
     width: 80,
     height: 80,
     borderRadius: 16,
-    backgroundColor: 'rgba(255, 193, 7, 0.1)',
+    backgroundColor: 'rgba(198, 93, 58, 0.1)',
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: 'rgba(255, 193, 7, 0.3)',
+    borderColor: 'rgba(198, 93, 58, 0.3)',
   },
   logoIcon: {
     fontSize: 36,
@@ -400,17 +384,17 @@ const styles = StyleSheet.create({
     width: 12,
     height: 12,
     borderRadius: 6,
-    backgroundColor: '#2a2a2a',
+    backgroundColor: colors.bgCard,
     borderWidth: 2,
-    borderColor: '#333',
+    borderColor: colors.border,
   },
   stepDotActive: {
-    backgroundColor: THEME_COLORS.primary,
-    borderColor: THEME_COLORS.primary,
+    backgroundColor: colors.caution,
+    borderColor: colors.caution,
   },
   stepDotCompleted: {
-    backgroundColor: THEME_COLORS.success,
-    borderColor: THEME_COLORS.success,
+    backgroundColor: colors.success,
+    borderColor: colors.success,
   },
   buttonRow: {
     marginTop: 8,
@@ -424,18 +408,18 @@ const styles = StyleSheet.create({
   otpInput: {
     width: 44,
     height: 56,
-    backgroundColor: '#121212',
+    backgroundColor: colors.bgInput,
     borderWidth: 2,
-    borderColor: '#333',
+    borderColor: colors.border,
     borderRadius: 10,
-    color: THEME_COLORS.foreground,
-    fontFamily: THEME_TYPOGRAPHY.fontFamily.mono,
+    color: colors.foreground,
+    fontFamily: fontFamily.mono,
     fontSize: 24,
     textAlign: 'center',
   },
   otpInputFilled: {
-    borderColor: THEME_COLORS.primary,
-    backgroundColor: 'rgba(255, 193, 7, 0.1)',
+    borderColor: colors.caution,
+    backgroundColor: colors.cautionBg,
   },
   resendText: {
     marginTop: 16,
@@ -462,10 +446,10 @@ const styles = StyleSheet.create({
   demoAccount: {
     paddingVertical: 10,
     paddingHorizontal: 16,
-    backgroundColor: '#121212',
+    backgroundColor: colors.bgCard,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#2a2a2a',
+    borderColor: colors.border,
     gap: 2,
   },
   footer: {
@@ -475,7 +459,7 @@ const styles = StyleSheet.create({
     gap: 8,
     paddingTop: 16,
     borderTopWidth: 1,
-    borderColor: '#2a2a2a',
+    borderColor: colors.border,
   },
   footerLinks: {
     flexDirection: 'row',
