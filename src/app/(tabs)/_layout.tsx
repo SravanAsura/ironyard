@@ -4,7 +4,7 @@
 
 import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { useColorScheme } from 'react-native';
+import { useColorScheme, Platform } from 'react-native';
 import { Ionicons } from '@/components/ui';
 import { useTheme } from '@/hooks/useTheme';
 import HomeScreen from './index';
@@ -60,7 +60,7 @@ export default function TabLayout() {
             textTransform: 'uppercase',
             letterSpacing: 0.5,
           },
-          tabBarStyle: {
+          tabBarStyle: Platform.OS === 'web' ? { display: 'none' } : {
             backgroundColor: colors.background,
             borderTopWidth: 1,
             borderTopColor: colors.border,

@@ -9,7 +9,7 @@
     "splash": {
       "image": "./assets/splash.png",
       "resizeMode": "contain",
-      "backgroundColor": "#0a0a0a"
+      "backgroundColor": "#FDF8F3"
     },
     "assetBundlePatterns": ["**/*"],
     "ios": {
@@ -33,7 +33,7 @@
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#0a0a0a"
+        "backgroundColor": "#FDF8F3"
       },
       "package": "com.ironyard.app",
       "versionCode": 100,
@@ -78,8 +78,8 @@
       "bundler": "metro",
       "output": "static",
       "name": "IronYard Web",
-      "themeColor": "#FFC107",
-      "background": "#0a0a0a",
+      "themeColor": "#C65D3A",
+      "background": "#FDF8F3",
       "build": {
         "babel": {
           "include": ["@expo/vector-icons", "expo-router"]
@@ -111,7 +111,7 @@
         "expo-notifications",
         {
           "icon": "./assets/notification-icon.png",
-          "color": "#FFC107",
+          "color": "#C65D3A",
           "sounds": ["./assets/notification-sound.wav"],
           "mode": "production"
         }
@@ -122,7 +122,7 @@
           "image": "./assets/splash.png",
           "imageWidth": 200,
           "resizeMode": "contain",
-          "backgroundColor": "#0a0a0a",
+          "backgroundColor": "#FDF8F3",
           "dark": {
             "image": "./assets/splash-dark.png",
             "backgroundColor": "#0a0a0a"
