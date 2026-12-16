@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Option C — Blueprint</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --paper:#FEFEF9; --ink:#0C0F14; --sub:#545C66; --line:#D4D8DD;
+    --blue:#1A6BFF; --blue-light:#EAF0FF; --green:#0A8C4A; --amber:#D4A01E;
+    --radius:8px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{--paper:#0D0F13;--ink:#F0F2F5;--sub:#8C949E;--line:#2A3038;--blue:#5B9BFF;--blue-light:#1A2A4A;--green:#22C55E;--amber:#F59E0B}
+  }
+  body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+  .hdr{font-family:'Space Grotesk',sans-serif}
+  /* Blueprint grid background */
+  .bg{position:fixed;inset:0;background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:40px 40px;opacity:.35;pointer-events:none;z-index:-1}
+  .bg::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;
+    background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:200px 200px;opacity:.15}
+  /* Top */
+  .top{display:flex;align-items:center;justify-content:space-between;padding:20px 40px;border-bottom:1px solid var(--line);background:rgba(254,254,249,.8);backdrop-filter:blur(8px);position:sticky;top:0;z-index:10}
+  @media (prefers-color-scheme: dark){.top{background:rgba(13,15,19,.8)}}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:-.02em}
+  .brand-mark{width:34px;height:34px;background:var(--ink);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--paper);font-size:16px}
+  .nav{display:flex;gap:4px}
+  .nav a{padding:8px 16px;border-radius:6px;color:var(--sub);font-weight:600;font-size:14px;text-decoration:none;font-family:'Space Grotesk',sans-serif}
+  .nav a:hover{color:var(--ink);background:var(--line)}
+  .actions{display:flex;gap:10px}
+  .btn{padding:10px 20px;border-radius:6px;font-weight:600;font-size:13px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-family:'Space Grotesk',sans-serif}
+  .btn.primary{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  /* Hero */
+  .hero{padding:80px 40px 40px;max-width:1100px;margin:0 auto}
+  .tag{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:100px;padding:8px 16px;font-size:12px;font-weight:700;color:var(--sub);font-family:'Space Grotesk',sans-serif}
+  .tag span{background:var(--ink);color:var(--paper);padding:2px 10px;border-radius:100px;font-size:11px}
+  h1{font-family:'Space Grotesk',sans-serif;font-size:58px;line-height:1.02;letter-spacing:-.03em;font-weight:700;margin:24px 0 12px;max-width:800px}
+  h1 strong{color:var(--blue)}
+  .lead{font-size:20px;color:var(--sub);max-width:540px;line-height:1.6}
+  .cta{display:flex;gap:14px;margin-top:32px}
+  /* Specs strip - like blueprint callouts */
+  .specs{max-width:1100px;margin:0 auto 40px;padding:0 40px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .spec{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;position:relative}
+  .spec::before{content:attr(data-label);position:absolute;top:-10px;left:16px;background:var(--paper);padding:0 8px;font-size:11px;font-weight:700;color:var(--sub);letter-spacing:.1em;text-transform:uppercase;font-family:'Space Grotesk',sans-serif}
+  .spec .val{font-size:34px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+  .spec .unit{font-size:13px;color:var(--sub);font-weight:500}
+  /* Search = dimension input */
+  .search-box{max-width:1100px;margin:0 auto 56px;padding:0 40px}
+  .dim-input{background:var(--paper);border:2px solid var(--line);border-radius:12px;overflow:hidden}
+  .dim-input:focus-within{border-color:var(--blue)}
+  .dim-row{display:flex}
+  .dim-field{flex:1;display:flex;align-items:center;gap:10px;padding:16px 18px;border-right:1px solid var(--line);min-width:0}
+  .dim-field:last-child{border-right:none}
+  .dim-field label{font-family:'Space Grotesk',sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--sub);font-weight:700;margin-right:8px;white-space:nowrap}
+  .dim-field input,.dim-field select{border:none;background:transparent;font:inherit;font-weight:600;font-size:15px;color:var(--ink);width:100%;outline:none;appearance:none;font-family:'DM Sans',sans-serif}
+  .dim-field input::placeholder{color:var(--sub);font-weight:500}
+  .dim-btn{background:var(--ink);color:var(--paper);border:none;padding:0 32px;font-weight:700;font-size:14px;cursor:pointer;font-family:'Space Grotesk',sans-serif;display:flex;align-items:center;gap:8px}
+  /* Fleet table - technical spec sheet */
+  .fleet-section{max-width:1100px;margin:0 auto 80px;padding:0 40px}
+  .sec-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:20px}
+  .sec-head h2{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;letter-spacing:-.02em}
+  .table-wrap{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  thead th{background:var(--ink);color:var(--paper);font-family:'Space Grotesk',sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;text-align:left;padding:14px 18px;font-weight:700}
+  tbody td{padding:16px 18px;border-bottom:1px solid var(--line);vertical-align:middle}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:var(--blue-light)}
+  .mach{display:flex;align-items:center;gap:14px}
+  .mach-visual{width:52px;height:52px;border-radius:8px;background:var(--line);display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative}
+  .mach-visual::after{content:attr(data-icon);font-size:22px}
+  .mach-visual.excav{background:linear-gradient(135deg,#1A6BFF,#0A4FD6)}
+  .mach-visual.backhoe{background:linear-gradient(135deg,#D4A01E,#B88A0A)}
+  .mach-visual.crane{background:linear-gradient(135deg,#0A8C4A,#076B3A)}
+  .mach-visual.tipper{background:linear-gradient(135deg,#E85D04,#C04A00)}
+  .mach-visual.tractor{background:linear-gradient(135deg,#6B7280,#4B5563)}
+  .mach-info .name{font-weight:700;font-size:15px}
+  .mach-info .specs{display:flex;gap:16px;color:var(--sub);font-size:12px;margin-top:4px;font-family:'Space Grotesk',sans-serif}
+  .specs span{display:flex;align-items:center;gap:5px}
+  .pill{border:1px solid var(--line);border-radius:4px;padding:4px 10px;font-size:11px;font-weight:700;font-family:'Space Grotesk',sans-serif;color:var(--sub)}
+  .pill.available{border-color:var(--green);color:var(--green)}
+  .pill.limited{border-color:var(--amber);color:var(--amber)}
+  .pill.booked{border-color:var(--ink);color:var(--ink);background:var(--ink)}
+  @media (prefers-color-scheme: dark){.pill.booked{background:var(--paper);color:var(--ink)}}
+  .price{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700}
+  .btn-sm{padding:8px 16px;border-radius:5px;font-size:12px;font-weight:700;font-family:'Space Grotesk',sans-serif;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+  .btn-sm.primary{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  /* Footer notes */
+  .notes{max-width:1100px;margin:0 auto;padding:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .note{border-top:2px solid var(--blue);padding-top:16px}
+  .note h4{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;margin-bottom:8px}
+  .note p{font-size:14px;color:var(--sub);line-height:1.6}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+
+<header class="top">
+  <div class="brand"><div class="brand-mark">▲</div><span>IRONYARD</span></div>
+  <nav class="nav">
+    <a href="#">Fleet</a>
+    <a href="#">Sites</a>
+    <a href="#">Projects</a>
+    <a href="#">Docs</a>
+  </nav>
+  <div class="actions">
+    <button class="btn">Login</button>
+    <button class="btn primary">Request Quote</button>
+  </div>
+</header>
+
+<main class="hero">
+  <span class="tag"><span>v2.6</span> Fleet Specifications</span>
+  <h1 class="hdr">Heavy equipment <strong>catalog</strong></h1>
+  <p class="lead">Technical specifications, live availability, and direct booking for construction fleets across South India.</p>
+  <div class="cta">
+    <button class="btn primary" style="padding:14px 28px;font-size:15px">Open fleet index</button>
+    <button class="btn" style="padding:14px 28px;font-size:15px">Download PDF spec</button>
+  </div>
+</main>
+
+<section class="specs">
+  <div class="spec" data-label="Total machines"><div class="val">2,417</div><div class="unit">Active in database</div></div>
+  <div class="spec" data-label="Categories"><div class="val">6</div><div class="unit">Machine types</div></div>
+  <div class="spec" data-label="Coverage"><div class="val">14</div><div class="unit">Cities &amp; ports</div></div>
+</section>
+
+<section class="search-box">
+  <div class="dim-input">
+    <div class="dim-row">
+      <div class="dim-field"><label>Machine</label><select><option value="">All types</option><option>Backhoe Loader</option><option>Excavator</option><option>Mobile Crane</option><option>Tipper Truck</option><option>Tractor</option></select></div>
+      <div class="dim-field"><label>Capacity</label><input placeholder="e.g. 20 ton" type="text"></div>
+      <div class="dim-field"><label>Location</label><input placeholder="City or site name" type="text"></div>
+      <div class="dim-field" style="max-width:160px"><label>Max rate/day</label><input placeholder="₹" type="number"></div>
+      <button class="dim-btn">QUERY →</button>
+    </div>
+  </div>
+</section>
+
+<section class="fleet-section">
+  <div class="sec-head">
+    <h2 class="hdr">Fleet index</h2>
+    <a href="#" style="color:var(--blue);font-weight:600;font-size:13px;font-family:'Space Grotesk',sans-serif">View full catalog →</a>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Asset</th><th>Specs</th><th>Location</th><th>Status</th><th>Rate/day</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><div class="mach"><div class="mach-visual excav" data-icon="⛏"></div><div class="mach-info"><div class="name">CAT 320 GC</div><div class="specs"><span>20t</span><span>0.9m³</span><span>117hp</span></div></div></div></td>
+          <td>Chennai Port</td><td><span class="pill available">Available</span></td><td class="price">₹7,200</td><td><button class="btn-sm primary">Book</button></td>
+        </tr>
+        <tr>
+          <td><div class="mach"><div class="mach-visual backhoe" data-icon="⛏"></div><div class="mach-info"><div class="name">JCB 3DX Super</div><div class="specs"><span>8t</span><span>0.3m³</span><span>49hp</span></div></div></div></td>
+          <td>Hyderabad</td><td><span class="pill available">Available</span></td><td class="price">₹2,850</td><td><button class="btn-sm primary">Book</button></td>
+        </tr>
+        <tr>
+          <td><div class="mach"><div class="mach-visual crane" data-icon="⏫"></div><div class="mach-info"><div class="name">Liebherr LTM 1050</div><div class="specs"><span>50t</span><span>42m boom</span><span>360°</span></div></div></div></td>
+          <td>Vijayawada</td><td><span class="pill limited">2 left</span></td><td class="price">₹18,500</td><td><button class="btn-sm primary">Book</button></td>
+        </tr>
+        <tr>
+          <td><div class="mach"><div class="mach-visual tipper" data-icon="⤴"></div><div class="mach-info"><div class="name">Tata Signa 407</div><div class="specs"><span>7t</span><span>6m³ body</span><span>125hp</span></div></div></div></td>
+          <td>Ghatkesar</td><td><span class="pill available">Available</span></td><td class="price">₹1,950</td><td><button class="btn-sm primary">Book</button></td>
+        </tr>
+        <tr>
+          <td><div class="mach"><div class="mach-visual tractor" data-icon="🚜"></div><div class="mach-info"><div class="name">Mahindra 575 DI</div><div class="specs"><span>47hp</span><span>4WD</span><span>2022</span></div></div></div></td>
+          <td>Vijayawada</td><td><span class="pill booked">Booked</span></td><td class="price">₹1,200</td><td><button class="btn-sm">Waitlist</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="notes">
+  <div class="note"><h4>Operator included</h4><p>All rates include certified operator, fuel for first 8 hours, and transit insurance. Overtime billed at 1.5×.</p></div>
+  <div class="note"><h4>Delivery SLA</h4><p>Within city limits: 4 hours. Inter-city: 24 hours. Real-time GPS tracking on all active rentals.</p></div>
+  <div class="note"><h4>Documentation</h4><p>Machine inspection reports, operator certificates, and rental agreements generated instantly via dashboard.</p></div>
+</section>
+</body>
+</html>

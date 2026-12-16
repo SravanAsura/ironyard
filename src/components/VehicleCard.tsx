@@ -5,6 +5,7 @@
 import React from 'react';
 import { View, StyleSheet, Pressable, Image, StyleProp, ViewStyle } from 'react-native';
 import { Card, Badge, Text as AppText } from './ui';
+import { colors } from '@/styles/theme';
 import { useTheme } from '@/hooks/useTheme';
 import { Vehicle, VehicleType, VehicleStatus } from '@/types';
 
@@ -222,7 +223,7 @@ const styles = StyleSheet.create({
   },
   divider: {
     height: 1,
-    backgroundColor: '#2a2a2a',
+    backgroundColor: colors.border,
     marginVertical: 12,
   },
   modelRow: {
@@ -244,10 +245,10 @@ const styles = StyleSheet.create({
     gap: 6,
     marginBottom: 12,
     padding: 8,
-    backgroundColor: 'rgba(255, 193, 7, 0.1)',
+    backgroundColor: colors.cautionBg,
     borderRadius: 6,
     borderWidth: 1,
-    borderColor: 'rgba(255, 193, 7, 0.3)',
+    borderColor: colors.borderStrong,
   },
   footer: {
     flexDirection: 'row',
@@ -256,7 +257,7 @@ const styles = StyleSheet.create({
     marginTop: 12,
     paddingTop: 12,
     borderTopWidth: 1,
-    borderColor: '#2a2a2a',
+    borderColor: colors.border,
   },
   footerItem: {
     flexDirection: 'column',
@@ -269,6 +270,6 @@ const styles = StyleSheet.create({
     marginTop: 12,
     paddingTop: 12,
     borderTopWidth: 1,
-    borderColor: '#2a2a2a',
+    borderColor: colors.border,
   },
 });

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IronYard — 6 Design Directions</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: #1a1d23;
+    color: #e8eaed;
+    padding: 40px 24px;
+  }
+  .header { max-width: 1200px; margin: 0 auto 40px; }
+  .header h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.5px; }
+  .header p { color: #9aa0a6; margin-top: 8px; font-size: 15px; }
+  .header .note { margin-top: 16px; font-size: 13px; color: #6b7280; font-style: italic; }
+
+  .grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 24px;
+  }
+  .card {
+    background: #23272f;
+    border: 1px solid #333845;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+    display: flex;
+    flex-direction: column;
+  }
+  .card:hover { transform: translateY(-3px); border-color: #4a5568; }
+  .preview {
+    height: 200px;
+    overflow: hidden;
+    position: relative;
+    background: #fff;
+  }
+  .preview iframe {
+    width: 1200px;
+    height: 800px;
+    transform: scale(0.28);
+    transform-origin: top left;
+    border: 0;
+    pointer-events: none;
+  }
+  .card-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+  .letter {
+    display: inline-block;
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    text-align: center;
+    line-height: 28px;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+  .card h3 { font-size: 17px; font-weight: 600; margin-bottom: 6px; }
+  .card p { font-size: 13px; color: #9aa0a6; line-height: 1.5; flex: 1; }
+  .card a {
+    display: block;
+    margin-top: 16px;
+    text-align: center;
+    padding: 10px;
+    background: #3b82f6;
+    color: #fff;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .card a:hover { background: #2563eb; }
+
+  /* mini previews */
+  .p-a { background: #ffffff; }
+  .p-a .bar { height: 44px; background: #1e3a8a; }
+  .p-a .row { display: flex; gap: 8px; padding: 16px; }
+  .p-a .tile { flex: 1; height: 60px; background: #f3f4f6; border: 1px solid #e5e7eb; border-radius: 6px; }
+  .p-a .stat { flex: 1; }
+  .p-a .stat b { display: block; height: 14px; background: #d1d5db; border-radius: 3px; margin-bottom: 6px; }
+  .p-a .stat span { display: block; height: 8px; background: #e5e7eb; border-radius: 3px; width: 70%; }
+
+  .p-b { background: #0f1117; }
+  .p-b .side { position: absolute; left: 0; top: 0; bottom: 0; width: 44px; background: #161a22; border-right: 1px solid #232833; }
+  .p-b .main { margin-left: 44px; padding: 16px; }
+  .p-b .kpi { display: flex; gap: 8px; margin-bottom: 12px; }
+  .p-b .kpi div { flex: 1; height: 44px; background: #161a22; border: 1px solid #232833; border-radius: 6px; }
+  .p-b .rows div { height: 12px; background: #1b1f2a; border-radius: 3px; margin-bottom: 6px; }
+  .p-b .amber { width: 40px; height: 40px; position: absolute; right: 20px; bottom: 20px; background: #f59e0b; border-radius: 8px; }
+
+  .p-c { background: #dfe8f0; }
+  .p-c::before { content: ''; position: absolute; inset: 0;
+    background-image: linear-gradient(#b8c8d8 1px, transparent 1px), linear-gradient(90deg, #b8c8d8 1px, transparent 1px);
+    background-size: 20px 20px; opacity: 0.5; }
+  .p-c .box { position: relative; margin: 24px; padding: 16px; border: 2px solid #1b3a5c; background: rgba(255,255,255,0.7); }
+  .p-c .box h4 { font-family: monospace; color: #1b3a5c; font-size: 12px; letter-spacing: 2px; margin-bottom: 10px; }
+  .p-c .spec { height: 10px; background: #1b3a5c; opacity: 0.25; margin-bottom: 6px; border-radius: 2px; }
+  .p-c .spec:last-child { width: 60%; }
+
+  .p-d { background: #faf7f2; }
+  .p-d .head { padding: 16px 20px; background: #cc6b49; color: #fff; }
+  .p-d .head b { font-size: 14px; }
+  .p-d .chips { display: flex; gap: 6px; padding: 12px 16px; }
+  .p-d .chips span { padding: 5px 10px; border-radius: 14px; background: #e8ddd0; color: #7a6a55; font-size: 10px; }
+  .p-d .chips span.on { background: #7d9786; color: #fff; }
+  .p-d .cards { display: flex; gap: 8px; padding: 0 16px 16px; }
+  .p-d .cards div { flex: 1; height: 56px; background: #fff; border: 1px solid #e2d8c8; border-radius: 8px; }
+
+  .p-e { background: #f2efe9; }
+  .p-e::before { content: ''; position: absolute; inset: 0;
+    background-image: linear-gradient(#e2ddd2 1px, transparent 1px), linear-gradient(90deg, #e2ddd2 1px, transparent 1px);
+    background-size: 24px 24px; }
+  .p-e .type { position: relative; padding: 20px; }
+  .p-e .type h4 { font-family: 'Archivo Black', sans-serif; font-size: 34px; line-height: 0.95; color: #111; letter-spacing: -1px; text-transform: uppercase; }
+  .p-e .type h4 em { font-style: normal; background: #e8420c; color: #fff; padding: 0 4px; }
+  .p-e .tag { position: absolute; right: 20px; bottom: 20px; background: #ffd400; border: 2px solid #111; padding: 4px 10px; font-weight: 700; font-size: 11px; color: #111; }
+
+  .p-f { background: #0e1420; position: relative; }
+  .p-f::before { content: ''; position: absolute; inset: 0; opacity: 0.4;
+    background-image: linear-gradient(#1c2740 1px, transparent 1px), linear-gradient(90deg, #1c2740 1px, transparent 1px);
+    background-size: 30px 30px; }
+  .p-f .pin { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: #38bdf8; box-shadow: 0 0 12px #38bdf8; }
+  .p-f .pin::after { content: ''; position: absolute; inset: -8px; border-radius: 50%; border: 1px solid rgba(56,189,248,0.4); }
+  .p-f .panel { position: absolute; right: 0; top: 0; bottom: 0; width: 45%; background: #131a2a; border-left: 1px solid #233050; padding: 14px; }
+  .p-f .panel div { height: 10px; background: #1c2740; border-radius: 3px; margin-bottom: 8px; }
+  .p-f .panel div:first-child { height: 14px; background: #233050; width: 65%; margin-bottom: 12px; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>IronYard — 6 Design Directions</h1>
+  <p>Pick one and I'll apply it across the whole Expo app.</p>
+  <p class="note">Previews are static; open each option for the full interactive mockup.</p>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <div class="preview p-a">
+      <div class="bar"></div>
+      <div class="row">
+        <div class="tile"></div><div class="tile"></div><div class="tile"></div>
+      </div>
+      <div class="row">
+        <div class="stat"><b></b><span></span></div>
+        <div class="stat"><b></b><span></span></div>
+        <div class="stat"><b></b><span></span></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="letter" style="background:#1e3a8a;color:#fff;">A</span>
+      <h3>Light Enterprise</h3>
+      <p>Clean white + navy. Calm, professional, corporate-safe. Inter + IBM Plex Mono.</p>
+      <a href="option-a-light-enterprise.html">Open Option A</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="preview p-b">
+      <div class="side"></div>
+      <div class="main">
+        <div class="kpi"><div></div><div></div><div></div><div></div></div>
+        <div class="rows"><div></div><div></div><div></div><div></div><div></div></div>
+      </div>
+      <div class="amber"></div>
+    </div>
+    <div class="card-body">
+      <span class="letter" style="background:#f59e0b;color:#111;">B</span>
+      <h3>Dark Ops Console</h3>
+      <p>Command-center dark. Sidebar nav, live KPIs, utilization bars, JetBrains Mono data.</p>
+      <a href="option-b-ops-console.html">Open Option B</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="preview p-c">
+      <div class="box">
+        <h4>SPEC SHEET</h4>
+        <div class="spec"></div><div class="spec"></div><div class="spec"></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="letter" style="background:#1b3a5c;color:#fff;">C</span>
+      <h3>Blueprint Technical</h3>
+      <p>Engineering paper. Grid backgrounds, dimension inputs, spec tables. For buyers who read spec sheets.</p>
+      <a href="option-c-blueprint.html">Open Option C</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="preview p-d">
+      <div class="head"><b>IronYard</b></div>
+      <div class="chips"><span class="on">JCB</span><span>Excavator</span><span>Crane</span><span>Tipper</span></div>
+      <div class="cards"><div></div><div></div><div></div></div>
+    </div>
+    <div class="card-body">
+      <span class="letter" style="background:#cc6b49;color:#fff;">D</span>
+      <h3>Warm Fleet</h3>
+      <p>Earthy terracotta + olive. Friendly but grounded, works in daylight outdoors. Plus Jakarta Sans.</p>
+      <a href="option-d-warm-fleet.html">Open Option D</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="preview p-e">
+      <div class="type">
+        <h4>Move<br>Dirt.<br><em>Fast.</em></h4>
+      </div>
+      <div class="tag">NO BROKER</div>
+    </div>
+    <div class="card-body">
+      <span class="letter" style="background:#e8420c;color:#fff;">E</span>
+      <h3>Brutalist</h3>
+      <p>Raw concrete. Huge type, hard borders, zero decoration. Bold — stands out from every competitor.</p>
+      <a href="option-e-brutalist.html">Open Option E</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="preview p-f">
+      <div class="pin" style="left:18%;top:30%;"></div>
+      <div class="pin" style="left:32%;top:55%;"></div>
+      <div class="pin" style="left:26%;top:70%;"></div>
+      <div class="pin" style="left:44%;top:38%;"></div>
+      <div class="panel"><div></div><div></div><div></div><div></div><div></div></div>
+    </div>
+    <div class="card-body">
+      <span class="letter" style="background:#0e1420;color:#38bdf8;border:1px solid #233050;">F</span>
+      <h3>Map-First Field Ops</h3>
+      <p>Dark blue ops map. Location clusters, GPS tracking, dispatch radar. The map IS the app.</p>
+      <a href="option-f-map-first.html">Open Option F</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

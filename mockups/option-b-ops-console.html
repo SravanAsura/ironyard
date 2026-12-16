@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Option B — Command Deck</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#08090C; --panel:#101318; --panel2:#161B22; --ink:#E8ECF2; --sub:#8B94A3;
+    --line:#1F2630; --green:#2EE59D; --amber:#FFB224; --red:#FF5C5C; --blue:#4D9FFF;
+    --radius:12px;
+  }
+  body{font-family:'Sora',sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+  .mono{font-family:'JetBrains Mono',monospace}
+  /* Sidebar layout */
+  .shell{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+  .side{background:var(--panel);border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+  .logo{display:flex;align-items:center;gap:10px;padding:6px 10px 22px;font-weight:800;font-size:17px;letter-spacing:-.02em}
+  .logo-mark{width:30px;height:30px;background:linear-gradient(135deg,var(--amber),#FF7A00);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#08090C;font-size:15px}
+  .side-label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--sub);padding:16px 10px 8px;font-weight:700}
+  .nav-item{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:9px;color:var(--sub);font-weight:600;font-size:14px;cursor:pointer;text-decoration:none}
+  .nav-item:hover{background:var(--panel2);color:var(--ink)}
+  .nav-item.active{background:linear-gradient(90deg,rgba(255,178,36,.14),transparent);color:var(--amber);border-left:2px solid var(--amber)}
+  .nav-item .pill{margin-left:auto;background:var(--amber);color:#08090C;font-size:11px;font-weight:700;padding:2px 8px;border-radius:100px}
+  .side-footer{margin-top:auto;padding:12px;border-top:1px solid var(--line)}
+  .user{display:flex;gap:10px;align-items:center}
+  .user .avatar{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#4D9FFF,#2EE59D);display:flex;align-items:center;justify-content:center;font-weight:800;color:#08090C}
+  .user .name{font-size:13px;font-weight:700}
+  .user .role{font-size:11px;color:var(--sub)}
+  /* Main */
+  .main{padding:26px 32px}
+  .header{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
+  .header h1{font-size:26px;letter-spacing:-.02em;font-weight:800}
+  .header .sub{color:var(--sub);font-size:14px;margin-top:4px}
+  .header-actions{display:flex;gap:10px}
+  .btn{padding:10px 18px;border-radius:9px;font-weight:700;font-size:14px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer;font-family:inherit}
+  .btn.primary{background:var(--amber);color:#08090C;border-color:var(--amber);box-shadow:0 4px 18px rgba(255,178,36,.25)}
+  /* KPI row */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;position:relative;overflow:hidden}
+  .kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent,var(--amber))}
+  .kpi .lbl{color:var(--sub);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .kpi .val{font-size:28px;font-weight:800;margin-top:8px;letter-spacing:-.02em}
+  .kpi .delta{font-size:12px;font-weight:700;margin-top:6px}
+  .delta.up{color:var(--green)} .delta.down{color:var(--red)}
+  /* Live ops board */
+  .board{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;margin-bottom:26px}
+  .panel-box{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .panel-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+  .panel-head h3{font-size:15px;font-weight:700}
+  .live{display:inline-flex;align-items:center;gap:6px;color:var(--green);font-size:12px;font-weight:700}
+  .live::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:pulse 1.6s infinite}
+  @keyframes pulse{50%{opacity:.4}}
+  table{width:100%;border-collapse:collapse}
+  th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--sub);text-align:left;padding:12px 20px;border-bottom:1px solid var(--line);font-weight:700}
+  td{padding:14px 20px;border-bottom:1px solid var(--line);font-size:14px}
+  tr:last-child td{border-bottom:none}
+  tr:hover td{background:var(--panel2)}
+  .machine-cell{display:flex;gap:12px;align-items:center}
+  .m-icon{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px}
+  .i-amber{background:rgba(255,178,36,.12)} .i-blue{background:rgba(77,159,255,.12)} .i-green{background:rgba(46,229,157,.12)}
+  .m-name{font-weight:700;font-size:14px}
+  .m-sub{font-size:12px;color:var(--sub)}
+  .tag{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:100px;font-size:12px;font-weight:700}
+  .tag.on-site{background:rgba(46,229,157,.12);color:var(--green)}
+  .tag.en-route{background:rgba(77,159,255,.12);color:var(--blue)}
+  .tag.idle{background:rgba(139,148,163,.12);color:var(--sub)}
+  .tag.due{background:rgba(255,92,92,.12);color:var(--red)}
+  /* Right column: fleet health + map */
+  .stack{display:flex;flex-direction:column;gap:14px}
+  .util-row{display:flex;justify-content:space-between;align-items:center;padding:13px 20px;border-bottom:1px solid var(--line);font-size:14px}
+  .util-row:last-child{border-bottom:none}
+  .bar{width:110px;height:6px;background:var(--line);border-radius:100px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:100px;background:linear-gradient(90deg,var(--amber),#FF7A00)}
+  /* Bottom booking strip */
+  .quick-book{background:linear-gradient(120deg,#14181F,#0D1015);border:1px solid var(--line);border-radius:16px;padding:22px 24px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .qb-title{font-weight:800;font-size:17px}
+  .qb-title span{color:var(--amber)}
+  .qb-fields{display:flex;gap:10px;flex:1;max-width:640px}
+  .qb-field{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:11px 14px;font-size:14px;color:var(--sub);cursor:pointer}
+  .qb-field b{color:var(--ink);font-weight:600}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="logo"><div class="logo-mark">▲</div>IronYard</div>
+    <div class="side-label">Operations</div>
+    <a class="nav-item active">▦ Fleet Overview</a>
+    <a class="nav-item">🔍 Search &amp; Book</a>
+    <a class="nav-item">📋 My Rentals <span class="pill">3</span></a>
+    <a class="nav-item">🚚 Deliveries</a>
+    <div class="side-label">Business</div>
+    <a class="nav-item">💰 Billing</a>
+    <a class="nav-item">📊 Reports</a>
+    <a class="nav-item">🏢 Sites</a>
+    <a class="nav-item">⚙️ Settings</a>
+    <div class="side-footer">
+      <div class="user">
+        <div class="avatar">S</div>
+        <div><div class="name">Sravan A.</div><div class="role">Fleet Manager</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="header">
+      <div><h1>Fleet Overview</h1><div class="sub">Tuesday, 16 Dec · 12 machines active across 4 sites</div></div>
+      <div class="header-actions">
+        <button class="btn">Export</button>
+        <button class="btn primary">+ New Rental</button>
+      </div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi" style="--accent:var(--green)"><div class="lbl">Active Rentals</div><div class="val">12</div><div class="delta up">▲ 3 vs last week</div></div>
+      <div class="kpi" style="--accent:var(--amber)"><div class="lbl">Monthly Spend</div><div class="val">₹8.4L</div><div class="delta up">▲ 12% · on budget</div></div>
+      <div class="kpi" style="--accent:var(--blue)"><div class="lbl">Avg. Utilization</div><div class="val">86%</div><div class="delta up">▲ 4.2 pts</div></div>
+      <div class="kpi" style="--accent:var(--red)"><div class="lbl">Due Returns</div><div class="val">2</div><div class="delta down">▼ 2 machines overdue</div></div>
+    </div>
+
+    <div class="board">
+      <div class="panel-box">
+        <div class="panel-head"><h3>Active Rentals</h3><span class="live">LIVE</span></div>
+        <table>
+          <tr><th>Machine</th><th>Site</th><th>Status</th><th>Until</th></tr>
+          <tr>
+            <td><div class="machine-cell"><div class="m-icon i-amber">🏗️</div><div><div class="m-name">JCB 3DX #A21</div><div class="m-sub">Hyzam site · +Operator</div></div></div></td>
+            <td>Hyderabad</td><td><span class="tag on-site">● On site</span></td><td class="mono">Dec 18</td>
+          </tr>
+          <tr>
+            <td><div class="machine-cell"><div class="m-icon i-blue">🚛</div><div><div class="m-name">Tata 407 Tipper</div><div class="m-sub">Ghatkesar site · 2 units</div></div></div></td>
+            <td>Hyderabad</td><td><span class="tag en-route">● En route</span></td><td class="mono">Dec 17</td>
+          </tr>
+          <tr>
+            <td><div class="machine-cell"><div class="m-icon i-green">⚙️</div><div><div class="m-name">CAT 320 Excavator</div><div class="m-sub">Port works · long term</div></div></div></td>
+            <td>Chennai</td><td><span class="tag on-site">● On site</span></td><td class="mono">Jan 15</td>
+          </tr>
+          <tr>
+            <td><div class="machine-cell"><div class="m-icon i-amber">🏗️</div><div><div class="m-name">Liebherr Crane 50t</div><div class="m-sub">Tower B lift · permit req.</div></div></div></td>
+            <td>Vijayawada</td><td><span class="tag due">● Return due</span></td><td class="mono">Dec 15</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="stack">
+        <div class="panel-box">
+          <div class="panel-head"><h3>Fleet Utilization</h3><span class="mono" style="color:var(--sub);font-size:12px">30d</span></div>
+          <div class="util-row"><span>Backhoes</span><div class="bar"><i style="width:92%"></i></div></div>
+          <div class="util-row"><span>Excavators</span><div class="bar"><i style="width:78%"></i></div></div>
+          <div class="util-row"><span>Cranes</span><div class="bar"><i style="width:64%"></i></div></div>
+          <div class="util-row"><span>Tippers</span><div class="bar"><i style="width:88%"></i></div></div>
+          <div class="util-row"><span>Tractors</span><div class="bar"><i style="width:45%"></i></div></div>
+        </div>
+        <div class="panel-box" style="flex:1">
+          <div class="panel-head"><h3>Alerts</h3></div>
+          <div class="util-row"><span class="tag due">DUE</span><span style="flex:1;margin-left:12px">Crane permit expires tomorrow</span></div>
+          <div class="util-row"><span class="tag en-route">INFO</span><span style="flex:1;margin-left:12px">2 tippers arriving 09:40</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="quick-book">
+      <div class="qb-title">Quick book a <span>machine</span></div>
+      <div class="qb-fields">
+        <div class="qb-field">Type · <b>Backhoe</b></div>
+        <div class="qb-field">City · <b>Hyderabad</b></div>
+        <div class="qb-field">Dates · <b>Dec 17 → 24</b></div>
+        <div class="qb-field">Operator · <b>Yes</b></div>
+      </div>
+      <button class="btn primary">Search availability →</button>
+    </div>
+  </main>
+</div>
+</body>
+</html>

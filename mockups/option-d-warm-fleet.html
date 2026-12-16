@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Option D — Warm Fleet</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --cream:#FDF8F3; --ink:#2D2623; --sub:#8B7D72; --line:#E8DFD6;
+    --terracotta:#C65D3A; --terracotta-light:#FCEFE6; --olive:#6B7B3F; --olive-light:#F0F4E8;
+    --sand:#D4C4B0; --warm-white:#FFFEFB; --shadow:rgba(45,38,35,.08);
+    --radius:16px; --radius-sm:10px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{--cream:#1A1614;--ink:#F5EFEB;--sub:#A89A8D;--line:#3D342E;--terracotta:#E07A5A;--terracotta-light:#3D2820;--olive:#A3B86B;--olive-light:#2A301A;--sand:#5A5048;--warm-white:#231E1B;--shadow:rgba(0,0,0,.3)}
+  }
+  body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased}
+  .hdr{font-family:'Plus Jakarta Sans',sans-serif}
+  /* Subtle texture */
+  .bg{position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:-1}
+  /* Top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;padding:18px 32px;border-bottom:1px solid var(--line);background:rgba(253,248,243,.9);backdrop-filter:blur(12px);position:sticky;top:0;z-index:10}
+  @media (prefers-color-scheme: dark){.top{background:rgba(26,22,20,.9)}}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;letter-spacing:-.02em}
+  .brand-mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--terracotta),#E87A50);display:flex;align-items:center;justify-content:center;color:var(--warm-white);font-size:18px;box-shadow:0 4px 16px rgba(198,93,58,.3)}
+  .nav{display:flex;gap:4px}
+  .nav a{padding:10px 18px;border-radius:10px;color:var(--sub);font-weight:600;font-size:14px;text-decoration:none;font-family:'Plus Jakarta Sans',sans-serif;transition:all .2s}
+  .nav a:hover{color:var(--ink);background:var(--line)}
+  .actions{display:flex;gap:10px;align-items:center}
+  .btn{padding:11px 22px;border-radius:10px;font-weight:600;font-size:13px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .2s}
+  .btn.primary{background:var(--terracotta);border-color:var(--terracotta);color:var(--warm-white);box-shadow:0 2px 8px rgba(198,93,58,.25)}
+  .btn.primary:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(198,93,58,.35)}
+  /* Hero */
+  .hero{padding:70px 32px 40px;max-width:1100px;margin:0 auto;position:relative}
+  .hero::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+  .tag{display:inline-flex;align-items:center;gap:10px;background:var(--terracotta-light);border:1px solid var(--terracotta);border-radius:100px;padding:10px 20px;font-size:13px;font-weight:700;color:var(--terracotta);font-family:'Plus Jakarta Sans',sans-serif}
+  .tag span{background:var(--terracotta);color:var(--warm-white);padding:4px 12px;border-radius:100px;font-size:11px}
+  h1{font-family:'Plus Jakarta Sans',sans-serif;font-size:60px;line-height:1.05;letter-spacing:-.03em;font-weight:800;margin:24px 0 16px;max-width:850px}
+  h1 strong{color:var(--terracotta)}
+  .lead{font-size:22px;color:var(--sub);max-width:580px;line-height:1.65}
+  .cta{display:flex;gap:16px;margin-top:36px;flex-wrap:wrap}
+  .btn-lg{padding:16px 32px;border-radius:12px;font-weight:700;font-size:15px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;display:flex;align-items:center;gap:10px;transition:all .2s}
+  .btn-lg.primary{background:var(--ink);border-color:var(--ink);color:var(--warm-white)}
+  .btn-lg.primary:hover{background:var(--terracotta);border-color:var(--terracotta)}
+  .btn-lg.outline:hover{background:var(--line)}
+  /* Trust strip */
+  .trust{max-width:1100px;margin:0 auto 48px;padding:0 32px;display:flex;gap:32px;flex-wrap:wrap;justify-content:center}
+  .trust-item{display:flex;align-items:center;gap:12px;padding:16px 24px;background:var(--warm-white);border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 8px var(--shadow)}
+  .trust-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+  .trust-icon.orange{background:var(--terracotta-light);color:var(--terracotta)}
+  .trust-icon.green{background:var(--olive-light);color:var(--olive)}
+  .trust-icon.blue{background:#E8F0FE;color:#1A6BFF}
+  @media (prefers-color-scheme: dark){.trust-icon.blue{background:#1A2A4A;color:#5B9BFF}}
+  .trust-text .label{font-size:12px;color:var(--sub);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+  .trust-text .val{font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:800;color:var(--ink);line-height:1.2}
+  /* Search card */
+  .search-box{max-width:1100px;margin:0 auto 56px;padding:0 32px}
+  .search-card{background:var(--warm-white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 8px 32px var(--shadow);overflow:hidden}
+  .search-tabs{display:flex;border-bottom:1px solid var(--line);background:var(--cream)}
+  .search-tab{flex:1;padding:16px 24px;text-align:center;font-weight:700;font-size:14px;color:var(--sub);background:transparent;border:none;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;position:relative}
+  .search-tab.active{color:var(--terracotta);background:var(--warm-white)}
+  .search-tab.active::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:3px;background:var(--terracotta);border-radius:3px 3px 0 0}
+  .search-body{padding:28px}
+  .search-grid{display:grid;grid-template-columns:2fr 1.2fr 1.2fr 1fr auto;gap:16px;align-items:end}
+  .field{display:flex;flex-direction:column;gap:8px}
+  .field label{font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.05em;text-transform:uppercase}
+  .field input,.field select{padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--warm-white);font:inherit;font-size:15px;color:var(--ink);outline:none;transition:border .2s,box-shadow .2s}
+  .field input:focus,.field select:focus{border-color:var(--terracotta);box-shadow:0 0 0 3px var(--terracotta-light)}
+  .field input::placeholder{color:var(--sub)}
+  .btn-search{padding:14px 28px;background:var(--ink);color:var(--warm-white);border:none;border-radius:10px;font-weight:700;font-size:15px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;white-space:nowrap;transition:all .2s}
+  .btn-search:hover{background:var(--terracotta)}
+  /* Fleet cards */
+  .fleet-section{max-width:1100px;margin:0 auto 80px;padding:0 32px}
+  .sec-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:16px}
+  .sec-head h2{font-family:'Plus Jakarta Sans',sans-serif;font-size:28px;font-weight:800;letter-spacing:-.02em}
+  .filter-chips{display:flex;gap:10px;flex-wrap:wrap}
+  .chip{padding:8px 16px;border:1px solid var(--line);border-radius:100px;font-size:13px;font-weight:600;color:var(--sub);background:var(--warm-white);cursor:pointer;transition:all .2s}
+  .chip.active,.chip:hover{border-color:var(--terracotta);background:var(--terracotta-light);color:var(--terracotta)}
+  .fleet-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+  .fleet-card{background:var(--warm-white);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:all .3s;position:relative}
+  .fleet-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px var(--shadow);border-color:var(--sand)}
+  .fleet-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--terracotta),var(--olive));opacity:0;transition:opacity .3s}
+  .fleet-card:hover::before{opacity:1}
+  .fleet-img{aspect-ratio:4/3;background:linear-gradient(135deg,var(--terracotta-light),var(--olive-light));display:flex;align-items:center;justify-content:center;font-size:48px;position:relative;overflow:hidden}
+  .fleet-img.excav{background:linear-gradient(135deg,#FCEFE6,#F0F4E8)}
+  .fleet-img.crane{background:linear-gradient(135deg,#F0F4E8,#E8F0FE)}
+  .fleet-img.tipper{background:linear-gradient(135deg,#FFF3E8,#FCEFE6)}
+  .fleet-img.tractor{background:linear-gradient(135deg,#F5F0EB,#F0F4E8)}
+  @media (prefers-color-scheme: dark){
+    .fleet-img.excav{background:linear-gradient(135deg,#3D2820,#2A301A)}
+    .fleet-img.crane{background:linear-gradient(135deg,#2A301A,#1A2A4A)}
+    .fleet-img.tipper{background:linear-gradient(135deg,#3D2820,#3D2820)}
+    .fleet-img.tractor{background:linear-gradient(135deg,#2A2623,#2A301A)}
+  }
+  .fleet-info{padding:20px 22px}
+  .fleet-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+  .fleet-info h3{font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:700;letter-spacing:-.01em}
+  .badge{padding:4px 10px;border-radius:100px;font-size:11px;font-weight:700;font-family:'Plus Jakarta Sans',sans-serif}
+  .badge.available{background:var(--olive-light);color:var(--olive);border:1px solid var(--olive)}
+  .badge.limited{background:var(--terracotta-light);color:var(--terracotta);border:1px solid var(--terracotta)}
+  .badge.booked{background:var(--ink);color:var(--warm-white);border:1px solid var(--ink)}
+  @media (prefers-color-scheme: dark){.badge.booked{background:var(--warm-white);color:var(--ink)}}
+  .specs{display:flex;gap:14px;margin-bottom:14px;flex-wrap:wrap}
+  .specs span{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--sub);font-weight:500}
+  .specs span::before{content:'';width:16px;height:16px;background:var(--line);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--ink)}
+  .specs .ton::before{content:'⚖'}
+  .specs .bucket::before{content:'🗃'}
+  .specs .hp::before{content:'⚙'}
+  .location{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub);margin-bottom:16px}
+  .location::before{content:'📍';font-size:12px}
+  .fleet-footer{display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--line)}
+  .price{font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;color:var(--ink)}
+  .price span{font-size:13px;font-weight:500;color:var(--sub)}
+  .btn-card{padding:10px 20px;border-radius:10px;font-weight:700;font-size:13px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .2s}
+  .btn-card.primary{background:var(--ink);border-color:var(--ink);color:var(--warm-white)}
+  .btn-card.primary:hover{background:var(--terracotta);border-color:var(--terracotta)}
+  .btn-card.outline:hover{background:var(--line)}
+  /* CTA section */
+  .cta-section{max-width:1100px;margin:0 auto;padding:60px 32px;text-align:center}
+  .cta-card{background:linear-gradient(135deg,var(--ink),#3D342E);border-radius:var(--radius);padding:60px 40px;color:var(--warm-white);position:relative;overflow:hidden}
+  .cta-card::before{content:'';position:absolute;top:-50%;right:-20%;width:60%;height:200%;background:radial-gradient(circle,rgba(198,93,58,.15),transparent);pointer-events:none}
+  .cta-card h3{font-family:'Plus Jakarta Sans',sans-serif;font-size:32px;font-weight:800;margin-bottom:12px;letter-spacing:-.02em}
+  .cta-card p{font-size:18px;color:rgba(255,254,251,.7);max-width:500px;margin:0 auto 28px;line-height:1.6}
+  .cta-card .btn-lg{background:var(--terracotta);border-color:var(--terracotta);color:var(--warm-white)}
+  .cta-card .btn-lg:hover{background:var(--warm-white);color:var(--terracotta)}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+
+<header class="top">
+  <div class="brand"><div class="brand-mark">🏗</div><span>IRONYARD</span></div>
+  <nav class="nav">
+    <a href="#">Fleet</a>
+    <a href="#">Sites</a>
+    <a href="#">Projects</a>
+    <a href="#">Support</a>
+  </nav>
+  <div class="actions">
+    <button class="btn">Login</button>
+    <button class="btn primary">Get Quote</button>
+  </div>
+</header>
+
+<main class="hero">
+  <span class="tag"><span>Trusted by 400+ contractors</span> Fleet Marketplace</span>
+  <h1 class="hdr">Heavy equipment that <strong>works as hard as you do</strong></h1>
+  <p class="lead">Verified machines. Certified operators. Transparent pricing. Book in minutes, not days.</p>
+  <div class="cta">
+    <button class="btn-lg primary">Browse fleet →</button>
+    <button class="btn-lg outline">How it works</button>
+  </div>
+</main>
+
+<section class="trust" aria-label="Trust indicators">
+  <div class="trust-item">
+    <div class="trust-icon orange">🛡</div>
+    <div class="trust-text"><div class="label">Verified machines</div><div class="val">2,400+</div></div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-icon green">⏱</div>
+    <div class="trust-text"><div class="label">Avg. response</div><div class="val">< 2 hrs</div></div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-icon blue">💰</div>
+    <div class="trust-text"><div class="label">No hidden fees</div><div class="val">Ever</div></div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-icon orange">👷</div>
+    <div class="trust-text"><div class="label">Certified operators</div><div class="val">Included</div></div>
+  </div>
+</section>
+
+<section class="search-box">
+  <div class="search-card">
+    <div class="search-tabs">
+      <button class="search-tab active" data-tab="rent">Rent</button>
+      <button class="search-tab" data-tab="buy">Buy</button>
+      <button class="search-tab" data-tab="hire">Hire operator</button>
+    </div>
+    <div class="search-body">
+      <form class="search-grid" id="searchForm">
+        <div class="field">
+          <label>What do you need?</label>
+          <input type="text" placeholder="e.g. JCB 3DX, 20t excavator, crane..." required>
+        </div>
+        <div class="field">
+          <label>Capacity</label>
+          <select><option value="">Any</option><option>Mini (< 5t)</option><option>Medium (5-20t)</option><option>Large (20-50t)</option><option>Heavy (> 50t)</option></select>
+        </div>
+        <div class="field">
+          <label>Location</label>
+          <input type="text" placeholder="City, site, or pincode" list="locations">
+          <datalist id="locations"><option>Chennai</option><option>Hyderabad</option><option>Vijayawada</option><option>Visakhapatnam</option><option>Coimbatore</option><option>Bangalore</option></datalist>
+        </div>
+        <div class="field">
+          <label>Max rate/day</label>
+          <input type="number" placeholder="₹" min="500" max="50000" step="500">
+        </div>
+        <button type="submit" class="btn-search">Search</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="fleet-section">
+  <div class="sec-head">
+    <h2 class="hdr">Available near you</h2>
+    <div class="filter-chips">
+      <span class="chip active" data-filter="all">All</span>
+      <span class="chip" data-filter="excav">Excavators</span>
+      <span class="chip" data-filter="backhoe">Backhoes</span>
+      <span class="chip" data-filter="crane">Cranes</span>
+      <span class="chip" data-filter="tipper">Tippers</span>
+      <span class="chip" data-filter="tractor">Tractors</span>
+    </div>
+  </div>
+  <div class="fleet-grid" id="fleetGrid">
+    <article class="fleet-card" data-type="excav">
+      <div class="fleet-img excav">⛏</div>
+      <div class="fleet-info">
+        <div class="fleet-header"><h3>CAT 320 GC</h3><span class="badge available">Available now</span></div>
+        <div class="specs"><span class="ton">20t</span><span class="bucket">0.9m³</span><span class="hp">117hp</span></div>
+        <div class="location">Chennai Port — 4.2 km</div>
+        <div class="fleet-footer"><span class="price">₹7,200<span>/day</span></span><button class="btn-card primary">Book now</button></div>
+      </div>
+    </article>
+    <article class="fleet-card" data-type="backhoe">
+      <div class="fleet-img excav">⛏</div>
+      <div class="fleet-info">
+        <div class="fleet-header"><h3>JCB 3DX Super</h3><span class="badge available">Available now</span></div>
+        <div class="specs"><span class="ton">8t</span><span class="bucket">0.3m³</span><span class="hp">49hp</span></div>
+        <div class="location">Hyderabad — 2.1 km</div>
+        <div class="fleet-footer"><span class="price">₹2,850<span>/day</span></span><button class="btn-card primary">Book now</button></div>
+      </div>
+    </article>
+    <article class="fleet-card" data-type="crane">
+      <div class="fleet-img crane">⏫</div>
+      <div class="fleet-info">
+        <div class="fleet-header"><h3>Liebherr LTM 1050</h3><span class="badge limited">2 left</span></div>
+        <div class="specs"><span class="ton">50t</span><span class="bucket">42m boom</span><span class="hp">360°</span></div>
+        <div class="location">Vijayawada — 8.5 km</div>
+        <div class="fleet-footer"><span class="price">₹18,500<span>/day</span></span><button class="btn-card primary">Book now</button></div>
+      </div>
+    </article>
+    <article class="fleet-card" data-type="tipper">
+      <div class="fleet-img tipper">⤴</div>
+      <div class="fleet-info">
+        <div class="fleet-header"><h3>Tata Signa 407</h3><span class="badge available">Available now</span></div>
+        <div class="specs"><span class="ton">7t</span><span class="bucket">6m³ body</span><span class="hp">125hp</span></div>
+        <div class="location">Ghatkesar — 1.8 km</div>
+        <div class="fleet-footer"><span class="price">₹1,950<span>/day</span></span><button class="btn-card primary">Book now</button></div>
+      </div>
+    </article>
+    <article class="fleet-card" data-type="tractor">
+      <div class="fleet-img tractor">🚜</div>
+      <div class="fleet-info">
+        <div class="fleet-header"><h3>Mahindra 575 DI</h3><span class="badge booked">Booked</span></div>
+        <div class="specs"><span class="ton">47hp</span><span class="bucket">4WD</span><span class="hp">2022</span></div>
+        <div class="location">Vijayawada — 3.2 km</div>
+        <div class="fleet-footer"><span class="price">₹1,200<span>/day</span></span><button class="btn-card outline">Join waitlist</button></div>
+      </div>
+    </article>
+    <article class="fleet-card" data-type="excav">
+      <div class="fleet-img excav">⛏</div>
+      <div class="fleet-info">
+        <div class="fleet-header"><h3>Komatsu PC210</h3><span class="badge available">Available now</span></div>
+        <div class="specs"><span class="ton">21t</span><span class="bucket">1.0m³</span><span class="hp">165hp</span></div>
+        <div class="location">Chennai — 6.7 km</div>
+        <div class="fleet-footer"><span class="price">₹8,500<span>/day</span></span><button class="btn-card primary">Book now</button></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="cta-card">
+    <h3 class="hdr">Need something specific?</h3>
+    <p>Describe your project and we'll match you with the right machine and operator within 2 hours.</p>
+    <button class="btn-lg">Post a requirement →</button>
+  </div>
+</section>
+
+<script>
+document.querySelectorAll('.search-tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.search-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}))
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));c.classList.add('active');const f=c.dataset.filter;document.querySelectorAll('.fleet-card').forEach(card=>{card.style.display=f==='all'||card.dataset.type===f?'block':'none'});document.getElementById('fleetGrid').style.display='grid'}))
+</script>
+</body>
+</html>

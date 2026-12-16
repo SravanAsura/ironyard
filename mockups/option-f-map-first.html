@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IronYard — Option F: Map-First Field Ops</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e1420;
+    --panel: #161e2e;
+    --panel-2: #1c2740;
+    --line: #2a3652;
+    --ink: #e8edf7;
+    --muted: #8b98b8;
+    --accent: #38bdf8;
+    --accent-dim: rgba(56,189,248,0.12);
+    --green: #34d399;
+    --amber: #fbbf24;
+    --red: #f87171;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Sora', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .mono { font-family: 'IBM Plex Mono', monospace; }
+
+  /* ===== TOP BAR ===== */
+  .topbar {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 12px 20px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+    flex-shrink: 0;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; }
+  .logo-mark {
+    width: 32px; height: 32px;
+    background: linear-gradient(135deg, var(--accent), #0ea5e9);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 15px; color: #06202e;
+  }
+  .logo-text { font-weight: 800; font-size: 17px; letter-spacing: -0.3px; }
+  .logo-text small { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: var(--muted); font-weight: 500; letter-spacing: 1px; }
+  .search-pill {
+    flex: 1;
+    max-width: 520px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 16px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .search-pill .kbd {
+    margin-left: auto;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 2px 6px;
+  }
+  .topbar-right { margin-left: auto; display: flex; align-items: center; gap: 14px; }
+  .live-pill {
+    display: flex; align-items: center; gap: 8px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--green);
+    background: rgba(52,211,153,0.1);
+    border: 1px solid rgba(52,211,153,0.3);
+    border-radius: 20px;
+    padding: 6px 14px;
+  }
+  .live-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--green);
+    animation: pulse 1.6s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(52,211,153,0.5); }
+    50% { opacity: 0.7; box-shadow: 0 0 0 5px rgba(52,211,153,0); }
+  }
+  .avatar {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #818cf8, #c084fc);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700;
+  }
+
+  /* ===== MAIN LAYOUT ===== */
+  .main { flex: 1; display: flex; min-height: 0; }
+
+  /* MAP */
+  .map-area { flex: 1; position: relative; background: #0b1120; }
+  .map-canvas {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 30% 40%, rgba(56,189,248,0.06), transparent 40%),
+      radial-gradient(circle at 70% 70%, rgba(129,140,248,0.05), transparent 40%),
+      linear-gradient(rgba(42,54,82,0.25) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(42,54,82,0.25) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+  }
+  .road {
+    position: absolute;
+    background: rgba(42,54,82,0.6);
+  }
+  .road.h { height: 6px; left: 0; right: 0; }
+  .road.v { width: 6px; top: 0; bottom: 0; }
+
+  /* clusters */
+  .cluster {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    display: flex; flex-direction: column; align-items: center;
+    cursor: pointer;
+  }
+  .cluster-ring {
+    width: 58px; height: 58px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #06202e;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 17px;
+    border: 3px solid rgba(56,189,248,0.35);
+    box-shadow: 0 0 0 8px rgba(56,189,248,0.1), 0 8px 24px rgba(0,0,0,0.5);
+    transition: transform 0.15s;
+  }
+  .cluster:hover .cluster-ring { transform: scale(1.1); }
+  .cluster-ring.amber { background: var(--amber); border-color: rgba(251,191,36,0.35); box-shadow: 0 0 0 8px rgba(251,191,36,0.1), 0 8px 24px rgba(0,0,0,0.5); }
+  .cluster-ring.green { background: var(--green); border-color: rgba(52,211,153,0.35); box-shadow: 0 0 0 8px rgba(52,211,153,0.1), 0 8px 24px rgba(0,0,0,0.5); }
+  .cluster-label {
+    margin-top: 8px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 3px 10px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .cluster-label b { color: var(--ink); }
+  .mini-pin {
+    position: absolute;
+    width: 26px; height: 26px;
+    border-radius: 50% 50% 50% 0;
+    transform: translate(-50%, -100%) rotate(-45deg);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .mini-pin::after {
+    content: "";
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    transform: rotate(45deg);
+  }
+  .mini-pin.green { background: var(--green); }
+  .mini-pin.green::after { background: #06202e; }
+  .mini-pin.amber { background: var(--amber); }
+  .mini-pin.amber::after { background: #3a2b05; }
+
+  /* map controls */
+  .map-controls {
+    position: absolute; top: 16px; left: 16px;
+    display: flex; flex-direction: column; gap: 8px;
+    z-index: 10;
+  }
+  .layer-chip {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .layer-chip.active { color: var(--ink); border-color: var(--accent); background: var(--accent-dim); }
+  .layer-dot { width: 8px; height: 8px; border-radius: 2px; }
+  .map-zoom {
+    position: absolute; top: 16px; right: 16px;
+    display: flex; flex-direction: column;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    z-index: 10;
+  }
+  .map-zoom button {
+    width: 36px; height: 36px;
+    background: none; border: none;
+    color: var(--ink); font-size: 18px; cursor: pointer;
+  }
+  .map-zoom button:first-child { border-bottom: 1px solid var(--line); }
+
+  /* radar card bottom-left */
+  .radar-card {
+    position: absolute; bottom: 16px; left: 16px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+    width: 250px;
+    z-index: 10;
+  }
+  .radar-title { font-size: 12px; font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+  .radar-title .mono { color: var(--green); font-size: 10px; }
+  .radar-sub { font-size: 11px; color: var(--muted); margin-bottom: 12px; }
+  .radar-row {
+    display: flex; justify-content: space-between;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    padding: 6px 0;
+    border-top: 1px solid var(--line);
+  }
+  .radar-row span:last-child { font-weight: 600; }
+
+  /* ===== RIGHT PANEL ===== */
+  .side {
+    width: 380px;
+    background: var(--panel);
+    border-left: 1px solid var(--line);
+    display: flex; flex-direction: column;
+    flex-shrink: 0;
+  }
+  .side-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--line);
+    flex-shrink: 0;
+  }
+  .side-tab {
+    flex: 1;
+    padding: 14px 0;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+  }
+  .side-tab.active { color: var(--accent); border-bottom-color: var(--accent); background: var(--accent-dim); }
+  .side-body { flex: 1; overflow-y: auto; padding: 16px; }
+  .side-body::-webkit-scrollbar { width: 6px; }
+  .side-body::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
+
+  .panel-head {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 14px;
+  }
+  .panel-head h3 { font-size: 14px; font-weight: 700; }
+  .count-badge {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 3px 10px;
+    color: var(--muted);
+  }
+
+  /* fleet rows */
+  .unit-row {
+    display: flex; gap: 12px;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .unit-row:hover { border-color: var(--accent); }
+  .unit-row.selected { border-color: var(--accent); background: var(--accent-dim); }
+  .unit-thumb {
+    width: 64px; height: 52px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #233150, #182238);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .unit-info { flex: 1; min-width: 0; }
+  .unit-name { font-size: 13px; font-weight: 700; margin-bottom: 3px; }
+  .unit-meta { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--muted); margin-bottom: 6px; }
+  .unit-tags { display: flex; gap: 6px; align-items: center; }
+  .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+  .tag.ok { background: rgba(52,211,153,0.12); color: var(--green); }
+  .tag.rent { background: rgba(251,191,36,0.12); color: var(--amber); }
+  .tag.dist { background: var(--panel); border: 1px solid var(--line); color: var(--muted); }
+  .unit-price { text-align: right; flex-shrink: 0; }
+  .unit-price .amt { font-weight: 800; font-size: 15px; }
+  .unit-price .per { font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: var(--muted); }
+  .unit-price .book-btn {
+    margin-top: 8px;
+    background: var(--accent);
+    color: #06202e;
+    border: none;
+    border-radius: 7px;
+    padding: 6px 14px;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Sora', sans-serif;
+  }
+  .unit-price .book-btn:hover { background: #7dd3fc; }
+
+  /* selected unit detail */
+  .detail-card {
+    background: var(--panel-2);
+    border: 1px solid var(--accent);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .detail-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+  .detail-name { font-size: 15px; font-weight: 800; }
+  .detail-id { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--muted); margin-top: 2px; }
+  .detail-price { font-weight: 800; font-size: 20px; color: var(--accent); }
+  .detail-price small { font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: var(--muted); font-weight: 500; }
+  .spec-grid {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px; margin-bottom: 14px;
+  }
+  .spec-cell {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 8px;
+    text-align: center;
+  }
+  .spec-cell b { display: block; font-size: 13px; }
+  .spec-cell span { font-family: 'IBM Plex Mono', monospace; font-size: 8px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+  .eta-strip {
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(52,211,153,0.08);
+    border: 1px solid rgba(52,211,153,0.25);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--green);
+    margin-bottom: 12px;
+  }
+  .route-actions { display: flex; gap: 8px; }
+  .route-btn {
+    flex: 1;
+    padding: 11px 0;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--ink);
+    font-family: 'Sora', sans-serif;
+  }
+  .route-btn.primary { background: var(--accent); color: #06202e; border-color: var(--accent); }
+  .route-btn.primary:hover { background: #7dd3fc; }
+
+  /* sites list */
+  .site-row {
+    display: flex; gap: 12px;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  .site-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 16px;
+  }
+  .site-icon.active { background: rgba(52,211,153,0.12); }
+  .site-icon.idle { background: rgba(251,191,36,0.12); }
+  .site-info { flex: 1; }
+  .site-name { font-size: 13px; font-weight: 700; }
+  .site-meta { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--muted); margin-top: 3px; }
+  .site-demand {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    margin-top: 6px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .demand-bar {
+    flex: 1; height: 4px; border-radius: 2px;
+    background: var(--panel);
+    overflow: hidden;
+  }
+  .demand-fill { height: 100%; border-radius: 2px; }
+
+  /* filter strip */
+  .filter-strip {
+    display: flex; gap: 6px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .filter-chip {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    padding: 6px 12px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: var(--panel-2);
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .filter-chip.active { background: var(--accent-dim); border-color: var(--accent); color: var(--accent); }
+
+  @media (max-width: 900px) {
+    .side { width: 300px; }
+    .search-pill { display: none; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="logo">
+      <div class="logo-mark">IY</div>
+      <div class="logo-text">IronYard<small>FIELD OPS</small></div>
+    </div>
+    <div class="search-pill">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="6" cy="6" r="4.5" stroke="currentColor" stroke-width="1.5"/><path d="M9.5 9.5L13 13" stroke="currentColor" stroke-width="1.5"/></svg>
+      Search units, sites, operators…
+      <span class="kbd">⌘K</span>
+    </div>
+    <div class="topbar-right">
+      <div class="live-pill"><div class="live-dot"></div> 214 UNITS TRACKED</div>
+      <div class="avatar">RS</div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="map-area">
+      <div class="map-canvas"></div>
+      <div class="road h" style="top: 32%;"></div>
+      <div class="road h" style="top: 68%; width: 70%;"></div>
+      <div class="road v" style="left: 28%;"></div>
+      <div class="road v" style="left: 62%; height: 75%;"></div>
+      <div class="road v" style="left: 82%; top: 30%; height: 70%;"></div>
+
+      <div class="map-controls">
+        <div class="layer-chip active"><div class="layer-dot" style="background: var(--accent)"></div> All Units</div>
+        <div class="layer-chip"><div class="layer-dot" style="background: var(--green)"></div> Available</div>
+        <div class="layer-chip"><div class="layer-dot" style="background: var(--amber)"></div> On Rent</div>
+        <div class="layer-chip"><div class="layer-dot" style="background: #818cf8"></div> Sites</div>
+      </div>
+
+      <div class="map-zoom">
+        <button>+</button>
+        <button>−</button>
+      </div>
+
+      <!-- clusters -->
+      <div class="cluster" style="top: 24%; left: 22%;">
+        <div class="cluster-ring">18</div>
+        <div class="cluster-label"><b>Peenya</b> · JCB × 8</div>
+      </div>
+      <div class="cluster" style="top: 55%; left: 40%;">
+        <div class="cluster-ring amber">32</div>
+        <div class="cluster-label"><b>Whitefield</b> · Mixed</div>
+      </div>
+      <div class="cluster" style="top: 30%; left: 70%;">
+        <div class="cluster-ring green">9</div>
+        <div class="cluster-label"><b>Devanahalli</b> · Crane × 3</div>
+      </div>
+      <div class="cluster" style="top: 72%; left: 72%;">
+        <div class="cluster-ring">24</div>
+        <div class="cluster-label"><b>Electronic City</b> · Tipper × 11</div>
+      </div>
+
+      <!-- singles -->
+      <div class="mini-pin green" style="top: 42%; left: 56%;"></div>
+      <div class="mini-pin green" style="top: 18%; left: 48%;"></div>
+      <div class="mini-pin amber" style="top: 62%; left: 24%;"></div>
+      <div class="mini-pin green" style="top: 80%; left: 52%;"></div>
+      <div class="mini-pin amber" style="top: 38%; left: 88%;"></div>
+
+      <div class="radar-card">
+        <div class="radar-title">Live Dispatch Radar <span class="mono">● LIVE</span></div>
+        <div class="radar-sub">Units within 15 km of your site</div>
+        <div class="radar-row"><span>Available now</span><span style="color: var(--green)">47</span></div>
+        <div class="radar-row"><span>Free in 24h</span><span style="color: var(--amber)">12</span></div>
+        <div class="radar-row"><span>Avg pickup time</span><span>3h 40m</span></div>
+      </div>
+    </div>
+
+    <div class="side">
+      <div class="side-tabs">
+        <div class="side-tab active">Units Nearby</div>
+        <div class="side-tab">My Sites</div>
+        <div class="side-tab">Dispatch</div>
+      </div>
+      <div class="side-body">
+        <div class="filter-strip">
+          <div class="filter-chip active">All 47</div>
+          <div class="filter-chip">JCB</div>
+          <div class="filter-chip">Excavator</div>
+          <div class="filter-chip">Crane</div>
+          <div class="filter-chip">Tipper</div>
+          <div class="filter-chip">Tractor</div>
+        </div>
+
+        <div class="panel-head">
+          <h3>Selected Unit</h3>
+          <span class="count-badge mono">1 OF 47</span>
+        </div>
+
+        <div class="detail-card">
+          <div class="detail-top">
+            <div>
+              <div class="detail-name">JCB 3DX EcoXpert</div>
+              <div class="detail-id mono">JCB-3DX-114 · Peenya Hub</div>
+            </div>
+            <div class="detail-price">₹1,850<small>/DAY</small></div>
+          </div>
+          <div class="spec-grid">
+            <div class="spec-cell"><b>76 HP</b><span>Engine</span></div>
+            <div class="spec-cell"><b>4,120 h</b><span>Hours</span></div>
+            <div class="spec-cell"><b>2021</b><span>Year</span></div>
+          </div>
+          <div class="eta-strip">
+            ⚡ ETA to site: <b style="margin-left:4px">1h 25m</b> · 12.4 km via NH-48
+          </div>
+          <div class="route-actions">
+            <button class="route-btn primary">Book This Unit</button>
+            <button class="route-btn">Route ↗</button>
+          </div>
+        </div>
+
+        <div class="panel-head">
+          <h3>Nearby Units</h3>
+          <span class="count-badge mono">SORTED: DISTANCE</span>
+        </div>
+
+        <div class="unit-row selected">
+          <div class="unit-thumb">
+            <svg width="40" height="30" viewBox="0 0 40 30" fill="none">
+              <rect x="4" y="15" width="22" height="8" rx="2" stroke="#38bdf8" stroke-width="1.5"/>
+              <circle cx="9" cy="25" r="3" stroke="#38bdf8" stroke-width="1.5"/>
+              <circle cx="22" cy="25" r="3" stroke="#38bdf8" stroke-width="1.5"/>
+              <path d="M26 15 L36 6" stroke="#38bdf8" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="unit-info">
+            <div class="unit-name">JCB 3DX EcoXpert</div>
+            <div class="unit-meta">PEENYA · 4.2 KM</div>
+            <div class="unit-tags"><span class="tag ok">● AVAILABLE</span><span class="tag dist">76 HP</span></div>
+          </div>
+          <div class="unit-price">
+            <div class="amt">₹1,850</div>
+            <div class="per">/DAY</div>
+            <button class="book-btn">BOOK</button>
+          </div>
+        </div>
+
+        <div class="unit-row">
+          <div class="unit-thumb">
+            <svg width="40" height="30" viewBox="0 0 40 30" fill="none">
+              <rect x="3" y="13" width="14" height="6" stroke="#38bdf8" stroke-width="1.5"/>
+              <circle cx="7" cy="21" r="2.5" stroke="#38bdf8" stroke-width="1.5"/>
+              <circle cx="14" cy="21" r="2.5" stroke="#38bdf8" stroke-width="1.5"/>
+              <path d="M17 16 L28 14 L33 21" stroke="#38bdf8" stroke-width="2" fill="none"/>
+            </svg>
+          </div>
+          <div class="unit-info">
+            <div class="unit-name">Tata Hitachi EX210</div>
+            <div class="unit-meta">WHITEFIELD · 9.8 KM</div>
+            <div class="unit-tags"><span class="tag ok">● AVAILABLE</span><span class="tag dist">148 HP</span></div>
+          </div>
+          <div class="unit-price">
+            <div class="amt">₹4,200</div>
+            <div class="per">/DAY</div>
+            <button class="book-btn">BOOK</button>
+          </div>
+        </div>
+
+        <div class="unit-row">
+          <div class="unit-thumb">
+            <svg width="40" height="30" viewBox="0 0 40 30" fill="none">
+              <rect x="4" y="18" width="14" height="5" stroke="#38bdf8" stroke-width="1.5"/>
+              <path d="M8 18 L8 8 L16 4" stroke="#38bdf8" stroke-width="2" fill="none"/>
+              <line x1="17" y1="6" x2="30" y2="6" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 2"/>
+            </svg>
+          </div>
+          <div class="unit-info">
+            <div class="unit-name">40T Truck Crane</div>
+            <div class="unit-meta">DEVANAHALLI · 14.1 KM</div>
+            <div class="unit-tags"><span class="tag rent">● FREE IN 24H</span><span class="tag dist">40 T</span></div>
+          </div>
+          <div class="unit-price">
+            <div class="amt">₹9,500</div>
+            <div class="per">/DAY</div>
+            <button class="book-btn" style="background: var(--panel); color: var(--muted); border: 1px solid var(--line)">HOLD</button>
+          </div>
+        </div>
+
+        <div class="unit-row">
+          <div class="unit-thumb">
+            <svg width="40" height="30" viewBox="0 0 40 30" fill="none">
+              <rect x="4" y="10" width="9" height="8" stroke="#38bdf8" stroke-width="1.5"/>
+              <path d="M13 18 L17 10 L29 10 L33 14 L33 18 Z" stroke="#38bdf8" stroke-width="1.5"/>
+              <circle cx="10" cy="21" r="3" stroke="#38bdf8" stroke-width="1.5"/>
+              <circle cx="22" cy="21" r="3" stroke="#38bdf8" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <div class="unit-info">
+            <div class="unit-name">Tata 407 Tipper</div>
+            <div class="unit-meta">E-CITY · 6.5 KM</div>
+            <div class="unit-tags"><span class="tag ok">● AVAILABLE</span><span class="tag dist">3 T</span></div>
+          </div>
+          <div class="unit-price">
+            <div class="amt">₹2,100</div>
+            <div class="per">/DAY</div>
+            <button class="book-btn">BOOK</button>
+          </div>
+        </div>
+
+        <div class="unit-row">
+          <div class="unit-thumb">
+            <svg width="40" height="30" viewBox="0 0 40 30" fill="none">
+              <rect x="8" y="9" width="16" height="8" rx="2" stroke="#38bdf8" stroke-width="1.5"/>
+              <circle cx="13" cy="21" r="4.5" stroke="#38bdf8" stroke-width="1.5"/>
+              <circle cx="27" cy="21" r="5.5" stroke="#38bdf8" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <div class="unit-info">
+            <div class="unit-name">Mahindra 475 DI</div>
+            <div class="unit-meta">NELAMANGALA · 11.2 KM</div>
+            <div class="unit-tags"><span class="tag ok">● AVAILABLE</span><span class="tag dist">47 HP</span></div>
+          </div>
+          <div class="unit-price">
+            <div class="amt">₹1,200</div>
+            <div class="per">/DAY</div>
+            <button class="book-btn">BOOK</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

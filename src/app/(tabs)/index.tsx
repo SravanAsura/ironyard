@@ -343,7 +343,7 @@ const styles = StyleSheet.create({
   avatarWrap: {},
   avatar: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
   // hero
-  hero: { paddingHorizontal: 24, paddingTop: 56, paddingBottom: 40, alignSelf: 'stretch', width: '100%' },
+  hero: { paddingHorizontal: 24, paddingTop: 56, paddingBottom: 40, alignSelf: 'center', width: '100%' },
   tag: { alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 10, borderWidth: 1, borderRadius: 999, padding: 4, paddingRight: 20 },
   tagInner: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 999 },
   h1: { fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: 40, lineHeight: 46, fontWeight: '800', letterSpacing: -1, marginVertical: 16, maxWidth: 760 },
@@ -351,14 +351,14 @@ const styles = StyleSheet.create({
   cta: { flexDirection: 'row', gap: 16, marginTop: 28, flexWrap: 'wrap' },
   btnLg: { paddingHorizontal: 32, paddingVertical: 16, borderRadius: 12, borderWidth: 1 },
   // trust
-  trust: { flexDirection: 'row', flexWrap: 'wrap', gap: 16, justifyContent: 'center', paddingHorizontal: 24, marginBottom: 40, alignSelf: 'stretch', width: '100%' },
+  trust: { flexDirection: 'row', flexWrap: 'wrap', gap: 16, justifyContent: 'center', paddingHorizontal: 24, marginBottom: 40, alignSelf: 'center', width: '100%' },
   trustItem: {
     flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 16, paddingHorizontal: 24,
     backgroundColor: '#FFFEFB', borderWidth: 1, borderColor: '#E8DFD6', borderRadius: 12, flex: 1, minWidth: 220,
   },
   trustIcon: { width: 44, height: 44, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   // search
-  searchBox: { paddingHorizontal: 24, marginBottom: 48, alignSelf: 'stretch', width: '100%' },
+  searchBox: { paddingHorizontal: 24, marginBottom: 48, alignSelf: 'center', width: '100%' },
   searchCard: { borderWidth: 1, borderRadius: 16, overflow: 'hidden' },
   searchTabs: { flexDirection: 'row', borderBottomWidth: 1 },
   searchTab: { flex: 1, paddingVertical: 16, alignItems: 'center' },
@@ -371,7 +371,7 @@ const styles = StyleSheet.create({
   inputStatic: { justifyContent: 'center' },
   btnSearch: { paddingVertical: 14, paddingHorizontal: 28, borderRadius: 10 },
   // fleet
-  fleetSection: { paddingHorizontal: 24, marginBottom: 64, alignSelf: 'stretch', width: '100%' },
+  fleetSection: { paddingHorizontal: 24, marginBottom: 64, alignSelf: 'center', width: '100%' },
   secHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24, flexWrap: 'wrap', gap: 16 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   chip: { paddingHorizontal: 16, paddingVertical: 8, borderRadius: 999, borderWidth: 1 },
@@ -388,7 +388,7 @@ const styles = StyleSheet.create({
   fleetFooter: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingTop: 14, borderTopWidth: 1 },
   btnCard: { paddingHorizontal: 20, paddingVertical: 10, borderRadius: 10, borderWidth: 1 },
   // cta
-  ctaSection: { paddingHorizontal: 24, alignSelf: 'stretch', width: '100%' },
+  ctaSection: { paddingHorizontal: 24, alignSelf: 'center', width: '100%' },
   ctaCard: { borderRadius: 16, paddingVertical: 60, paddingHorizontal: 40, alignItems: 'center' },
   ctaLead: { fontSize: 18, lineHeight: 28, textAlign: 'center', maxWidth: 500, marginBottom: 28 },
   footer: { alignItems: 'center', gap: 4, paddingVertical: 24, borderTopWidth: 1, marginTop: 48 },

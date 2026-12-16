@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Option A — Fleetline Light</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#F6F7F9; --card:#FFFFFF; --ink:#0B1220; --sub:#5B6472;
+    --line:#E4E7EC; --brand:#1B4DFF; --brand2:#0037C9; --green:#0F9D58;
+    --amber:#F59E0B; --radius:14px;
+  }
+  body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+  .mono{font-family:'IBM Plex Mono',monospace}
+  /* Top bar */
+  .topbar{display:flex;align-items:center;gap:24px;padding:14px 40px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em}
+  .logo-mark{width:34px;height:34px;background:linear-gradient(135deg,var(--brand),var(--brand2));border-radius:9px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;font-weight:800}
+  .nav{display:flex;gap:6px;margin-left:12px;flex:1}
+  .nav a{padding:8px 14px;border-radius:8px;color:var(--sub);font-weight:600;font-size:14px;text-decoration:none}
+  .nav a.active{background:#EDF2FF;color:var(--brand)}
+  .actions{display:flex;gap:10px;align-items:center}
+  .btn{padding:10px 18px;border-radius:10px;font-weight:700;font-size:14px;border:none;cursor:pointer;font-family:inherit}
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 4px 14px rgba(27,77,255,.28)}
+  .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#F59E0B,#EA580C);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+  /* Hero */
+  .hero{padding:64px 40px 40px;max-width:1200px;margin:0 auto}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;background:#EDF2FF;color:var(--brand);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:7px 14px;border-radius:100px}
+  h1{font-size:56px;line-height:1.05;letter-spacing:-.035em;font-weight:800;margin:20px 0 14px;max-width:720px}
+  h1 em{font-style:normal;color:var(--brand)}
+  .hero p{font-size:18px;color:var(--sub);max-width:560px;line-height:1.6}
+  .hero-cta{display:flex;gap:12px;margin-top:28px}
+  .btn-lg{padding:15px 28px;font-size:16px;border-radius:12px}
+  /* Search panel */
+  .search-panel{max-width:1200px;margin:36px auto 0;padding:0 40px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 40px rgba(11,18,32,.07);padding:8px;display:flex;gap:8px;align-items:center}
+  .field{flex:1;display:flex;align-items:center;gap:10px;padding:14px 18px;border-radius:12px;background:var(--bg);border:1px solid transparent}
+  .field:focus-within{border-color:var(--brand);background:#fff}
+  .field svg{flex-shrink:0;color:var(--sub)}
+  .field input,.field select{border:none;background:transparent;font:inherit;font-weight:600;font-size:15px;color:var(--ink);width:100%;outline:none;appearance:none}
+  .divider-v{width:1px;height:28px;background:var(--line)}
+  /* Stats strip */
+  .stats{max-width:1200px;margin:56px auto 0;padding:0 40px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px}
+  .stat .num{font-size:32px;font-weight:800;letter-spacing:-.03em}
+  .stat .num span{color:var(--brand)}
+  .stat .lbl{color:var(--sub);font-size:13px;font-weight:600;margin-top:4px}
+  /* Fleet grid */
+  .section{max-width:1200px;margin:64px auto;padding:0 40px}
+  .sec-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:24px}
+  .sec-head h2{font-size:32px;letter-spacing:-.03em;font-weight:800}
+  .sec-head a{color:var(--brand);font-weight:700;font-size:14px;text-decoration:none}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.2s;cursor:pointer}
+  .card:hover{box-shadow:0 16px 40px rgba(11,18,32,.10);transform:translateY(-3px)}
+  .thumb{height:190px;position:relative;display:flex;align-items:center;justify-content:center}
+  .thumb svg{width:120px;height:80px;opacity:.9}
+  .t1{background:linear-gradient(135deg,#EAF1FF,#DCE8FF)}
+  .t2{background:linear-gradient(135deg,#FFF4E0,#FFE8C2)}
+  .t3{background:linear-gradient(135deg,#E8F8EF,#D2F1DE)}
+  .badge{position:absolute;top:14px;left:14px;background:#fff;border-radius:100px;padding:6px 12px;font-size:12px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+  .badge.amber{background:var(--amber);color:#fff}
+  .card-body{padding:18px 20px 20px}
+  .card-title{display:flex;justify-content:space-between;align-items:baseline}
+  .card-title h3{font-size:17px;font-weight:700;letter-spacing:-.01em}
+  .rating{display:flex;align-items:center;gap:4px;color:var(--amber);font-weight:700;font-size:13px}
+  .meta{display:flex;gap:14px;color:var(--sub);font-size:13px;margin:8px 0 14px;font-weight:500}
+  .price-row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:14px}
+  .price{font-size:20px;font-weight:800}
+  .price small{font-size:12px;color:var(--sub);font-weight:600}
+  .btn-sm{padding:8px 16px;font-size:13px;border-radius:9px}
+  /* How it works */
+  .how{background:#0B1220;color:#fff;border-radius:28px;max-width:1200px;margin:0 auto 80px;padding:56px 40px}
+  .how h2{font-size:32px;font-weight:800;letter-spacing:-.03em;margin-bottom:8px}
+  .how p{color:#94A3B8;max-width:520px;margin-bottom:36px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .step{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:24px}
+  .step .n{font-family:'IBM Plex Mono',monospace;color:#6D8BFF;font-size:13px;font-weight:600;margin-bottom:10px}
+  .step h3{font-size:17px;margin-bottom:6px}
+  .step p{color:#94A3B8;font-size:14px;line-height:1.5;margin:0}
+  footer{border-top:1px solid var(--line);padding:32px 40px;display:flex;justify-content:space-between;color:var(--sub);font-size:14px;max-width:1200px;margin:0 auto}
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="logo"><div class="logo-mark">▲</div>IronYard</div>
+    <nav class="nav">
+      <a class="active" href="#">Browse Fleet</a>
+      <a href="#">Projects</a>
+      <a href="#">Operators</a>
+      <a href="#">Pricing</a>
+    </nav>
+    <div class="actions">
+      <button class="btn btn-ghost">Sign in</button>
+      <button class="btn btn-primary">List Equipment</button>
+      <div class="avatar">S</div>
+    </div>
+  </div>
+
+  <section class="hero">
+    <span class="eyebrow">● 2,400+ machines available now</span>
+    <h1>Heavy equipment, <em>booked like a flight.</em></h1>
+    <p>Rent JCBs, excavators, cranes and tippers from verified owners. Instant confirmation, operator included, delivered to your site.</p>
+    <div class="hero-cta">
+      <button class="btn btn-primary btn-lg">Browse the fleet</button>
+      <button class="btn btn-ghost btn-lg">Talk to sales →</button>
+    </div>
+  </section>
+
+  <section class="search-panel">
+    <div class="panel">
+      <div class="field">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input placeholder="Equipment type, brand or city">
+      </div>
+      <div class="divider-v"></div>
+      <div class="field">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <input placeholder="Rental dates">
+      </div>
+      <div class="divider-v"></div>
+      <div class="field" style="max-width:180px">
+        <select><option>Any budget</option><option>₹5,000/day</option><option>₹15,000/day</option></select>
+      </div>
+      <button class="btn btn-primary" style="padding:16px 28px">Search Fleet</button>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><div class="num">2,4<span>K+</span></div><div class="lbl">Machines on platform</div></div>
+    <div class="stat"><div class="num">480<span>+</span></div><div class="lbl">Verified owners</div></div>
+    <div class="stat"><div class="num">98<span>%</span></div><div class="lbl">On-time delivery</div></div>
+    <div class="stat"><div class="num">4.8<span>★</span></div><div class="lbl">Avg. fleet rating</div></div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head">
+      <h2>Trending machines this week</h2>
+      <a href="#">View all 2,400 →</a>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="thumb t1">
+          <span class="badge amber">⚡ Instant book</span>
+          <svg viewBox="0 0 120 80"><rect x="8" y="30" width="70" height="34" rx="4" fill="#1B4DFF"/><rect x="78" y="14" width="10" height="50" rx="2" fill="#0B1220"/><rect x="14" y="16" width="34" height="14" rx="3" fill="#0B1220"/><circle cx="24" cy="68" r="9" fill="#0B1220"/><circle cx="60" cy="68" r="9" fill="#0B1220"/></svg>
+        </div>
+        <div class="card-body">
+          <div class="card-title"><h3>JCB 3DX Backhoe</h3><span class="rating">★ 4.9</span></div>
+          <div class="meta"><span>📍 Hyderabad</span><span>2021</span><span>+Operator</span></div>
+          <div class="price-row">
+            <div class="price">₹2,850 <small>/day</small></div>
+            <button class="btn btn-primary btn-sm">Book now</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="thumb t2">
+          <span class="badge">Only 2 left</span>
+          <svg viewBox="0 0 120 80"><rect x="10" y="28" width="60" height="30" rx="4" fill="#F59E0B"/><path d="M70 28 L100 12 L102 18 L74 34 Z" fill="#0B1220"/><circle cx="24" cy="62" r="11" fill="#0B1220"/><circle cx="56" cy="62" r="11" fill="#0B1220"/><rect x="14" y="14" width="26" height="12" rx="3" fill="#0B1220"/></svg>
+        </div>
+        <div class="card-body">
+          <div class="card-title"><h3>CAT 320 Excavator</h3><span class="rating">★ 4.8</span></div>
+          <div class="meta"><span>📍 Chennai</span><span>2022</span><span>20 ton</span></div>
+          <div class="price-row">
+            <div class="price">₹7,500 <small>/day</small></div>
+            <button class="btn btn-primary btn-sm">Book now</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="thumb t3">
+          <span class="badge">New</span>
+          <svg viewBox="0 0 120 80"><rect x="6" y="26" width="52" height="36" rx="4" fill="#0F9D58"/><path d="M58 26 L58 8 L108 8 L108 30 L96 30 L96 14 L64 14 L64 26 Z" fill="#0B1220"/><circle cx="22" cy="66" r="10" fill="#0B1220"/><circle cx="48" cy="66" r="10" fill="#0B1220"/></svg>
+        </div>
+        <div class="card-body">
+          <div class="card-title"><h3>Tata 407 Tipper</h3><span class="rating">★ 4.7</span></div>
+  <div class="meta"><span>📍 Vijayawada</span><span>2020</span><span>7 ton</span></div>
+          <div class="price-row">
+            <div class="price">₹1,950 <small>/day</small></div>
+            <button class="btn btn-primary btn-sm">Book now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how">
+    <h2>Rent in three steps</h2>
+    <p>From search to machine on-site — the fastest rental flow in the industry.</p>
+    <div class="steps">
+      <div class="step"><div class="n">01</div><h3>Search &amp; compare</h3><p>Filter by machine, capacity, city and dates. See live availability.</p></div>
+      <div class="step"><div class="n">02</div><h3>Book instantly</h3><p>Transparent pricing. Pay online or on delivery. Operator add-on at checkout.</p></div>
+      <div class="step"><div class="n">03</div><h3>Machine arrives</h3><p>Tracked delivery to your site. 24/7 support for the whole rental.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 IronYard Fleet Pvt. Ltd.</span>
+    <span>Support · Terms · Privacy</span>
+  </footer>
+</body>
+</html>

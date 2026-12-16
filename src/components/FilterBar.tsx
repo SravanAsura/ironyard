@@ -342,7 +342,7 @@ const styles = StyleSheet.create({
     padding: spacing[4],
     gap: spacing[4],
     borderBottomWidth: 1,
-    borderColor: '#2a2a2a',
+    borderColor: colors.border,
   },
   headerRow: {
     flexDirection: 'row',

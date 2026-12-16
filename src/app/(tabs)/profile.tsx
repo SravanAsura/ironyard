@@ -6,6 +6,7 @@ import React from 'react';
 import { View, ScrollView, StyleSheet, Pressable } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useTheme } from '@/hooks/useTheme';
+import { colors as themeColors } from '@/styles/theme';
 import { Text, Card, CardHeader, CardContent, Button, Badge, Avatar, Input } from '@/components/ui';
 import { useAuthStore } from '@/store';
 import { useBookingStore } from '@/store';
@@ -323,12 +324,15 @@ const SettingsRow = ({ icon, label, value, badgeVariant = 'outline', onPress, de
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0a0a0a',
+    backgroundColor: themeColors.bg,
   },
   content: {
     paddingHorizontal: 16,
     paddingBottom: 100,
     gap: 24,
+    maxWidth: 1100,
+    width: '100%',
+    alignSelf: 'center' as const,
   },
   authPrompt: {
     flex: 1,
@@ -388,13 +392,13 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderColor: '#2a2a2a',
+    borderColor: themeColors.border,
   },
   settingsIcon: {
     width: 40,
     height: 40,
     borderRadius: 8,
-    backgroundColor: '#1a1a1a',
+    backgroundColor: themeColors.bgCard,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -413,7 +417,7 @@ const styles = StyleSheet.create({
   },
   chevron: {
     fontSize: 18,
-    color: '#555',
+    color: themeColors.mutedForeground,
     marginLeft: 8,
   },
   signOutSection: {
@@ -426,9 +430,9 @@ const styles = StyleSheet.create({
     gap: 8,
     paddingVertical: 16,
     borderWidth: 1,
-    borderColor: '#ef4444',
+    borderColor: themeColors.danger,
     borderRadius: 12,
-    backgroundColor: 'rgba(239, 68, 68, 0.05)',
+    backgroundColor: themeColors.dangerBg,
   },
   signOutIcon: {
     fontSize: 20,
@@ -438,7 +442,7 @@ const styles = StyleSheet.create({
     gap: 4,
     paddingVertical: 24,
     borderTopWidth: 1,
-    borderColor: '#2a2a2a',
+    borderColor: themeColors.border,
     marginTop: 16,
   },
   footerText: {

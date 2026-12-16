@@ -3,8 +3,9 @@
 // ============================================
 
 import React from 'react';
-import { View, ScrollView, StyleSheet, Pressable, RefreshControl, Animated } from 'react-native';
+import { View, ScrollView, StyleSheet, Pressable, RefreshControl } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
+import { colors } from '@/styles/theme';
 import { useTheme } from '@/hooks/useTheme';
 import { Text, Card, Badge, Select } from '@/components/ui';
 import { VehicleCard } from '@/components/VehicleCard';
@@ -35,8 +36,6 @@ export default function FleetScreen() {
     (filters.minRate !== undefined ? 1 : 0) +
     (filters.maxRate !== undefined ? 1 : 0);
 
-  const [fabScale] = React.useState(new Animated.Value(1));
-
   React.useEffect(() => {
     if (initialFilter === 'available') {
       setFilters({ status: ['available'] });
@@ -46,19 +45,6 @@ export default function FleetScreen() {
   const handleTypeChange = (types: VehicleType[]) => setFilters({ type: types });
   const handleStatusChange = (statuses: VehicleStatus[]) => setFilters({ status: statuses });
   const handleRateChange = (min: number, max: number) => setFilters({ minRate: min, maxRate: max });
-
-  const handleAddVehicle = () => {
-    Animated.spring(fabScale, {
-      toValue: 0.95,
-      useNativeDriver: true,
-    }).start(() => {
-      Animated.spring(fabScale, {
-        toValue: 1,
-        useNativeDriver: true,
-      }).start();
-    });
-    router.push('/fleet/add');
-  };
 
   return (
     <ScrollView
@@ -173,20 +159,6 @@ export default function FleetScreen() {
         </View>
       )}
 
-      {/* Floating Action Button */}
-      <Animated.View
-        style={[
-          styles.fab,
-          {
-            transform: [{ scale: fabScale }],
-          },
-        ]}
-      >
-        <Pressable onPress={handleAddVehicle} style={styles.fabButton}>
-          <Text style={styles.fabIcon}>+</Text>
-        </Pressable>
-      </Animated.View>
-
       {/* Footer */}
       <View style={styles.footer}>
         <Text variant="caption" color="muted" style={styles.footerText}>
@@ -200,12 +172,15 @@ export default function FleetScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0a0a0a',
+    backgroundColor: colors.bg,
   },
   content: {
     paddingHorizontal: 16,
     paddingBottom: 100,
     gap: 16,
+    maxWidth: 1100,
+    width: '100%',
+    alignSelf: 'center',
   },
   headerCard: {
     marginBottom: 8,
@@ -243,7 +218,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     paddingHorizontal: 20,
     borderWidth: 1,
-    borderColor: '#333',
+    borderColor: colors.borderStrong,
     borderRadius: 8,
   },
   emptyCard: {
@@ -277,41 +252,13 @@ const styles = StyleSheet.create({
     height: 32,
     borderRadius: 16,
     borderWidth: 2,
-    borderColor: '#ffb800',
-  },
-  fab: {
-    position: 'absolute',
-    bottom: 32,
-    right: 32,
-    width: 56,
-    height: 56,
-    borderRadius: 28,
-    backgroundColor: '#ffb800',
-    justifyContent: 'center',
-    alignItems: 'center',
-    elevation: 8,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-  },
-  fabButton: {
-    width: '100%',
-    height: '100%',
-    borderRadius: 28,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  fabIcon: {
-    fontSize: 32,
-    fontWeight: 'bold',
-    color: '#14181c',
+    borderColor: colors.primary,
   },
   footer: {
     alignItems: 'center',
     paddingVertical: 24,
     borderTopWidth: 1,
-    borderColor: '#2a2a2a',
+    borderColor: colors.border,
     marginTop: 16,
   },
   footerText: {

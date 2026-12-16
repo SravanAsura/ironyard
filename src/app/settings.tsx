@@ -8,7 +8,7 @@ import { useTheme } from '@/hooks/useTheme';
 import { Text, Card, Button, Avatar, Input, Ionicons } from '@/components/ui';
 import { useAuthStore } from '@/store';
 import { useRouter } from 'expo-router';
-import { typography } from '@/styles/theme';
+import { typography, colors as themeColors } from '@/styles/theme';
 
 export default function SettingsScreen() {
   const router = useRouter();
@@ -168,7 +168,7 @@ export default function SettingsScreen() {
               value={true}
               onChange={() => {}}
               showChevron
-              onPress={() => router.push('/settings/change-password')}
+              onPress={() => router.push('/profile/security')}
             />
             <Divider />
             <SettingRow
@@ -178,7 +178,7 @@ export default function SettingsScreen() {
               value={false}
               onChange={() => {}}
               showChevron
-              onPress={() => router.push('/settings/2fa')}
+              onPress={() => router.push('/profile/security')}
             />
           </Card>
         </View>
@@ -368,7 +368,7 @@ const SettingRow = ({
       android_ripple={{ color: colors.mutedForeground }}
     >
       <View style={styles.settingLeft}>
-        <View style={[styles.settingIcon, { backgroundColor: destructive ? 'rgba(244, 67, 54, 0.1)' : 'rgba(255, 193, 7, 0.1)' }]}>
+        <View style={[styles.settingIcon, { backgroundColor: destructive ? themeColors.dangerBg : themeColors.cautionBg }]}>
           <Ionicons name={icon} size={22} color={destructive ? colors.destructive : colors.primary} />
         </View>
         <View style={styles.settingText}>
@@ -385,7 +385,7 @@ const SettingRow = ({
           <Switch
             value={value}
             onValueChange={onChange}
-            trackColor={{ false: '#2a2a2a', true: colors.primary }}
+            trackColor={{ false: themeColors.border, true: colors.primary }}
             thumbColor={value ? colors.primaryForeground : '#fff'}
           />
         )}
@@ -402,7 +402,7 @@ const Divider = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0a0a0a',
+    backgroundColor: themeColors.bg,
   },
   scrollView: {
     flex: 1,
@@ -411,6 +411,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingBottom: 100,
     gap: 20,
+    maxWidth: 1100,
+    width: '100%',
+    alignSelf: 'center' as const,
   },
   section: {
     gap: 10,

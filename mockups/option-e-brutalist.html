@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IronYard — Option E: Brutalist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f2efe9;
+    --ink: #111111;
+    --concrete: #d8d4cc;
+    --accent: #e8420c;
+    --accent-dark: #c23508;
+    --yellow: #ffd400;
+    --border: 3px solid var(--ink);
+    --shadow: 8px 8px 0 var(--ink);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(17,17,17,0.05) 79px, rgba(17,17,17,0.05) 80px),
+      repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(17,17,17,0.05) 79px, rgba(17,17,17,0.05) 80px);
+  }
+
+  /* ===== TOP BAR ===== */
+  .topbar {
+    background: var(--ink);
+    color: var(--paper);
+    display: flex;
+    align-items: stretch;
+    border-bottom: var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .logo-block {
+    background: var(--accent);
+    color: var(--paper);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-right: var(--border);
+  }
+  .logo-mark {
+    width: 28px; height: 28px;
+    background: var(--paper);
+    clip-path: polygon(0 100%, 0 40%, 40% 40%, 40% 0, 100% 0, 100% 100%, 70% 100%, 70% 60%, 40% 60%, 40% 100%);
+  }
+  .logo-text { font-family: 'Archivo Black', sans-serif; font-size: 18px; letter-spacing: -0.5px; }
+  .nav-links { display: flex; align-items: stretch; flex: 1; }
+  .nav-link {
+    display: flex; align-items: center;
+    padding: 0 22px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-right: 2px solid rgba(242,239,233,0.2);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .nav-link:hover, .nav-link.active { background: var(--accent); }
+  .topbar-right {
+    display: flex;
+    align-items: stretch;
+    margin-left: auto;
+    border-left: 2px solid rgba(242,239,233,0.2);
+  }
+  .topbar-cell {
+    display: flex; align-items: center;
+    padding: 0 18px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    border-right: 2px solid rgba(242,239,233,0.2);
+  }
+  .topbar-cell strong { color: var(--yellow); margin-left: 6px; }
+  .btn-topbar {
+    display: flex; align-items: center;
+    padding: 0 24px;
+    background: var(--yellow);
+    color: var(--ink);
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn-topbar:hover { background: var(--paper); }
+
+  /* ===== HERO ===== */
+  .hero {
+    padding: 60px 48px 48px;
+    border-bottom: var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-meta {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    display: flex;
+    gap: 24px;
+    margin-bottom: 20px;
+  }
+  .hero-meta span::before { content: "■ "; color: var(--accent); }
+  .hero h1 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(48px, 8vw, 108px);
+    line-height: 0.92;
+    letter-spacing: -3px;
+    text-transform: uppercase;
+    max-width: 1100px;
+  }
+  .hero h1 .stroke {
+    color: transparent;
+    -webkit-text-stroke: 2.5px var(--ink);
+  }
+  .hero h1 .accent { color: var(--accent); }
+  .hero-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-top: 36px;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .hero-sub {
+    font-size: 18px;
+    max-width: 480px;
+    line-height: 1.5;
+  }
+  .hero-sub strong { background: var(--yellow); padding: 0 4px; }
+  .hero-stats {
+    display: flex;
+    border: var(--border);
+    background: var(--paper);
+  }
+  .stat {
+    padding: 18px 28px;
+    border-right: var(--border);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 34px;
+    line-height: 1;
+  }
+  .stat-num.accent { color: var(--accent); }
+  .stat-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 6px;
+  }
+
+  /* ===== TICKER ===== */
+  .ticker {
+    background: var(--accent);
+    color: var(--paper);
+    border-bottom: var(--border);
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 10px 0;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .ticker-track {
+    display: inline-block;
+    animation: tick 30s linear infinite;
+  }
+  @keyframes tick {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .ticker span { margin: 0 20px; }
+  .ticker span::after { content: " ● "; color: var(--yellow); }
+
+  /* ===== SEARCH ===== */
+  .search-wrap { padding: 48px; border-bottom: var(--border); }
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .section-num {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 20px;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 6px 12px;
+  }
+  .section-title {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 26px;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+  }
+  .search-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border: var(--border);
+    background: var(--paper);
+  }
+  .search-field {
+    padding: 16px 20px;
+    border-right: var(--border);
+    position: relative;
+    cursor: pointer;
+  }
+  .search-field:last-child {
+    border-right: none;
+    background: var(--accent);
+    color: var(--paper);
+  }
+  .search-field label {
+    display: block;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+  }
+  .search-field .value {
+    font-size: 19px;
+    font-weight: 700;
+  }
+  .search-field svg { position: absolute; right: 14px; top: 50%; }
+  .search-field.action { justify-content: center; display: flex; align-items: center; font-family: 'Archivo Black', sans-serif; font-size: 17px; text-transform: uppercase; letter-spacing: 1px; transition: background 0.15s; }
+  .search-field.action:hover { background: var(--ink); }
+
+  /* ===== MACHINE GRID ===== */
+  .fleet-wrap { padding: 48px; border-bottom: var(--border); }
+  .fleet-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .chips { display: flex; gap: 0; flex-wrap: wrap; border: var(--border); }
+  .chip {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 10px 16px;
+    border-right: var(--border);
+    cursor: pointer;
+    background: var(--paper);
+    transition: background 0.1s;
+  }
+  .chip:last-child { border-right: none; }
+  .chip:hover { background: var(--concrete); }
+  .chip.active { background: var(--ink); color: var(--yellow); }
+
+  .machine-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: var(--border);
+  }
+  .machine-card {
+    border-right: var(--border);
+    border-bottom: var(--border);
+    background: var(--paper);
+    cursor: pointer;
+    transition: transform 0.1s;
+    display: flex;
+    flex-direction: column;
+  }
+  .machine-card:nth-child(3n) { border-right: none; }
+  .machine-card:nth-last-child(-n+3) { border-bottom: none; }
+  .machine-card:hover { background: var(--yellow); }
+  .machine-card:hover .view-btn { background: var(--ink); color: var(--yellow); }
+  .mc-top {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 16px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: var(--border);
+  }
+  .status-tag { padding: 2px 8px; }
+  .status-tag.available { background: var(--ink); color: var(--yellow); }
+  .status-tag.busy { background: var(--accent); color: var(--paper); }
+  .mc-visual {
+    height: 130px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: var(--border);
+    background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(17,17,17,0.04) 10px, rgba(17,17,17,0.04) 11px);
+  }
+  .mc-body { padding: 16px; flex: 1; }
+  .mc-name {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 20px;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+    line-height: 1.05;
+  }
+  .mc-specs {
+    display: flex;
+    gap: 0;
+    margin-top: 12px;
+    border: 2px solid var(--ink);
+  }
+  .mc-spec {
+    flex: 1;
+    padding: 8px 10px;
+    border-right: 2px solid var(--ink);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+  }
+  .mc-spec:last-child { border-right: none; }
+  .mc-spec b { display: block; font-size: 13px; }
+  .mc-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+    border-top: var(--border);
+  }
+  .mc-price {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 22px;
+  }
+  .mc-price small { font-family: 'Space Mono', monospace; font-size: 10px; font-weight: 700; }
+  .view-btn {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 8px 14px;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    cursor: pointer;
+  }
+
+  /* ===== HOW IT WORKS ===== */
+  .how-wrap { padding: 48px; border-bottom: var(--border); }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); border: var(--border); }
+  .step {
+    padding: 24px 20px;
+    border-right: var(--border);
+  }
+  .step:last-child { border-right: none; }
+  .step-num {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 44px;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--ink);
+    line-height: 1;
+  }
+  .step:nth-child(2) .step-num { -webkit-text-stroke-color: var(--accent); }
+  .step:nth-child(3) .step-num { -webkit-text-stroke-color: var(--ink); }
+  .step h3 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 15px;
+    text-transform: uppercase;
+    margin: 12px 0 8px;
+  }
+  .step p { font-size: 13px; line-height: 1.5; }
+
+  /* ===== CTA / FOOTER ===== */
+  .cta {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 64px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .cta h2 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(32px, 5vw, 64px);
+    text-transform: uppercase;
+    letter-spacing: -2px;
+    line-height: 0.95;
+  }
+  .cta h2 .accent { color: var(--accent); }
+  .cta-btn {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 18px;
+    text-transform: uppercase;
+    padding: 22px 44px;
+    background: var(--yellow);
+    color: var(--ink);
+    border: none;
+    cursor: pointer;
+    box-shadow: 6px 6px 0 var(--accent);
+    transition: transform 0.1s;
+  }
+  .cta-btn:hover { transform: translate(3px, 3px); box-shadow: 3px 3px 0 var(--accent); }
+
+  footer {
+    border-top: var(--border);
+    padding: 20px 48px;
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  @media (max-width: 900px) {
+    .search-grid, .steps { grid-template-columns: 1fr 1fr; }
+    .machine-grid { grid-template-columns: 1fr; }
+    .machine-card { border-right: none !important; border-bottom: var(--border) !important; }
+    .machine-card:last-child { border-bottom: none !important; }
+    .hero { padding: 40px 24px; }
+    .fleet-wrap, .search-wrap, .how-wrap { padding: 32px 24px; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="logo-block">
+      <div class="logo-mark"></div>
+      <div class="logo-text">IRONYARD</div>
+    </div>
+    <div class="nav-links">
+      <div class="nav-link active">Fleet</div>
+      <div class="nav-link">Sites</div>
+      <div class="nav-link">Rentals</div>
+      <div class="nav-link">Operators</div>
+      <div class="nav-link">Rates</div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-cell">UNITS <strong>248</strong></div>
+      <div class="topbar-cell">IDLE <strong>31</strong></div>
+      <div class="btn-topbar">+ New Booking</div>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="hero-meta">
+      <span>Heavy Equipment Marketplace</span>
+      <span>Est. 2024</span>
+      <span>India / UAE</span>
+    </div>
+    <h1>Iron.<br><span class="stroke">Steel.</span><br><span class="accent">Delivered.</span></h1>
+    <div class="hero-row">
+      <p class="hero-sub">Rent <strong>JCBs, excavators, cranes, tippers</strong> and tractors by the day, week or month. Vetted operators. Transparent rates. Zero brokerage.</p>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num accent">248</div><div class="stat-label">Units Live</div></div>
+        <div class="stat"><div class="stat-num">96%</div><div class="stat-label">Utilization</div></div>
+        <div class="stat"><div class="stat-num">4h</div><div class="stat-label">Avg Dispatch</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker">
+    <div class="ticker-track">
+      <span>JCB 3DX — ₹1,850/day</span><span>Tata Hitachi EX210 — ₹4,200/day</span><span>40T Crane — ₹9,500/day</span><span>Tata 407 Tipper — ₹2,100/day</span><span>Mahindra 475 Tractor — ₹1,200/day</span><span>JCB 3DX — ₹1,850/day</span><span>Tata Hitachi EX210 — ₹4,200/day</span><span>40T Crane — ₹9,500/day</span><span>Tata 407 Tipper — ₹2,100/day</span><span>Mahindra 475 Tractor — ₹1,200/day</span>
+    </div>
+  </div>
+
+  <section class="search-wrap">
+    <div class="section-head">
+      <div class="section-num">01</div>
+      <div class="section-title">Find Your Machine</div>
+    </div>
+    <div class="search-grid">
+      <div class="search-field">
+        <label>Category</label>
+        <div class="value">Excavator</div>
+        <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+      </div>
+      <div class="search-field">
+        <label>Location</label>
+        <div class="value">Hyderabad</div>
+        <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+      </div>
+      <div class="search-field">
+        <label>Duration</label>
+        <div class="value">7 Days</div>
+        <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+      </div>
+      <div class="search-field action">Search →</div>
+    </div>
+  </section>
+
+  <section class="fleet-wrap">
+    <div class="fleet-head">
+      <div class="section-head" style="margin:0">
+        <div class="section-num">02</div>
+        <div class="section-title">The Fleet</div>
+      </div>
+      <div class="chips">
+        <div class="chip active">All 248</div>
+        <div class="chip">JCB 86</div>
+        <div class="chip">Excavators 54</div>
+        <div class="chip">Cranes 22</div>
+        <div class="chip">Tippers 61</div>
+        <div class="chip">Tractors 25</div>
+      </div>
+    </div>
+    <div class="machine-grid">
+      <div class="machine-card">
+        <div class="mc-top"><span>JCB-3DX-114</span><span class="status-tag available">● Available</span></div>
+        <div class="mc-visual">
+          <svg width="150" height="80" viewBox="0 0 150 80" fill="none">
+            <rect x="20" y="45" width="70" height="20" rx="3" stroke="#111" stroke-width="3" fill="#f2efe9"/>
+            <circle cx="35" cy="68" r="8" stroke="#111" stroke-width="3" fill="#f2efe9"/>
+            <circle cx="75" cy="68" r="8" stroke="#111" stroke-width="3" fill="#f2efe9"/>
+            <path d="M90 45 L130 15" stroke="#111" stroke-width="4"/>
+            <path d="M130 15 L138 30 L128 38" stroke="#111" stroke-width="3" fill="none"/>
+            <rect x="30" y="30" width="30" height="15" stroke="#111" stroke-width="3" fill="#e8420c"/>
+          </svg>
+        </div>
+        <div class="mc-body">
+          <div class="mc-name">JCB 3DX Backhoe</div>
+          <div class="mc-specs">
+            <div class="mc-spec"><b>76 HP</b>Engine</div>
+            <div class="mc-spec"><b>2019</b>Year</div>
+            <div class="mc-spec"><b>4,120</b>Hours</div>
+          </div>
+        </div>
+        <div class="mc-foot">
+          <div class="mc-price">₹1,850<small>/DAY</small></div>
+          <button class="view-btn">Book →</button>
+        </div>
+      </div>
+
+      <div class="machine-card">
+        <div class="mc-top"><span>TH-EX210-082</span><span class="status-tag available">● Available</span></div>
+        <div class="mc-visual">
+          <svg width="150" height="80" viewBox="0 0 150 80" fill="none">
+            <rect x="10" y="40" width="50" height="10" stroke="#111" stroke-width="3" fill="#f2efe9"/>
+            <circle cx="20" cy="58" r="6" stroke="#111" stroke-width="3"/>
+            <circle cx="35" cy="58" r="6" stroke="#111" stroke-width="3"/>
+            <circle cx="50" cy="58" r="6" stroke="#111" stroke-width="3"/>
+            <rect x="18" y="15" width="34" height="25" stroke="#111" stroke-width="3" fill="#f2efe9"/>
+            <path d="M52 25 L100 20 L120 45" stroke="#111" stroke-width="4" fill="none"/>
+            <path d="M120 45 L135 48 L132 60 L118 56" stroke="#111" stroke-width="3" fill="#e8420c"/>
+          </svg>
+        </div>
+        <div class="mc-body">
+          <div class="mc-name">Tata Hitachi EX210</div>
+          <div class="mc-specs">
+            <div class="mc-spec"><b>148 HP</b>Engine</div>
+            <div class="mc-spec"><b>2021</b>Year</div>
+            <div class="mc-spec"><b>2,890</b>Hours</div>
+          </div>
+        </div>
+        <div class="mc-foot">
+          <div class="mc-price">₹4,200<small>/DAY</small></div>
+          <button class="view-btn">Book →</button>
+        </div>
+      </div>
+
+      <div class="machine-card">
+        <div class="mc-top"><span>CR-40T-207</span><span class="status-tag busy">● On Rent</span></div>
+        <div class="mc-visual">
+          <svg width="150" height="80" viewBox="0 0 150 80" fill="none">
+            <rect x="15" y="55" width="45" height="14" stroke="#111" stroke-width="3" fill="#f2efe9"/>
+            <circle cx="25" cy="70" r="5" stroke="#111" stroke-width="3"/>
+            <circle cx="50" cy="70" r="5" stroke="#111" stroke-width="3"/>
+            <path d="M30 55 L30 20 L55 10" stroke="#111" stroke-width="4" fill="none"/>
+            <path d="M55 10 L60 22 L52 28" stroke="#111" stroke-width="3" fill="#e8420c"/>
+            <line x1="58" y1="26" x2="110" y2="26" stroke="#111" stroke-width="2" stroke-dasharray="4 3"/>
+            <rect x="110" y="20" width="18" height="14" stroke="#111" stroke-width="3" fill="#ffd400"/>
+          </svg>
+        </div>
+        <div class="mc-body">
+          <div class="mc-name">40T Truck Crane</div>
+          <div class="mc-specs">
+            <div class="mc-spec"><b>40 T</b>Capacity</div>
+            <div class="mc-spec"><b>2018</b>Year</div>
+            <div class="mc-spec"><b>6,340</b>Hours</div>
+          </div>
+        </div>
+        <div class="mc-foot">
+          <div class="mc-price">₹9,500<small>/DAY</small></div>
+          <button class="view-btn">Book →</button>
+        </div>
+      </div>
+
+      <div class="machine-card">
+        <div class="mc-top"><span>TP-407-311</span><span class="status-tag available">● Available</span></div>
+        <div class="mc-visual">
+          <svg width="150" height="80" viewBox="0 0 150 80" fill="none">
+            <rect x="15" y="35" width="30" height="25" stroke="#111" stroke-width="3" fill="#f2efe9"/>
+            <path d="M45 60 L55 35 L100 35 L110 45 L110 60 Z" stroke="#111" stroke-width="3" fill="#f2efe9"/>
+            <rect x="58" y="40" width="35" height="14" stroke="#111" stroke-width="3" fill="#e8420c"/>
+            <circle cx="30" cy="65" r="8" stroke="#111" stroke-width="3" fill="#f2efe9"/>
+            <circle cx="65" cy="65" r="8" stroke="#111" stroke-width="3" fill="#f2efe9"/>
+            <circle cx="95" cy="65" r="8" stroke="#111" stroke-width="3" fill="#f2efe9"/>
+          </svg>
+        </div>
+        <div class="mc-body">
+          <div class="mc-name">Tata 407 Tipper</div>
+          <div class="mc-specs">
+            <div class="mc-spec"><b>100 HP</b>Engine</div>
+            <div class="mc-spec"><b>2020</b>Year</div>
+            <div class="mc-spec"><b>3</b>Tonnes</div>
+          </div>
+        </div>
+        <div class="mc-foot">
+          <div class="mc-price">₹2,100<small>/DAY</small></div>
+          <button class="view-btn">Book →</button>
+        </div>
+      </div>
+
+      <div class="machine-card">
+        <div class="mc-top"><span>TR-475-155</span><span class="status-tag available">● Available</span></div>
+        <div class="mc-visual">
+          <svg width="150" height="80" viewBox="0 0 150 80" fill="none">
+            <rect x="30" y="30" width="50" height="25" rx="3" stroke="#111" stroke-width="3" fill="#f2efe9"/>
+            <rect x="85" y="20" width="30" height="20" stroke="#111" stroke-width="3" fill="#e8420c"/>
+            <circle cx="45" cy="62" r="12" stroke="#111" stroke-width="3" fill="#f2efe9"/>
+            <circle cx="45" cy="62" r="5" stroke="#111" stroke-width="2"/>
+            <circle cx="95" cy="62" r="16" stroke="#111" stroke-width="3" fill="#f2efe9"/>
+            <circle cx="95" cy="62" r="7" stroke="#111" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="mc-body">
+          <div class="mc-name">Mahindra 475 DI</div>
+          <div class="mc-specs">
+            <div class="mc-spec"><b>47 HP</b>Engine</div>
+            <div class="mc-spec"><b>2022</b>Year</div>
+            <div class="mc-spec"><b>42</b>HP PTO</div>
+          </div>
+        </div>
+        <div class="mc-foot">
+          <div class="mc-price">₹1,200<small>/DAY</small></div>
+          <button class="view-btn">Book →</button>
+        </div>
+      </div>
+
+      <div class="machine-card">
+        <div class="mc-top"><span>LR-2518-409</span><span class="status-tag available">● Available</span></div>
+        <div class="mc-visual">
+          <svg width="150" height="80" viewBox="0 0 150 80" fill="none">
+            <rect x="12" y="28" width="25" height="28" stroke="#111" stroke-width="3" fill="#f2efe9"/>
+            <rect x="37" y="35" width="95" height="21" stroke="#111" stroke-width="3" fill="#e8420c"/>
+            <circle cx="25" cy="62" r="8" stroke="#111" stroke-width="3"/>
+            <circle cx="60" cy="62" r="8" stroke="#111" stroke-width="3"/>
+            <circle cx="80" cy="62" r="8" stroke="#111" stroke-width="3"/>
+            <circle cx="115" cy="62" r="8" stroke="#111" stroke-width="3"/>
+          </svg>
+        </div>
+        <div class="mc-body">
+          <div class="mc-name">BharatBenz 2518</div>
+          <div class="mc-specs">
+            <div class="mc-spec"><b>180 HP</b>Engine</div>
+            <div class="mc-spec"><b>2021</b>Year</div>
+            <div class="mc-spec"><b>25</b>Tonnes</div>
+          </div>
+        </div>
+        <div class="mc-foot">
+          <div class="mc-price">₹5,800<small>/DAY</small></div>
+          <button class="view-btn">Book →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how-wrap">
+    <div class="section-head">
+      <div class="section-num">03</div>
+      <div class="section-title">How It Works</div>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Pick The Machine</h3>
+        <p>Browse verified units with real photos, hour-meter readings and rate cards. No listings, no brokers.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Lock The Dates</h3>
+        <p>Check live availability and book by day, week or month. Rates shown upfront, fuel terms included.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Operator Included</h3>
+        <p>Every rental ships with a licensed operator. Add a second operator or a helper for night shifts.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h3>Track &amp; Close</h3>
+        <p>GPS-tracked dispatch, daily digital logs, and one-click invoice settlement at the end of tenure.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Your Site.<br>Our <span class="accent">Iron.</span> Today.</h2>
+    <button class="cta-btn">Book A Machine →</button>
+  </section>
+
+  <footer>
+    <span>© 2026 IronYard Industries</span>
+    <span>Hyderabad ● Mumbai ● Dubai</span>
+    <span>V3.0 — Built Raw</span>
+  </footer>
+
+</body>
+</html>
