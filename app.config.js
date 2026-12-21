@@ -156,11 +156,28 @@ export default ({ config }) => {
         }
       ]
     ],
+    web: {
+      favicon: './assets/favicon.png',
+      bundler: 'metro',
+      output: 'static',
+      name: 'IronYard Web',
+      themeColor: '#C65D3A',
+      background: '#FDF8F3',
+      build: {
+        babel: {
+          include: ['@expo/vector-icons', 'expo-router']
+        }
+      }
+    },
     experiments: {
       typedRoutes: true,
       tsconfigPaths: true
     },
     extra: {
+      router: {
+        origin: false
+      },
+      basePath: '/',
       apiUrl: process.env.EXPO_PUBLIC_API_URL || 'https://api.ironyard.app',
       wsUrl: process.env.EXPO_PUBLIC_WS_URL || 'wss://api.ironyard.app',
       mapsApiKey: process.env.EXPO_PUBLIC_MAPS_API_KEY,
