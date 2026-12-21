@@ -39,15 +39,13 @@ const VEHICLE_TYPE_ICONS: Record<VehicleType, string> = {
   concrete_pump: '🏗️',
 };
 
-const STATUS_CONFIG: Record<VehicleStatus, { variant: BadgeProps['variant']; label: string }> = {
+type BadgeVariant = 'default' | 'success' | 'warning' | 'danger' | 'info' | 'outline' | 'premium';
+
+const STATUS_CONFIG: Record<VehicleStatus, { variant: BadgeVariant; label: string }> = {
   available: { variant: 'success', label: 'AVAILABLE' },
   busy: { variant: 'warning', label: 'ON SITE' },
   maintenance: { variant: 'danger', label: 'MAINTENANCE' },
   offline: { variant: 'outline', label: 'OFFLINE' },
-};
-
-type BadgeProps = {
-  variant?: 'default' | 'success' | 'warning' | 'danger' | 'info' | 'outline' | 'premium';
 };
 
 export const VehicleCard = ({

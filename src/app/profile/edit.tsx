@@ -5,14 +5,12 @@
 import React from 'react';
 import { View, ScrollView, StyleSheet, KeyboardAvoidingView, Platform } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useTheme } from '@/hooks/useTheme';
 import { Text, Card, Button, Input } from '@/components/ui';
 import { useAuthStore } from '@/store';
 import { colors as themeColors } from '@/styles/theme';
 
 export default function EditProfileScreen() {
   const router = useRouter();
-  const { spacing } = useTheme();
   const { user, updateUser } = useAuthStore();
 
   const [name, setName] = React.useState(user?.name ?? '');

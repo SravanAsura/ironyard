@@ -1,6 +1,6 @@
 // ============================================
-// IRONYARD - Aurora Command Badge Component
-// Premium dark surfaces, amber brand, Manrope typography
+// IRONYARD - Badge Component
+// Warm Fleet theme: terracotta accent, olive success, cream surfaces
 // ============================================
 
 import React from 'react';
@@ -27,13 +27,13 @@ export const Badge = ({
   const { colors, spacing, typography, radius, shadows, elevation } = useTheme();
 
   const variantStyles = {
-    default: { bg: colors.caution, color: colors.bg, borderColor: colors.caution },
+    default: { bg: colors.primary, color: colors.primaryForeground, borderColor: colors.primary },
     success: { bg: colors.success, color: colors.bg, borderColor: colors.success },
     warning: { bg: colors.warning, color: colors.bg, borderColor: colors.warning },
     danger: { bg: colors.danger, color: colors.bg, borderColor: colors.danger },
     info: { bg: colors.info, color: colors.bg, borderColor: colors.info },
-    outline: { bg: 'transparent', color: colors.textPrimary, borderColor: colors.border },
-    premium: { bg: colors.caution, color: colors.bg, borderColor: colors.caution },
+    outline: { bg: 'transparent', color: colors.text, borderColor: colors.border },
+    premium: { bg: colors.cautionBg, color: colors.caution, borderColor: colors.caution },
   };
 
   const sizeStyles = {

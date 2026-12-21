@@ -5,14 +5,12 @@
 import React from 'react';
 import { View, ScrollView, StyleSheet, Switch, Alert } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useTheme } from '@/hooks/useTheme';
 import { Text, Card, Button, Badge, Input } from '@/components/ui';
 import { Ionicons } from '@expo/vector-icons';
 import { colors as themeColors } from '@/styles/theme';
 
 export default function SecurityScreen() {
   const router = useRouter();
-  const { spacing } = useTheme();
 
   const [biometric, setBiometric] = React.useState(true);
   const [twoFactor, setTwoFactor] = React.useState(false);

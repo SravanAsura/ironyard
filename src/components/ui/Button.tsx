@@ -77,20 +77,20 @@ export const Button = React.forwardRef<View, ButtonProps>(
 
     const variantStyles = {
       primary: {
-        backgroundColor: colors.brand,
-        borderColor: colors.brand,
-        textColor: colors.surface,
+        backgroundColor: colors.caution,
+        borderColor: colors.caution,
+        textColor: colors.bg,
         shadow: elevation.level2,
       },
       secondary: {
-        backgroundColor: colors.surfaceElevated,
-        borderColor: colors.borderSubtle,
+        backgroundColor: colors.bgCard,
+        borderColor: colors.border,
         textColor: colors.text,
         shadow: shadows.none,
       },
       outline: {
         backgroundColor: 'transparent',
-        borderColor: colors.borderSubtle,
+        borderColor: colors.border,
         textColor: colors.text,
         shadow: shadows.none,
       },
@@ -175,8 +175,8 @@ export const Button = React.forwardRef<View, ButtonProps>(
         style={({ pressed }) => [
           styles.base,
           {
-            backgroundColor: isDisabled ? colors.borderSubtle : v.backgroundColor,
-            borderColor: isDisabled ? colors.borderSubtle : v.borderColor,
+            backgroundColor: isDisabled ? colors.border : v.backgroundColor,
+            borderColor: isDisabled ? colors.border : v.borderColor,
             borderWidth: (variant === 'outline' || variant === 'ghost') ? 1 : 0,
             borderRadius: radius.md,
             paddingVertical: s.paddingVertical,
@@ -192,7 +192,7 @@ export const Button = React.forwardRef<View, ButtonProps>(
           },
           style,
         ]}
-        android_ripple={variant === 'primary' ? { color: 'rgba(255, 255, 255, 0.1)' } : { color: colors.borderSubtle, borderless: false }}
+        android_ripple={variant === 'primary' ? { color: 'rgba(255, 255, 255, 0.1)' } : { color: colors.border, borderless: false }}
         {...props}
       >
         {loading ? (
