@@ -146,8 +146,7 @@
     "scheme": "ironyard",
     "experiments": {
       "typedRoutes": true,
-      "tsconfigPaths": true,
-      "baseUrl": "/ironyard"
+      "tsconfigPaths": true
     },
     "extra": {
       "router": {

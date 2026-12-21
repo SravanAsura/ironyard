@@ -99,26 +99,6 @@ export default ({ config }) => {
         }
       ]
     },
-    web: {
-      favicon: './assets/favicon.png',
-      bundler: 'metro',
-      output: 'static',
-      build: {
-        babel: {
-          include: ['@expo/vector-icons', 'expo-router']
-        }
-      },
-      config: {
-        firebase: {
-          apiKey: process.env.WEB_FIREBASE_API_KEY,
-          authDomain: process.env.WEB_FIREBASE_AUTH_DOMAIN,
-          projectId: process.env.WEB_FIREBASE_PROJECT_ID,
-          storageBucket: process.env.WEB_FIREBASE_STORAGE_BUCKET,
-          messagingSenderId: process.env.WEB_FIREBASE_MESSAGING_SENDER_ID,
-          appId: process.env.WEB_FIREBASE_APP_ID
-        }
-      }
-    },
     plugins: [
       'expo-router',
       'expo-font',
@@ -178,8 +158,7 @@ export default ({ config }) => {
     ],
     experiments: {
       typedRoutes: true,
-      tsconfigPaths: true,
-      baseUrl: '/ironyard'
+      tsconfigPaths: true
     },
     extra: {
       apiUrl: process.env.EXPO_PUBLIC_API_URL || 'https://api.ironyard.app',
