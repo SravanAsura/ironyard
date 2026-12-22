@@ -177,7 +177,7 @@ export default ({ config }) => {
       router: {
         origin: false
       },
-      basePath: '/',
+      basePath: '/ironyard/',
       apiUrl: process.env.EXPO_PUBLIC_API_URL || 'https://api.ironyard.app',
       wsUrl: process.env.EXPO_PUBLIC_WS_URL || 'wss://api.ironyard.app',
       mapsApiKey: process.env.EXPO_PUBLIC_MAPS_API_KEY,
