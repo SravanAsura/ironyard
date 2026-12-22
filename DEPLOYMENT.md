@@ -3,6 +3,8 @@
 ## Overview
 This guide covers deploying IronYard to production across iOS, Android, and Web platforms using Expo Application Services (EAS).
 
+**Note**: This document has been updated to reflect the current deployment configuration.
+
 ## Prerequisites
 
 ### Accounts Required
