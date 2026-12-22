@@ -3,10 +3,10 @@
   "configurations": [
     {
       "name": "ironyard-web",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "ironyard-app", "run", "web"],
-      "port": 8081,
-      "cwd": "C:\\Users\\SRAVAN-PC\\Desktop\\Claude"
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["serve", ".", "-l", "3000", "--cors"],
+      "port": 3000,
+      "cwd": "C:\\Users\\SRAVAN-PC\\Desktop\\Claude\\ironyard-app\\dist"
     }
   ]
 }
