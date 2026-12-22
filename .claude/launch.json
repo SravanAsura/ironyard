@@ -4,9 +4,9 @@
     {
       "name": "ironyard-web",
       "runtimeExecutable": "npx",
-      "runtimeArgs": ["serve", ".", "-l", "3000", "--cors"],
+      "runtimeArgs": ["http-server", "C:\\Users\\SRAVAN-PC\\Desktop\\Claude\\ironyard-app\\dist", "-p", "3000", "--cors"],
       "port": 3000,
-      "cwd": "C:\\Users\\SRAVAN-PC\\Desktop\\Claude\\ironyard-app\\dist"
+      "cwd": "C:\\Users\\SRAVAN-PC\\Desktop\\Claude\\ironyard-app"
     }
   ]
 }
