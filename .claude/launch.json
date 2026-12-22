@@ -3,8 +3,8 @@
   "configurations": [
     {
       "name": "ironyard-web",
-      "runtimeExecutable": "npx",
-      "runtimeArgs": ["http-server", "C:\\Users\\SRAVAN-PC\\Desktop\\Claude\\ironyard-app\\dist", "-p", "3000", "--cors"],
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["server.js"],
       "port": 3000,
       "cwd": "C:\\Users\\SRAVAN-PC\\Desktop\\Claude\\ironyard-app"
     }
