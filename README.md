@@ -227,4 +227,4 @@ Proprietary - IronYard Technologies Pvt Ltd
 
 ---
 
-**Built for Heavy Industry** 🏗️# Deployment trigger - Sun Dec 13 13:43:18 IST 2026
+**Built for Heavy Industry** 🏗️
