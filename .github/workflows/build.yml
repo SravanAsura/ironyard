@@ -67,12 +67,17 @@ jobs:
       - name: Build web export
         run: npx expo export --platform web
 
-      - name: Fix HTML paths for GitHub Pages project pages
+      - name: Fix paths for GitHub Pages project pages
         run: |
-          # Replace absolute paths with /ironyard/ prefixed paths
+          # Replace absolute paths with /ironyard/ prefixed paths in HTML files
           find dist -name "*.html" -exec sed -i 's|src="/|src="/ironyard/|g' {} \;
           find dist -name "*.html" -exec sed -i 's|href="/|href="/ironyard/|g' {} \;
           find dist -name "*.html" -exec sed -i 's|link[rel="stylesheet"] href="/|link[rel="stylesheet"] href="/ironyard/|g' {} \;
+
+          # Fix paths in JS files for GitHub Pages project pages
+          find dist -name "*.js" -exec sed -i 's|"/_expo/|"/ironyard/_expo/|g' {} \;
+          find dist -name "*.js" -exec sed -i 's|"/assets/|"/ironyard/assets/|g' {} \;
+          find dist -name "*.js" -exec sed -i 's|"/_|"//ironyard/|g' {} \;
 
       - name: Create 404.html for SPA fallback
         run: cp dist/index.html dist/404.html
